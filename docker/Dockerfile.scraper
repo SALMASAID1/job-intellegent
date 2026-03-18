@@ -1,0 +1,12 @@
+# Dockerfile for scraper container
+# Features to implement:
+# - Scrapy framework and dependencies installation
+# - Browser automation tools (Selenium, Playwright)
+# - Proxy and network configuration
+# - Anti-detection libraries and tools
+# - Scheduled scraping with cron integration
+# - Resource limits and monitoring
+# - Data volume mounting for output
+# - Logging and error reporting configuration
+# - Integration with orchestration platforms
+# - Support for distributed scraping across multiple containers

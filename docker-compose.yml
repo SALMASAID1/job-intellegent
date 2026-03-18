@@ -1,0 +1,16 @@
+# Docker Compose configuration for job intelligence platform
+# Services to define:
+#   - web: FastAPI application service
+#   - db: PostgreSQL database for job data storage
+#   - redis: Redis cache and message broker
+#   - elasticsearch: Search engine for job indexing
+#   - celery_worker: Background task processing
+#   - celery_beat: Scheduled task management
+#   - scraper: Containerized scrapy spiders
+
+# Configuration should include:
+# - Environment variables for each service
+# - Volume mounts for persistent data
+# - Network configuration for inter-service communication
+# - Health checks for service monitoring
+# - Port mappings for external access
