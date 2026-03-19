@@ -1,0 +1,8 @@
+-- Initial database schema for Job Intelligence Platform
+-- Features to implement:
+-- - Job offers table with full-text search capabilities
+-- - Skills table with normalization
+-- - Companies table with metadata
+-- - User profiles and preferences
+-- - Search history and recommendations tracking
+-- - Indexes for optimized queries
