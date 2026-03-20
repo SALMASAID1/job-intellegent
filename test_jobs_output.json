@@ -1,0 +1,925 @@
+[
+  {
+    "id": "205QSSG",
+    "intitule": "Data Scientist (H/F)",
+    "description": "Au sein d'une équipe pluridisciplinaire (développeurs Front-End React, experts métier, ingénieurs data), vous intervenez sur des projets innovants liés à l'Observation de la Terre et au traitement de données scientifiques complexes.\n\nVous contribuez à la conception, au développement et à l'industrialisation de chaînes de traitement exploitant des données spatio-temporelles à fort volume.\n\nVos principales responsabilités:\n\nModélisation & analyse de données scientifiques:\n-Concevoir et développer des modèles d'analyse sur des données environnementales et géospatiales\n-Manipuler des données massives et multi-dimensionnelles (spatio-temporelles)\n-Mettre en œuvre des méthodes statistiques, algorithmiques et/ou de machine learning adaptées\n\nTraitement de données spatio-temporelles:\n-Structurer et optimiser des pipelines de traitement\n-Exploiter des formats scientifiques (NetCDF, GeoTIFF, HDF5, etc.)\n-Intégrer et exploiter des bibliothèques spécialisées (Pandas, Xarray, Dask, NumPy)\n\nIndustrialisation & performance: \n-Optimiser les performances de calcul (parallélisation, traitement distribué)\n-Participer à la mise en production des modèles\n-Contribuer à la qualité, la robustesse et la maintenabilité du code\n\nCollaboration produit & visualisation: \n-Travailler étroitement avec les développeurs Front-End (React / UX/UI) pour exposer et valoriser les résultats\n-Structurer les données pour faciliter leur visualisation dans des interfaces métiers\n-Participer à la conception d'API ou services d'exposition de données\n\nVeille & innovation:\n-Proposer des approches innovantes adaptées aux problématiques environnementales\n-Assurer une veille scientifique et technologique sur les méthodes de traitement de données géospatiales\n\nNous recherchons pour ce poste:\n\n-Formation en data science, mathématiques appliquées, informatique scientifique, géomatique ou domaine équivalent\n-Expérience significative en traitement de données scientifiques ou environnementales\n-Expérience sur des projets impliquant des données spatio-temporelles fortement appréciée\n-Excellente maîtrise de Python\n-Très bonne connaissance des bibliothèques scientifiques : Pandas, NumPy, Xarray, Dask\n-Bonne maîtrise des méthodes statistiques et algorithmiques\n-Expérience en machine learning (scikit-learn, PyTorch ou équivalent)\n-Connaissance des outils et formats géospatiaux (GDAL, RasterIO, QGIS, etc.)\n-Compréhension des chaînes de traitement liées à l'Observation de la Terre (EO)\n-Expérience en traitement distribué ou calcul haute performance\n-Connaissance des environnements cloud ou conteneurisés\n-Expérience dans l'exposition de services de données (API, microservices)\n-Capacité à travailler en interaction avec des équipes produit et UX\n-Solide niveau en algorithmie et structuration de code\n-Sensibilité aux bonnes pratiques (tests, documentation, reproductibilité)\n-Esprit analytique et rigueur scientifique\n-Autonomie, curiosité et goût pour les problématiques environnementales\n-Anglais courant obligatoire\n\nKENT est un employeur engagé en faveur de la diversité et de l'égalité des chances. Tous nos postes sont ouverts à toutes et à tous, sans distinction ni discrimination. Nos décisions de recrutement reposent exclusivement sur les compétences, les aptitudes et la motivation.",
+    "dateCreation": "2026-03-18T17:57:09.078Z",
+    "dateActualisation": "2026-03-19T14:47:26.529Z",
+    "lieuTravail": {
+      "libelle": "93 - Noisy-le-Grand",
+      "latitude": 48.83049,
+      "longitude": 2.566899,
+      "codePostal": "93160",
+      "commune": "93051"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "E-KENT",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "5 An(s)",
+    "langues": [
+      {
+        "libelle": "Anglais",
+        "exigence": "E"
+      }
+    ],
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "E"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "E"
+      }
+    ],
+    "salaire": {
+      "libelle": "Annuel de 40000.0 Euros à 50000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "nom": "E-KENT - M. Franck TAIEB",
+      "coordonnees1": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205QSSG",
+      "courriel": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205QSSG"
+    },
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "8",
+    "qualificationLibelle": "Agent de maîtrise",
+    "codeNAF": "62.02A",
+    "secteurActivite": "62",
+    "secteurActiviteLibelle": "Conseil en systèmes et logiciels informatiques",
+    "qualitesProfessionnelles": [
+      {
+        "libelle": "Avoir l'esprit d'équipe",
+        "description": "Capacité à travailler et à se coordonner avec les autres au sein de l'entreprise pour réaliser les objectifs fixés."
+      },
+      {
+        "libelle": "Faire preuve de curiosité, d'ouverture d'esprit",
+        "description": "Capacité à aller chercher au-delà de ce qui est donné à voir, à s'ouvrir sur la nouveauté et à investiguer pour comprendre et agir de façon appropriée."
+      },
+      {
+        "libelle": "Faire preuve de rigueur et de précision",
+        "description": "Capacité à réaliser des tâches en suivant avec exactitude les règles, les procédures, les instructions qui ont été fournies, sans réaliser d'erreur et à transmettre clairement des informations. Se montrer ponctuel et respectueux des règles de savoir-vivre usuelles."
+      }
+    ],
+    "trancheEffectifEtab": "3 à 5 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205QSSG"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205QQGK",
+    "intitule": "Data Scientist Senior F/H",
+    "description": "Description de l'entreprise\n\nLet's SOCOTEC !\n\nSOCOTEC est dans le Top 10 des Best Workplaces® 2026 en France (catégorie &gt;2500 salariés) !\n\nRejoindre SOCOTEC, c'est rejoindre une communauté d'experts soudés, une entreprise en croissance qui va de l'avant et qui valorise l'humain et le développement de ses équipes, c'est aussi rejoindre une dynamique collective qui fait la différence sur ses marchés : construction, immobilier, infrastructures, industrie, environnement.\n\nLeader de la durabilité du bâti et des infrastructures, SOCOTEC c'est une communauté de plus de 15 000 experts basés dans 26 pays, tous prêts à relever les challenges dans le domaine du Testing, de l'Inspection et de la Certification (TIC) dans la construction, les infrastructures et l'industrie.\n\nCette année, SOCOTEC recrute 1500 nouveaux collaborateurs.\n\nRejoignez-nous et partagez un métier qui a du sens, au service d'une vision positive : inventer ensemble la ville de demain, plus sûre, durable et inclusive.\n\nAu sein du groupe, vous rejoindrez le Data & IA Hub : le centre de compétences en Data & IA pour les 26 pays du groupe SOCOTEC. Le Hub suit une croissance forte des effectifs avec des projets en interne mais aussi auprès des clients du groupe.\n\nDescription du poste\n\nIntégré à l'équipe du Data & IA Hub, vous rejoindrez une jeune équipe composée de Data Scientists, Data Engineers et ML Engineers.\n\nVous travaillerez sur trois missions principales :\n\n- En interne, vous participerez à la définition de la stratégie optimale de données pour Socotec (structuration, processus, open data, achats de données externes)\n \n- En mode projet, vous participerez au pilotage de A à Z de projets finaux : collecte des données, pipeline de prétraitement, modélisation et déploiement. Vous contribuerez au développement des 4 axes principaux du groupe :        - Inspection 4.0 : développements d'algorithmes de computer vision et NLP en soutien aux experts métiers sur le terrain\n- Assistants SOCOTEC : développement d'agents personnalisés pour les services du groupe (RAG, text-to-SQL, .)\n- IA+X pour des nouveaux services : développement de technique d'hybridation entre physique et IA (jumeau numérique, PINN)\n- Extraction d'information à partir de documents et de plans\n\n\n- Mentoring des équipes juniors et animation de la communauté d'experts Data & IA du groupe   \n\nLe travail sera fait en collaboration avec une équipe de développeurs pour développer les modèles et héberger les livrables sur une plateforme web AWS.\n\nChez SOCOTEC, les carrières sont construites avec vous vers ce qui vous correspond le mieux : expertise technique, management d'une équipe (lead data), etc.\nVous aurez la possibilité d'interagir à l'international (US, UK, ITA, ESP, NL) et des opportunités de mobilité internationale sont possibles.\n\nQualifications\n\n- Master en Data Science / Machine Learning ou Ingénieur Généraliste avec appétence en data\n- Minimum 5 ans d'expérience en Data Science appliquée, idéalement dans un environnement industriel, technique ou à forte composante data\n- Maîtrise du langage Python et de son écosystème data (pandas, NumPy, scikit-learn, matplotlib, seaborn, etc.).\n- Solide expérience avec les algorithmes de machine learning et deep learning, ainsi qu'avec au moins un framework de référence (TensorFlow, Keras ou PyTorch).\n- Maîtrise des outils collaboratifs de développement : Git, GitLab, Jupyter Notebooks, VS Code\nRéférence: REF6576",
+    "dateCreation": "2026-03-18T16:46:20.404Z",
+    "dateActualisation": "2026-03-18T16:46:20.612Z",
+    "lieuTravail": {
+      "libelle": "91 - Palaiseau",
+      "latitude": 48.714495,
+      "longitude": 2.245825,
+      "codePostal": "91120",
+      "commune": "91477"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "SOCOTEC TECHNICAL CONSULTING",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "5 An(s)",
+    "salaire": {
+      "libelle": "Annuel de 50000.0 Euros à 65000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "37H23/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "coordonnees1": "https://easyapply.jobs/r/QF8M1JQ266XV9Q34ssay",
+      "urlPostulation": "https://easyapply.jobs/r/QF8M1JQ266XV9Q34ssay"
+    },
+    "agence": {},
+    "nombrePostes": 1,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "71.12B",
+    "secteurActivite": "71",
+    "secteurActiviteLibelle": "Ingénierie,études techniques",
+    "trancheEffectifEtab": "10 à 19 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205QQGK"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "37H23/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205NLXP",
+    "intitule": "Lead Data Scientist (H/F)",
+    "description": "Dans le cadre du développement d'une plateforme dédiée à la gestion et à l'optimisation d'actifs énergétiques renouvelables (photovoltaïque, éolien, stockage), notre client souhaite accélérer l'industrialisation de ses cas d'usage Data Science.\n\nLes modèles développés s'inscrivent dans une logique opérationnelle et métier, au service de la performance des actifs et de la prise de décision.\n\nVos missions\nEn tant que Lead Data Scientist, vous interviendrez sur l'ensemble de la chaîne de valeur Data :\n\n1. Structuration des cas d'usage\nRecueillir et analyser les besoins métiers\nFormaliser des cas d'usage Data Science\nDéfinir les indicateurs de performance (KPI)\nPrioriser les sujets selon leur valeur métier et leur faisabilité\n\n2. Développement des modèles\nConcevoir et implémenter des modèles de :\nprévision (séries temporelles, machine learning)\nsegmentation / clustering\ndétection d'anomalies\nRéaliser des analyses d'impact économique\nProduire des modèles robustes, documentés et intégrables\n\n3. Industrialisation & MLOps\nDéployer les pipelines Data sur Databricks\nOrchestrer les workflows via Apache Airflow\nMettre en place des pipelines batch et temps quasi réel\nDéfinir et structurer un framework MLOps :\nversioning des modèles\nmonitoring des performances\ngestion du cycle de vie\nreproductibilité\n\nLivrables attendus\nFormalisation des cas d'usage priorisés\nModèles et algorithmes validés\nPipelines industrialisés\nDocumentation technique complète\nFramework MLOps opérationnel\n\nProfil recherché\nFormation supérieure en data / informatique / mathématiques\nExpérience significative (6 ans minimum) en Data Science\nExpertise en Python et SQL\nMaîtrise de Databricks et Apache Airflow\nExpérience en MLOps (MLflow ou équivalent)\nBonne connaissance des données volumineuses et séries temporelles\n\nCompétences attendues\nCapacité à traduire un besoin métier en solution technique\nEsprit d'analyse et de synthèse\nAisance dans des environnements complexes\nCapacité à interagir avec des interlocuteurs métiers et techniques\nAtouts complémentaires\nExpérience dans le secteur de l'énergie ou industriel\nConnaissance des problématiques de performance d'actifs",
+    "dateCreation": "2026-03-17T11:35:26.428Z",
+    "dateActualisation": "2026-03-18T12:59:38.779Z",
+    "lieuTravail": {
+      "libelle": "75 - Paris"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "INFORMATIS TECHNOLOGY SYSTM",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "5 An(s)",
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      }
+    ],
+    "salaire": {
+      "libelle": "Annuel de 45000.0 Euros à 60000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "nom": "INFORMATIS TECHNOLOGY SYSTM - M. MARC SOREL",
+      "coordonnees1": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205NLXP",
+      "courriel": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205NLXP"
+    },
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "62.02A",
+    "secteurActivite": "62",
+    "secteurActiviteLibelle": "Conseil en systèmes et logiciels informatiques",
+    "trancheEffectifEtab": "3 à 5 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205NLXP"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205MDMY",
+    "intitule": "SENIOR DATA SCIENTIST - IA et robotique embarquées (H/F)",
+    "description": "Principales responsabilités\n\nDéveloppement de modèles\n\n * Concevoir et entraîner des modèles de classification, de prédiction et de contrôle via Machine Learning et Deep Learning.\n * Analyser les données de séries temporelles à partir d'IMU, capteurs de pression, encodeurs et autres systèmes embarqués.\n\n Intégration de l'IA embarquée\n\n * Collaborer avec des ingénieurs en systèmes embarqués pour déployer des modèles dans des environnements d'exécution optimisés.\n * S'assurer que les modèles fonctionnent en temps réel avec des performances et une robustesse, élevées sur les systèmes embarqués.\n\nOpérations et infrastructure ML\n\n * Créer et maintenir des pipelines ML de bout en bout, de la collecte de données au déploiement et à la surveillance du modèle.\n * Exploiter les outils cloud pour les entrainements et leur monitoring.\n\n Collaboration et recherche\n\n * Travailler de manière transversale avec les équipes hardware, software et cliniques.\n * Contribuer à la recherche scientifique, aux brevets et aux publications, le cas échéant.\n * Améliorer en continu les algorithmes en se basant sur l'avancée de l'état de l'art\n\n Validation et itération\n\n * Participer aux tests utilisateurs et aux essais cliniques pour valider les performances du modèle.\n * Améliorer continuellement les algorithmes en fonction de l'utilisation réelle et des cas particuliers.\n   \n\n Profil recherché\n\n Compétences et expérience indispensables\n\n * 5+ années d'expérience professionnelle en Data Science, Ingénierie ML ou IA robotique.\n * Maîtrise des langages de programmation tels que Python, C++ ou similaire.\n * Maîtrise de X-Cube-AI et de l'environnement ST (CubeMX, CubeIDE).\n * Connaissance approfondie de TensorFlow et des outils de quantification/optimisation associés.\n * Expérience en MatLab ou Simulink.\n * Solides compétences en Python, y compris l'utilisation de TensorFlow ou PyTorch.\n * Solide compréhension en reinforcement learning, théorique et pratique.\n * Expérience avec des modèles d'IA embarqués sur cible (microprocesseurs et/ou microcontrôleurs).\n * Solide expérience en analyse de séries temporelles et en modélisation prédictive.\n * Connaissance en traitement du signal et analyse des données issues des capteurs.\n * Familier avec les workflows ML Ops et le déploiement sur les systèmes embarqués.\n * Maîtrise de SQL, manipulation de bases de données.\n * Capacité avérée à travailler de manière indépendante et conduire des projets de l'idéation au déploiement.\n * Résolution de problèmes : Excellentes capacités d'analyse et de résolution de problèmes techniques complexes.\n * Gestion de projet : capacité à gérer plusieurs projets simultanément et respecter les délais dans un environnement en évolution rapide.\n * Maîtrise de l'anglais (écrit et parlé) - niveau B2 ou supérieur.\n\n  Points bonus\n\n * Expérience avec Isaac Sim de Nvidia ou d'autres simulateurs basés sur la physique.\n * Connaissances en mécatronique ou systèmes embarqués (Arduino, Jetson, Raspberry Pi).\n * Expérience en traitement du signal pour les IMU ou les données biomécaniques.\n * Expérience préalable dans les dispositifs médicaux ou la robotique embarquée.",
+    "dateCreation": "2026-03-16T14:17:47.518Z",
+    "dateActualisation": "2026-03-16T14:53:38.522Z",
+    "lieuTravail": {
+      "libelle": "31 - Toulouse",
+      "latitude": 43.589393,
+      "longitude": 1.378656,
+      "codePostal": "31000",
+      "commune": "31555"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "REEV SAS",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "5 An(s)",
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      }
+    ],
+    "salaire": {
+      "libelle": "Annuel de 45000.0 Euros à 60000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "coordonnees1": "https://taleez.com/apply/senior-data-scientist-ia-et-robotique-embarquees-toulouse-reev-cdi/applying",
+      "urlPostulation": "https://taleez.com/apply/senior-data-scientist-ia-et-robotique-embarquees-toulouse-reev-cdi/applying"
+    },
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "74.90B",
+    "secteurActivite": "74",
+    "secteurActiviteLibelle": "Activités spécialisées, scientifiques et techniques diverses",
+    "trancheEffectifEtab": "20 à 49 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205MDMY"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205KDJY",
+    "intitule": "Ingénieur / Ingénieure en développement big data, Data Scientist (H/F)",
+    "description": "Nous sommes à la recherche d'un(e) Développeur/Développeuse Big Data expérimenté(e) qui aime résoudre des problèmes complexes dans tout le spectre des technologies. Chez B.Lotus, vous serez amené(e) à travailler sur des projets innovants et ambitieux autour des thèmes de la mobilité et des transports, à participer à toutes les phases de mise en œuvre d'un projet : conception, développement, documentation, mise en production et maintien opérationnel.\n\nNous recherchons une personne autonome, fiable et soucieuse de la qualité du service rendu, et qui ait au minimum 2 ans d'expérience dans le domaine..\n\nSi vous souhaitez rejoindre une entreprise qui a des vraies valeurs humaines (solidarité, intégrité, liberté de parole) et qui souhaite voir grandir et évoluer ses salariés alors rejoignez-nous !\n\nObjectifs du poste\n- Analyser des données afin d'identifier les anomalies, et les informations valorisables\n- Concevoir et développer des algorithmes afin d'extraire, de corriger et d'intégrer les données, ainsi que de calculer de nouvelles données permettant d'ajouter de la valeur à nos solutions.\n- Contribuer aux développements des chatbots et à l'évolution de nos modèles d'IA\n- Contribuer aux projets de machine learning (outils de prédiction)\n- Participer à la conception et aux développements des applications annexes qui exploitent les données calculés\n- Collaborer constructivement avec les autres membres de l'équipe\n\nMode de travail : présentiel",
+    "dateCreation": "2026-03-13T10:54:10.524Z",
+    "dateActualisation": "2026-03-13T11:44:05.914Z",
+    "lieuTravail": {
+      "libelle": "38 - MEYLAN",
+      "latitude": 45.209833,
+      "longitude": 5.777704,
+      "codePostal": "38240",
+      "commune": "38229"
+    },
+    "romeCode": "M1811",
+    "romeLibelle": "Data engineer",
+    "appellationlibelle": "Ingénieur / Ingénieure big data",
+    "entreprise": {
+      "nom": "B. LOTUS",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "2 An(s)",
+    "formations": [
+      {
+        "niveauLibelle": "Bac+5 et plus ou équivalents",
+        "exigence": "E"
+      }
+    ],
+    "competences": [
+      {
+        "code": "404054",
+        "libelle": "Maîtrise d'un outil de gestion de flux (Kafka, Flink…)",
+        "exigence": "S"
+      },
+      {
+        "code": "404121",
+        "libelle": "Data engineer",
+        "exigence": "E"
+      },
+      {
+        "code": "109794",
+        "libelle": "Intelligence artificielle",
+        "exigence": "E"
+      },
+      {
+        "code": "113798",
+        "libelle": "Programmation en Python",
+        "exigence": "S"
+      },
+      {
+        "code": "300067",
+        "libelle": "Analyser, exploiter, structurer des données",
+        "exigence": "E"
+      },
+      {
+        "code": "300492",
+        "libelle": "Actualiser régulièrement ses connaissances",
+        "exigence": "S"
+      },
+      {
+        "code": "403927",
+        "libelle": "Collaborer dans un groupe pour réaliser un projet",
+        "exigence": "S"
+      },
+      {
+        "code": "300077",
+        "libelle": "Créer, élaborer et identifier des concepts innovants",
+        "exigence": "S"
+      },
+      {
+        "code": "113317",
+        "libelle": "Développer une application en lien avec une base de données",
+        "exigence": "S"
+      },
+      {
+        "code": "404167",
+        "libelle": "Gérer et maitriser des bases de données (SQL/NoSQL)",
+        "exigence": "S"
+      },
+      {
+        "code": "120323",
+        "libelle": "Modéliser une base de données",
+        "exigence": "S"
+      },
+      {
+        "code": "400145",
+        "libelle": "Proposer des pistes d'amélioration des solutions",
+        "exigence": "E"
+      }
+    ],
+    "salaire": {
+      "libelle": "Annuel de 38000.0 Euros à 40000.0 Euros sur 12.0 mois",
+      "complement1": "Primes",
+      "complement2": "Ordinateur portable",
+      "listeComplements": [
+        {
+          "code": "1",
+          "libelle": "Primes"
+        },
+        {
+          "code": "4",
+          "libelle": "Ordinateur portable"
+        },
+        {
+          "code": "6",
+          "libelle": "Titres restaurant / Prime de panier"
+        },
+        {
+          "code": "7",
+          "libelle": "Complémentaire santé"
+        }
+      ]
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {},
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "62.01Z",
+    "secteurActivite": "62",
+    "secteurActiviteLibelle": "Programmation informatique",
+    "qualitesProfessionnelles": [
+      {
+        "libelle": "Organiser son travail selon les priorités et les objectifs",
+        "description": "Capacité à planifier, prioriser, anticiper des actions, en tenant compte des moyens, des ressources, des objectifs et du calendrier pour les réaliser."
+      },
+      {
+        "libelle": "Faire preuve de rigueur et de précision",
+        "description": "Capacité à réaliser des tâches en suivant avec exactitude les règles, les procédures, les instructions qui ont été fournies, sans réaliser d'erreur et à transmettre clairement des informations. Se montrer ponctuel et respectueux des règles de savoir-vivre usuelles."
+      },
+      {
+        "libelle": "Faire preuve d'autonomie",
+        "description": "Capacité à prendre en charge son activité sans devoir être encadré de façon continue (le cas échéant, à solliciter les autres acteurs de l'entreprise)."
+      }
+    ],
+    "trancheEffectifEtab": "3 à 5 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205KDJY"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205JNPR",
+    "intitule": "Data Scientist (H/F)",
+    "description": "Ikos recherche un Data Scientist (F/H) pour renforcer ses équipes.\n\nLe travail consiste à réaliser pour l'un de nos clients les activités suivantes :\n- Automatisation de banc de test\n- Planification\n- Développement des tableaux de bord\n\nLes prérequis indispensables pour la réalisation de ce projet sont :\n-  Posséder un diplôme d'ingénieur dans le domaine des mathématiques et de la Data\n-  Témoigner d'une première expérience dans le secteur du ferroviaire\n-  Maitriser Python",
+    "dateCreation": "2026-03-12T16:46:01.030Z",
+    "dateActualisation": "2026-03-13T09:27:35.020Z",
+    "lieuTravail": {
+      "libelle": "92 - Levallois-Perret",
+      "latitude": 48.892818,
+      "longitude": 2.287751,
+      "codePostal": "92300",
+      "commune": "92044"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "IKOS CONSULTING",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "D",
+    "experienceLibelle": "Débutant accepté",
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      }
+    ],
+    "salaire": {
+      "libelle": "Mensuel de 2500.0 Euros à 4000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "38H30/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {},
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "71.12B",
+    "secteurActivite": "71",
+    "secteurActiviteLibelle": "Ingénierie,études techniques",
+    "trancheEffectifEtab": "500 à 999 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205JNPR"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "38H30/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205DXDG",
+    "intitule": "Senior Data Scientist W/M/NB (H/F)",
+    "description": "En tant que Senior Data Scientist, vous serez au cœur de notre processus décisionnel basé sur les données.\nVous utiliserez l'apprentissage automatique pour prévoir le comportement des joueurs, en particulier leur valeur à long terme, et vous créerez des\noutils et des tableaux de bord qui donneront vie à nos données sur les jeux et l'acquisition d'utilisateurs. Vous travaillerez en étroite collaboration avec les concepteurs de jeux et les responsables marketing, en les aidant à prendre des décisions plus éclairées basées sur les données.\nVous serez chargé(e) de :\n* Développer et maintenir des modèles d'apprentissage automatique pour prédire la valeur à vie, le taux de désabonnement et la segmentation des joueurs\n* Collaborer avec l'équipe d'acquisition d'utilisateurs afin d'optimiser les dépenses d'acquisition et d'améliorer les prédictions du ROAS à l'aide des informations fournies par les modèles\n* Collaborer avec les concepteurs de jeux pour analyser les données de gameplay, identifier les possibilités d'amélioration et soutenir les tests A/B et l'itération des fonctionnalités\n* Créer des tableaux de bord et des rapports intuitifs et exploitables, à l'aide de Looker Studio ou d'un outil similaire, afin de mettre en évidence les informations clés au sein de l'entreprise\n* Concevoir et interpréter des expériences pour valider des hypothèses et mesurer l'impact des fonctionnalités\n* Contribuer à définir et à améliorer la couche de modélisation des données, à l'aide de dbt et BigQuery, afin de soutenir les cas d'utilisation de l'analyse et du ML.\n\nVotre profil\nVous avez :\n- Plus de 4 ans d'expérience en science des données, avec de solides bases en apprentissage automatique et en modélisation statistique.\n- Une expérience dans la prédiction de la valeur vie client (LTV), la modélisation de la fidélisation ou des applications similaires dans le domaine des jeux vidéo, des produits numériques destinés aux consommateurs ou des applications mobiles.\n- Une maîtrise approfondie du langage SQL et une expérience avec BigQuery, dbt ou d'autres outils modernes de gestion des données\n- De solides compétences en Python pour la création et le déploiement de modèles d'apprentissage automatique\n- Une aisance dans l'utilisation d'outils de visualisation tels que Looker Studio, Tableau ou similaires\n- Une compréhension approfondie des données issues des jeux mobiles, des applications ou des produits grand public B2C\n- Une expérience de la collaboration inter fonctionnelle avec des parties prenantes non techniques\n- Une maîtrise de l'anglais,\n Si l'idée de travailler de manière transversale et de faire le lien entre les besoins commerciaux et les solutions techniques vous enthousiasme, vous êtes au bon endroit !\n\nLes plus:\nTravail hybride : 3 jours à distance par semaine.\nHoraires de travail flexibles avec possibilité de travailler 4,5 jours par semaine.\nPossibilité de devenir actionnaire de l'entreprise.\nEt bien sûr :\nCarte repas : 8 € par jour, prise en charge à 50 % par l'entreprise.\nAccès à des équipements sportifs au bureau.\nFormations et conférences prises en charge pour vous aider à vous développer.\nDéjeuners d'équipe trimestriels/mensuels et carte cadeau de Noël....et bien plus encore !\n\nPostulez avec CV et Lettre de motivation\n\n\n\n\n\n",
+    "dateCreation": "2026-03-10T11:09:27.628Z",
+    "dateActualisation": "2026-03-10T11:16:48.311Z",
+    "lieuTravail": {
+      "libelle": "69 - LYON 03",
+      "latitude": 45.760123,
+      "longitude": 4.849235,
+      "codePostal": "69003",
+      "commune": "69383"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Ingénieur / Ingénieure data scientist",
+    "entreprise": {
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "4 An(s) - en science des données",
+    "experienceCommentaire": "en science des données",
+    "formations": [
+      {
+        "codeFormation": "31026",
+        "domaineLibelle": "Data science",
+        "niveauLibelle": "Bac+5 et plus ou équivalents",
+        "exigence": "E"
+      }
+    ],
+    "langues": [
+      {
+        "libelle": "Anglais",
+        "exigence": "E"
+      }
+    ],
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300085",
+        "libelle": "Conduire des travaux d'études et de recherche",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      },
+      {
+        "libelle": "Solides compétences en Python ",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Connaissances Looker Studio, Tableau ou similaires",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Connaissance des modèls de jeu vidéo",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Maitrise BigQuery, dbt",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Maîtrise approfondie du langage SQL",
+        "exigence": "E"
+      }
+    ],
+    "salaire": {
+      "commentaire": "Carte repas : 8 € par jour, prise en charge à 50 % par l'entreprise.\nAccès à des équipements sportifs au bureau.\nFormations et conférences prises en charge pour vous aider à vous développer.\n"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée...",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "nom": "Agence France Travail Spécialisée SCENES ET IMAGES",
+      "coordonnees1": "41 A RUE COLIN",
+      "coordonnees2": "69100 Villeurbanne",
+      "coordonnees3": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205DXDG"
+    },
+    "agence": {
+      "courriel": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205DXDG"
+    },
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "62.01Z",
+    "secteurActivite": "62",
+    "secteurActiviteLibelle": "Programmation informatique",
+    "trancheEffectifEtab": "20 à 49 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205DXDG"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée",
+        " Travail selon un rythme irrégulier et des pics d'activité"
+      ],
+      "conditionsExercice": [
+        "Possibilité de télétravail",
+        "Travail en mode projet"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "204XYVL",
+    "intitule": "DATA SCIENTIST (H/F)",
+    "description": "Elle/il exploite, analyse et évalue la richesse de données structurées ou non, appartenant à l'administration ou non, pour établir\ndes scénarii permettant de comprendre et d'anticiper de futurs levier Métiers ou opérationnels pour l'administration.\nLa mission consistera à évaluer la qualité de service et la pertinence du système de ticketing et des processus associés afin\nd'identifier les leviers d'amélioration et d'optimiser la gestion du support utilisateur du Sidsic. Le principal travail consistera à\ntravailler, trier, analyser les données du système de ticketing.\n4 Appliquer des techniques (statistiques, text mining, comportemental, géolocalisation, ...) d'extraction et d'analyse\nd'informations, obtenues à partir de gisements de données (Système de ticketing)\n4 Obtenir des données adéquates, trouve les sources de données pertinentes, faire des recommandations sur les bases de\ndonnées à consolider, modifier, rapatrier, externaliser, internaliser\n4 Évaluer la qualité et la richesse des données, les analyser et en restitue les résultats pour ensuite les intégrer dans le\nsystème d'information cible du Métier\n4 Analyser les données pour traduire une problématique Métier en problème mathématiques/statistiques et\nréciproquement\n4 Comparer et évaluer différents modèles ou méthodes de calcul et anticiper les avantages et inconvénients dans un\nenvironnement Métier\n\nLe Sidsic gère les systèmes d'information de la préfecture et des DDI dans tous leurs sites : sièges, sous-préfectures, antennes,\nunités territoriales, abattoirs.\nMoyens individuels à disposition : ordinateur portable (NOÉMI) et smartphone.\n\nVotre environnement professionnel\nActivités du service :\nLe Secrétariat Général Commun du Bas-Rhin est une direction interministérielle en charge des fonctions support de la\npréfecture du Bas-Rhin, et des trois directions interministérielles des territoires, de la protection des populations, et de\ncohésion sociale de l'insertion du travail et de l'emploi.\nLes missions du SGC couvrent l'ensemble des fonctions RH, informatiques, comptables, logistiques, immobilières, et de\nrelations au public (hors communication).\nCes missions constituent le socle du fonctionnement des services dont le périmètre servi atteint le millier d'agents sur des\nimplantations multiples ; Préfecture, Hôtel du Préfet, sous-préfectures, cité administrative, et autres sites externes.\nLe Service de l'Innovation, de la Donnée et des systèmes d'information et de communication a en charge l'ensemble des\nfonctions informatiques et téléphoniques. Elle recouvre la conduite de l'évolution des usages numériques, les projets,\nl'exploitation et la maintenance des serveurs et réseaux, ainsi que le déploiement et la maintenance des postes et\napplications utilisés par les services et les agents.\nLe SIDSIC assure également des missions spécifiques liées à l'Infrastructure Nationale Partageable des Transmissions (INPT) :\ncoordination départementale, programmation et maintenance des postes du périmètre police nationale.\nComposition et effectifs du service :\n22 agents dont 1 Chef de service, 3 responsables de bureau, 1 responsable SSI, 1 assistant gestion administrative, 15 agents et\n1 apprenti.\nLe data scientist est directement rattaché au chef de service.\n\nLiaisons hiérarchiques :\nSous l'autorité du Chef de bureau MIDIA.\nLiaisons fonctionnelles :\nLe corps préfectoral et tous services de la Préfecture, les DDI du département, le SGARE, autres structures administratives en\nfonction des conventions passées et des prestations de service offertes, la DINUM (Direction Interministérielle du\nNumérique), la DTNUM du ministère de l'Intérieur, le SGAMI EST, les ministères concernés.",
+    "dateCreation": "2026-03-05T09:15:19.618Z",
+    "dateActualisation": "2026-03-09T09:56:52.551Z",
+    "lieuTravail": {
+      "libelle": "67 - STRASBOURG",
+      "latitude": 48.584283,
+      "longitude": 7.77867,
+      "codePostal": "67000",
+      "commune": "67482"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "PREFECTURE DE DEPARTEMENT BAS-RHIN",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDD",
+    "typeContratLibelle": "CDD - 4 Mois",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "6 Mois",
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      }
+    ],
+    "salaire": {
+      "commentaire": "Fonction publique : catégorie B",
+      "complement1": "Ordinateur portable",
+      "complement2": "Téléphone mobile",
+      "listeComplements": [
+        {
+          "code": "4",
+          "libelle": "Ordinateur portable"
+        },
+        {
+          "code": "3",
+          "libelle": "Téléphone mobile"
+        },
+        {
+          "code": "14",
+          "libelle": "Indemnité transports"
+        },
+        {
+          "code": "8",
+          "libelle": "Restauration"
+        },
+        {
+          "code": "7",
+          "libelle": "Complémentaire santé"
+        }
+      ]
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {},
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "7",
+    "qualificationLibelle": "Technicien",
+    "codeNAF": "84.11Z",
+    "secteurActivite": "84",
+    "secteurActiviteLibelle": "Administration publique générale",
+    "qualitesProfessionnelles": [
+      {
+        "libelle": "Avoir l'esprit d'équipe",
+        "description": "Capacité à travailler et à se coordonner avec les autres au sein de l'entreprise pour réaliser les objectifs fixés."
+      },
+      {
+        "libelle": "Faire preuve de curiosité, d'ouverture d'esprit",
+        "description": "Capacité à aller chercher au-delà de ce qui est donné à voir, à s'ouvrir sur la nouveauté et à investiguer pour comprendre et agir de façon appropriée."
+      },
+      {
+        "libelle": "Faire preuve de rigueur et de précision",
+        "description": "Capacité à réaliser des tâches en suivant avec exactitude les règles, les procédures, les instructions qui ont été fournies, sans réaliser d'erreur et à transmettre clairement des informations. Se montrer ponctuel et respectueux des règles de savoir-vivre usuelles."
+      }
+    ],
+    "trancheEffectifEtab": "500 à 999 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/204XYVL"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "205PFCL",
+    "intitule": "Neo4j Database Engineer (H/F) - Data & Lutte contre la fraude (H/F)",
+    "description": "Contexte\n\nDans le cadre du renforcement d'une plateforme dédiée à la lutte contre la fraude et le blanchiment d'argent (LCB-FT), notre client recherche un Neo4j Database Engineer.\n\nVous interviendrez au sein d'un environnement data critique, caractérisé par des volumétries très importantes (milliards de nœuds et relations), avec un rôle à la fois technique et fonctionnel.\n\nVos missions\nAdministration & performance\nAdministrer la base de données Neo4j (hébergement IaaS)\nOptimiser les performances et gérer la volumétrie\nAssurer les sauvegardes, la maintenance et la gestion des accès\nGarantir la qualité des données\nModélisation des données\nRecueillir et analyser les besoins métiers\nConcevoir et faire évoluer le modèle de données graph\nCollaborer avec les équipes Data Engineering\nDéveloppement & optimisation\nDévelopper et optimiser les requêtes Cypher\nAméliorer les performances des API exploitant la base\nGarantir la scalabilité des traitements\nGestion de la plateforme\nAdministrer les outils associés (dont solutions de visualisation type Linkurious)\nParticiper aux mises en production\nGérer les habilitations\nContribution aux cas d'usage\nCollaborer avec les équipes métiers (fraude / conformité)\nParticiper à la mise en œuvre de scénarios analytiques\nContribuer à des analyses à forte valeur ajoutée\nContribution projet\nRéaliser des estimations de charge\nRédiger la documentation technique\n\nProfil recherché\nFormation supérieure en informatique / data\nExpérience significative (4 ans minimum) en bases de données / data engineering\nExpertise sur Neo4j indispensable\n\nCompétences techniques\nMaîtrise des bases de données NoSQL\nExcellente maîtrise du langage Cypher\nExpérience en modélisation de données graph\nCompétences en administration et optimisation de bases\nBonne maîtrise de Python\nExpérience en data engineering\nCompétences complémentaires\nConnaissance d'outils de visualisation type Linkurious\nNotions en Graph Data Science\n\nCompétences attendues\nCapacité d'analyse et de compréhension des besoins\nRigueur et sens de l'organisation\nCapacité à travailler en environnement complexe\nBon relationnel avec des équipes techniques et métiers\n\nEnvironnement\nPlateforme data à forte volumétrie\nArchitecture orientée graph\nContexte réglementaire exigeant (fraude / conformité)",
+    "dateCreation": "2026-03-17T17:01:44.427Z",
+    "dateActualisation": "2026-03-18T13:02:42.984Z",
+    "lieuTravail": {
+      "libelle": "93 - Seine-Saint-Denis"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Ingénieur / Ingénieure data scientist",
+    "entreprise": {
+      "nom": "INFORMATIS TECHNOLOGY SYSTM",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDI",
+    "typeContratLibelle": "CDI",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "5 An(s)",
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300085",
+        "libelle": "Conduire des travaux d'études et de recherche",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      }
+    ],
+    "salaire": {
+      "libelle": "Annuel de 40000.0 Euros à 55000.0 Euros sur 12.0 mois"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {
+      "nom": "INFORMATIS TECHNOLOGY SYSTM - M. MARC SOREL",
+      "coordonnees1": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205PFCL",
+      "courriel": "Pour postuler, utiliser le lien suivant : https://candidat.francetravail.fr/offres/recherche/detail/205PFCL"
+    },
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "deplacementCode": "1",
+    "deplacementLibelle": "Jamais",
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "62.02A",
+    "secteurActivite": "62",
+    "secteurActiviteLibelle": "Conseil en systèmes et logiciels informatiques",
+    "trancheEffectifEtab": "3 à 5 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/205PFCL"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  },
+  {
+    "id": "204HYQL",
+    "intitule": "Chargé d'études SNDS (H/F)",
+    "description": "Affectation : Direction des maladies non transmissibles et des traumatismes (DMNTT) - Unité cancer\nPrise de fonction le 1er juin 2026\n\nMissions :\n\nRattaché(e) à l'unité Cancer, sous la responsabilité de la responsable d'unité, le data scientist aura pour mission de contribuer à développer, en collaboration avec les partenaires, des algorithmes d'identification des cancers cutanés à partir de données appariées. Après validation des algorithmes, le data scientist appliquera les algorithmes validés pour réaliser les estimations d'incidence (et, le cas échéant de prévalence) des cancers cutanés au niveau national et infranational.\n\nActivités :\n\n\n- Participer aux réunions collaboratives entre les différentes partenaires (Health Data Hub, registres des cancers, comité d'appui thématique, etc.).\n- A partir des données des différentes bases de données du SNDS : 1/ isoler les lignes de prestations (consultations, actes de chirurgie, actes de biologie, actes d'imagerie, médicaments.) dans les \n      différentes bases de données du SNDS (DCIR, PMSI) ; 2/ reconstruire les phases de diagnostic et de traitements des assurés pris en charge pour une lésion suspecte de cancers cutanés ; 3/ participer à \n      l'élaboration des algorithmes a priori.\n- Participer à l'évaluation des performances de ces algorithmes (par confrontation avec les cas validés par les registres des cancers).\n- Après validation des algorithmes : appliquer les algorithmes ayant des performances jugées satisfaisantes pour estimer l'incidence (et, le cas échéant, la prévalence) des cancers cutanés, au niveau \n       national et infranational.\n- Rédiger la documentation relative à la constitution de ces algorithmes.\n- Présenter les résultats intermédiaires et finaux aux partenaires \n- Mettre à disposition, dans un cadre collaboratif, la documentation sur les algorithmes et les programmes dans l'infrastructure du HDH pour alimenter la BOAS.\n- Participer à la valorisation des travaux (articles scientifiques, présentations en congrès.)\n\n",
+    "dateCreation": "2026-02-19T15:49:33.695Z",
+    "dateActualisation": "2026-02-24T16:59:47.065Z",
+    "lieuTravail": {
+      "libelle": "94 - ST MAURICE",
+      "latitude": 48.814865,
+      "longitude": 2.45893,
+      "codePostal": "94410",
+      "commune": "94069"
+    },
+    "romeCode": "M1405",
+    "romeLibelle": "Data scientist",
+    "appellationlibelle": "Data scientist",
+    "entreprise": {
+      "nom": "AGENCE NATIONALE DE SANTE PUBLIQUE",
+      "entrepriseAdaptee": false
+    },
+    "typeContrat": "CDD",
+    "typeContratLibelle": "CDD - 12 Mois",
+    "natureContrat": "Contrat travail",
+    "experienceExige": "E",
+    "experienceLibelle": "2 An(s)",
+    "formations": [
+      {
+        "codeFormation": "31026",
+        "domaineLibelle": "Data science",
+        "niveauLibelle": "Bac+3, Bac+4 ou équivalents",
+        "commentaire": "Ingénieur ",
+        "exigence": "S"
+      },
+      {
+        "niveauLibelle": "Bac+5 et plus ou équivalents",
+        "commentaire": "Master 2 de Bio-statistiques",
+        "exigence": "S"
+      }
+    ],
+    "competences": [
+      {
+        "code": "109527",
+        "libelle": "Adapter les outils de traitement statistique de données",
+        "exigence": "S"
+      },
+      {
+        "code": "300457",
+        "libelle": "Définir et faire évoluer des procédés de traitement de l'information",
+        "exigence": "S"
+      },
+      {
+        "libelle": "Maîtrise de Word, Excel, Power-Point, Outlook",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Capacité de communication orale et écrite",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Connaissance du langage SQL  ",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Compétence en data-management ",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Formation et habilitation SNDS ",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Maîtrise des logiciels de statistiques (SAS ou R) ",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Être force de proposition sur le data-management",
+        "exigence": "E"
+      },
+      {
+        "libelle": "Organisation et rigueur, autonomie",
+        "exigence": "E"
+      }
+    ],
+    "salaire": {
+      "commentaire": "Selon expérience et formation"
+    },
+    "dureeTravailLibelle": "35H/semaine\nTravail en journée",
+    "dureeTravailLibelleConverti": "Temps plein",
+    "alternance": false,
+    "contact": {},
+    "agence": {},
+    "nombrePostes": 1,
+    "accessibleTH": false,
+    "qualificationCode": "9",
+    "qualificationLibelle": "Cadre",
+    "codeNAF": "84.12Z",
+    "secteurActivite": "84",
+    "secteurActiviteLibelle": "Administration publique (tutelle) de la santé, de la formation, de la culture et des services sociaux, autre que sécurité sociale",
+    "qualitesProfessionnelles": [
+      {
+        "libelle": "Avoir l'esprit d'équipe",
+        "description": "Capacité à travailler et à se coordonner avec les autres au sein de l'entreprise pour réaliser les objectifs fixés."
+      },
+      {
+        "libelle": "Faire preuve de rigueur et de précision",
+        "description": "Capacité à réaliser des tâches en suivant avec exactitude les règles, les procédures, les instructions qui ont été fournies, sans réaliser d'erreur et à transmettre clairement des informations. Se montrer ponctuel et respectueux des règles de savoir-vivre usuelles."
+      },
+      {
+        "libelle": "Etre force de proposition",
+        "description": "Capacité à initier, imaginer des propositions nouvelles pour résoudre les problèmes identifiés ou améliorer une situation. Être proactif."
+      }
+    ],
+    "trancheEffectifEtab": "500 à 999 salariés",
+    "origineOffre": {
+      "origine": "1",
+      "urlOrigine": "https://candidat.francetravail.fr/offres/recherche/detail/204HYQL"
+    },
+    "offresManqueCandidats": false,
+    "contexteTravail": {
+      "horaires": [
+        "35H/semaine\nTravail en journée"
+      ]
+    },
+    "entrepriseAdaptee": false,
+    "employeurHandiEngage": false
+  }
+]
