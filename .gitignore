@@ -37,10 +37,10 @@ scrapy_cache/
 .scrapy/
 
 # Data files
-data/
-*.csv
-*.json
-*.xlsx
+# data/
+# *.csv
+# *.json
+# *.xlsx
 
 # OS files
 .DS_Store
