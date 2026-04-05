@@ -85,3 +85,17 @@ DOWNLOAD_DELAY = 1
 
 # Set settings whose default value is deprecated to a future-proof value
 FEED_EXPORT_ENCODING = "utf-8"
+
+# scraping/settings.py
+
+FEEDS = {
+    # The %(name)s placeholder automatically swaps with the spider's "name" attribute
+    # The %(time)s placeholder adds a timestamp so you don't overwrite yesterday's data
+    'data/raw/%(name)s/%(name)s_%(time)s.json': {
+        'format': 'json',
+        'encoding': 'utf8',
+        'store_empty': False,
+        'fields': None,  # Exports all fields in JobItem
+        'indent': 4,
+    }
+}
