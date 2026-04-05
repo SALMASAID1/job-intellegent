@@ -23,6 +23,8 @@ class SpiderConfig:
     max_pages: int = int(os.getenv("SCRAPING_MAX_PAGES", 5))
     output_dir: str = os.getenv("SCRAPING_OUTPUT_DIR", "data/raw")
 
+    serp_api: str = os.getenv("SERPAPI_API_KEY", "")
+
     def __post_init__(self):
         """Senior Move: Ensure the environment is ready before the spider starts."""
         if not os.path.exists(self.output_dir):
