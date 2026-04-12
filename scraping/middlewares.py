@@ -1,0 +1,435 @@
+# # Define here the models for your spider middleware
+# #
+# # See documentation in:
+# # https://docs.scrapy.org/en/latest/topics/spider-middleware.html
+
+# from scrapy import signals
+
+# # useful for handling different item types with a single interface
+# from itemadapter import ItemAdapter
+
+
+# class ScrapingSpiderMiddleware:
+#     # Not all methods need to be defined. If a method is not defined,
+#     # scrapy acts as if the spider middleware does not modify the
+#     # passed objects.
+
+#     @classmethod
+#     def from_crawler(cls, crawler):
+#         # This method is used by Scrapy to create your spiders.
+#         s = cls()
+#         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+#         return s
+
+#     def process_spider_input(self, response, spider):
+#         # Called for each response that goes through the spider
+#         # middleware and into the spider.
+
+#         # Should return None or raise an exception.
+#         return None
+
+#     def process_spider_output(self, response, result, spider):
+#         # Called with the results returned from the Spider, after
+#         # it has processed the response.
+
+#         # Must return an iterable of Request, or item objects.
+#         for i in result:
+#             yield i
+
+#     def process_spider_exception(self, response, exception, spider):
+#         # Called when a spider or process_spider_input() method
+#         # (from other spider middleware) raises an exception.
+
+#         # Should return either None or an iterable of Request or item objects.
+#         pass
+
+#     async def process_start(self, start):
+#         # Called with an async iterator over the spider start() method or the
+#         # matching method of an earlier spider middleware.
+#         async for item_or_request in start:
+#             yield item_or_request
+
+#     def spider_opened(self, spider):
+#         spider.logger.info("Spider opened: %s" % spider.name)
+
+
+# class ScrapingDownloaderMiddleware:
+#     # Not all methods need to be defined. If a method is not defined,
+#     # scrapy acts as if the downloader middleware does not modify the
+#     # passed objects.
+
+#     @classmethod
+#     def from_crawler(cls, crawler):
+#         # This method is used by Scrapy to create your spiders.
+#         s = cls()
+#         crawler.signals.connect(s.spider_opened, signal=signals.spider_opened)
+#         return s
+
+#     def process_request(self, request, spider):
+#         # Called for each request that goes through the downloader
+#         # middleware.
+
+#         # Must either:
+#         # - return None: continue processing this request
+#         # - or return a Response object
+#         # - or return a Request object
+#         # - or raise IgnoreRequest: process_exception() methods of
+#         #   installed downloader middleware will be called
+#         return None
+
+#     def process_response(self, request, response, spider):
+#         # Called with the response returned from the downloader.
+
+#         # Must either;
+#         # - return a Response object
+#         # - return a Request object
+#         # - or raise IgnoreRequest
+#         return response
+
+#     def process_exception(self, request, exception, spider):
+#         # Called when a download handler or a process_request()
+#         # (from other downloader middleware) raises an exception.
+
+#         # Must either:
+#         # - return None: continue processing this exception
+#         # - return a Response object: stops process_exception() chain
+#         # - return a Request object: stops process_exception() chain
+#         pass
+
+#     def spider_opened(self, spider):
+#         spider.logger.info("Spider opened: %s" % spider.name)
+
+import random
+import base64
+from fake_useragent import UserAgent
+
+class RandomUserAgentMiddleware:
+    def __init__(self):
+        self.ua = UserAgent()
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        return cls()
+
+    def process_request(self, request, spider):
+        # Injects a random, real-world browser header into every request
+        request.headers["User-Agent"] = self.ua.random
+
+class ProxyRotatorMiddleware:
+    # Get these from https://free-proxy-list.net/
+    # Format: "http://IP:PORT" or "http://user:pass@IP:PORT"
+    PROXIES = [
+    "https://65.108.159.129:8081",
+    "https://20.27.14.220:8561",
+    "https://103.113.70.189:1081",
+    "https://200.174.198.32:8888",
+    "https://38.34.179.13:8451",
+    "https://194.71.227.149:80",
+    "https://20.78.118.91:8561",
+    "https://46.17.47.48:80",
+    "https://20.210.76.104:8561",
+    "https://20.210.76.178:8561",
+    "https://20.210.76.175:8561",
+    "https://20.27.15.49:8561",
+    "https://20.210.39.153:8561",
+    # "http://158.160.215.167:8123",
+    # "http://38.34.179.102:8444",
+    # "http://38.34.179.179:8449",
+    # "http://219.93.101.63:80",
+    # "http://219.93.101.60:80",
+    # "http://197.221.234.253:80",
+    # "http://104.168.93.120:8080",
+    # "http://91.132.92.231:80",
+    # "http://203.99.240.182:80",
+    # "http://32.223.6.94:80",
+    # "http://20.78.26.206:8561",
+    # "http://20.27.15.111:8561",
+    # "http://20.27.13.35:8561",
+    # "http://149.248.215.39:8081",
+    # "http://23.247.136.254:80",
+    # "http://109.236.88.82:80",
+    # "http://190.58.248.86:80",
+    # "http://50.122.86.118:80",
+    # "http://46.29.162.166:80",
+    # "http://190.119.132.62:80",
+    # "http://13.230.49.39:8080",
+    # "http://113.160.132.26:8080",
+    # "http://190.119.132.61:80",
+    # "http://95.214.9.93:3128",
+    # "http://185.212.119.154:3128",
+    # "http://192.73.244.36:80",
+    # "http://51.79.135.131:8080",
+    # "http://45.12.151.226:2829",
+    # "http://89.58.55.33:80",
+    # "http://47.238.203.170:50000",
+    # "http://151.236.24.38:80",
+    # "http://156.38.112.11:80",
+    # "http://159.223.225.118:8888",
+    # "http://213.157.6.50:80",
+    # "http://213.33.126.130:80",
+    # "http://194.158.203.14:80",
+    # "http://124.108.6.20:8085",
+    # "http://23.88.88.105:443",
+    # "http://89.116.51.164:8080",
+    # "http://139.162.200.213:80",
+    # "http://170.64.170.204:8080",
+    # "http://45.146.163.31:80",
+    # "http://8.212.177.126:8080",
+    # "http://23.88.88.102:80",
+    # "http://62.99.138.162:80",
+    # "http://38.34.179.64:8451",
+    # "http://38.145.208.209:8447",
+    # "http://219.65.73.81:80",
+    # "http://27.34.242.98:80",
+    # "http://103.125.31.222:80",
+    # "http://102.223.9.53:80",
+    # "http://34.44.49.215:80",
+    # "http://45.140.147.82:1081",
+    # "http://46.47.197.210:3128",
+    # "http://197.221.249.198:80",
+    # "http://97.74.87.226:80",
+    # "http://176.61.151.123:80",
+    # "http://219.93.101.62:80",
+    # "http://197.221.240.178:80",
+    # "http://178.156.224.42:3128",
+    # "http://41.220.22.7:80",
+    # "http://34.135.166.24:80",
+    # "http://103.144.209.104:8715",
+    # "http://103.30.211.34:80",
+    # "http://41.220.16.218:80",
+    # "http://200.69.83.203:999",
+    # "http://213.154.2.210:3128",
+    # "http://93.77.179.177:8888",
+    # "http://175.101.240.38:80",
+    # "http://128.14.92.89:3128",
+    # "http://88.1.150.79:3128",
+    # "http://150.241.106.173:8080",
+    # "http://41.220.16.213:80",
+    # "http://46.249.100.124:80",
+    # "http://103.48.71.58:83",
+    # "http://177.73.136.29:8080",
+    # "http://103.146.185.140:1111",
+    # "http://103.48.70.105:83",
+    # "http://201.234.50.194:3128",
+    # "http://34.50.41.219:3128",
+    # "http://160.25.197.66:3128",
+    # "http://103.229.127.31:7890",
+    # "http://178.212.12.162:3128",
+    # "http://85.239.59.252:7890",
+    # "http://147.45.167.84:3128",
+    # "http://217.76.245.80:999",
+    # "http://45.167.125.21:999",
+    # "http://159.203.61.169:80",
+    # "http://138.68.60.8:80",
+    # "http://209.97.150.167:80",
+    # "http://198.199.86.11:80",
+    # "http://38.226.240.242:8080",
+    # "http://185.246.118.204:3128",
+    # "http://8.219.97.248:80",
+    # "http://195.158.8.123:3128",
+    # "http://194.102.38.65:80",
+    # "http://37.27.6.46:80",
+    # "http://143.42.66.91:80",
+    # "http://8.213.128.6:8019",
+    # "http://217.114.14.38:3128",
+    # "http://79.132.136.58:3128",
+    # "http://94.158.34.211:3128",
+    # "http://147.231.163.133:80",
+    # "http://37.46.18.65:3128",
+    # "http://103.22.99.137:3125",
+    # "http://163.61.254.104:1111",
+    # "http://91.132.92.150:80",
+    # "http://38.145.220.96:8445",
+    # "http://178.66.48.32:80",
+    # "http://38.145.218.234:8447",
+    # "http://45.136.130.179:8453",
+    # "http://38.145.220.41:8444",
+    # "http://39.109.113.97:4090",
+    # "http://103.65.237.92:5678",
+    # "http://5.161.50.82:8118",
+    # "http://34.96.238.40:8080",
+    # "http://1.231.81.166:3128",
+    # "http://47.91.104.88:3128",
+    # "http://47.91.65.23:3128",
+    # "http://8.213.151.128:3128",
+    # "http://103.169.254.105:8080",
+    # "http://8.209.255.13:3128",
+    # "http://177.242.137.182:999",
+    # "http://77.91.77.220:3128",
+    # "http://201.159.99.37:8081",
+    # "http://38.7.206.186:999",
+    # "http://91.108.243.203:3128",
+    # "http://46.30.46.133:3128",
+    # "http://27.124.81.146:8080",
+    # "http://190.144.238.66:8080",
+    # "http://8.209.239.31:30000",
+    # "http://38.145.203.111:8450",
+    # "http://5.196.101.18:3128",
+    # "http://154.53.61.174:3128",
+    # "http://102.0.25.184:8080",
+    # "http://194.147.90.23:3128",
+    # "http://91.219.62.24:3128",
+    # "http://72.14.188.34:3128",
+    # "http://102.0.5.92:8080",
+    # "http://195.26.224.135:80",
+    # "http://38.145.203.35:8450",
+    # "http://202.133.88.173:80",
+    # "http://210.223.44.230:3128",
+    # "http://185.12.12.7:3128",
+    # "http://150.241.116.228:3128",
+    # "http://38.145.208.241:8447",
+    # "http://45.136.131.35:8452",
+    # "http://84.39.112.144:3128",
+    # "http://35.225.22.61:80",
+    # "http://156.67.63.180:3128",
+    # "http://168.222.254.88:3128",
+    # "http://197.221.234.252:80",
+    # "http://38.60.196.214:80",
+    # "http://201.219.22.2:3128",
+    # "http://94.159.101.131:3128",
+    # "http://193.23.194.147:3128",
+    # "http://72.56.85.224:3128",
+    # "http://193.23.209.44:3128",
+    # "http://20.27.11.248:8561",
+    # "http://13.36.243.194:9899",
+    # "http://176.126.164.213:80",
+    # "http://174.114.24.95:3128",
+    # "http://91.218.142.28:3128",
+    # "http://83.212.72.114:3128",
+    # "http://103.68.214.164:8080",
+    # "http://193.233.171.92:3128",
+    # "http://88.255.63.161:8080",
+    # "http://85.117.61.74:8080",
+    # "http://178.217.168.164:55443",
+    # "http://203.150.166.174:8080",
+    # "http://103.21.68.105:82",
+    # "http://103.70.114.80:8080",
+    # "http://38.34.179.66:8444",
+    # "http://65.108.203.36:18080",
+    # "http://45.136.130.188:8449",
+    # "http://174.138.119.88:80",
+    # "http://105.159.161.206:4145",
+    # "http://147.91.22.150:80",
+    # "http://138.197.68.35:4857",
+    # "http://209.135.168.41:80",
+    # "http://103.253.145.138:6980",
+    # "http://147.45.186.28:3128",
+    # "http://45.136.131.61:8448",
+    # "http://5.129.192.17:1080",
+    # "http://41.220.16.208:80",
+    # "http://68.62.138.143:3128",
+    # "http://136.239.91.201:3128",
+    # "http://41.220.16.211:80",
+    # "http://162.240.19.30:80",
+    # "http://103.78.98.74:8888",
+    # "http://172.237.73.24:80",
+    # "http://177.93.132.244:3128",
+    # "http://167.71.196.28:8080",
+    # "http://47.238.103.100:8888",
+    # "http://93.127.163.52:80",
+    # "http://183.110.216.159:8090",
+    # "http://89.43.132.242:8080",
+    # "http://180.191.233.220:8082",
+    # "http://181.225.73.104:999",
+    # "http://138.117.84.194:8080",
+    # "http://144.31.25.69:21064",
+    # "http://65.21.201.149:8080",
+    # "http://185.76.240.64:10001",
+    # "http://80.74.54.148:3128",
+    # "http://38.34.178.245:8446",
+    # "http://196.1.97.198:80",
+    # "http://45.136.130.195:8451",
+    # "http://38.145.220.82:8448",
+    # "http://212.231.191.23:80",
+    # "http://183.110.216.128:8090",
+    # "http://38.145.208.208:8444",
+    # "http://109.107.179.140:8090",
+    # "http://84.53.245.42:41258",
+    # "http://85.132.37.9:1313",
+    # "http://47.237.107.41:8081",
+    # "http://157.180.50.70:3128",
+    # "http://128.14.92.86:3128",
+    # "http://8.217.90.107:22520",
+    # "http://133.18.234.13:80",
+    # "http://164.90.138.101:3128",
+    # "http://103.94.3.62:3128",
+    # "http://181.78.195.38:8080",
+    # "http://81.85.74.176:3128",
+    # "http://31.46.33.59:53281",
+    # "http://103.66.62.177:8080",
+    # "http://45.149.92.147:5001",
+    # "http://45.136.130.194:8451",
+    # "http://81.177.160.200:80",
+    # "http://45.123.142.69:8181",
+    # "http://35.209.198.222:80",
+    # "http://191.103.219.225:48612",
+    # "http://45.136.131.25:8453",
+    # "http://182.53.202.208:8080",
+    # "http://185.76.240.169:10001",
+    # "http://185.76.240.167:10001",
+    # "http://8.219.64.245:3128",
+    # "http://24.152.58.100:999",
+    # "http://15.204.151.149:3128",
+    # "http://91.236.156.30:8282",
+    # "http://88.119.139.237:53281",
+    # "http://103.159.46.41:83",
+    # "http://103.124.197.234:8080",
+    # "http://105.174.43.194:8080",
+    # "http://157.20.100.10:1111",
+    # "http://182.52.229.165:8080",
+    # "http://103.161.153.177:1080",
+    # "http://115.127.176.210:2327",
+    # "http://157.90.10.15:3128",
+    # "http://209.38.25.137:3128",
+    # "http://5.255.123.43:1080",
+    # "http://185.114.73.2:1080",
+    # "http://185.76.240.203:10001",
+    # "http://5.42.213.90:3128",
+    # "http://220.88.5.106:80",
+    # "http://94.158.34.211:3128",
+    # "http://103.186.32.188:8080",
+    # "http://190.153.237.6:37453",
+    # "http://103.72.101.61:3128",
+    # "http://38.32.4.58:999",
+    # "http://103.158.57.25:8080",
+    # "http://84.247.187.120:3128",
+    # "http://95.214.10.165:3128",
+    # "http://189.124.91.145:7171",
+    # "http://45.128.220.217:3128",
+    # "http://37.187.74.125:80",
+    # "http://103.145.46.79:1452",
+    # "http://185.118.51.163:3128",
+    # "http://145.223.46.127:5677",
+    # "http://104.239.104.196:6420",
+    # "http://185.176.24.85:80",
+    # "http://216.24.57.163:80",
+    # "http://185.162.229.209:80",
+    # "http://31.57.42.147:6417",
+    # "http://45.67.214.104:80",
+    # "http://12.50.107.222:80",
+    # "http://23.227.39.203:80",
+    # "http://86.38.236.101:6385",
+    # "http://66.78.34.76:5695",
+    # "http://107.181.148.19:5879",
+    # "http://188.42.88.25:80",
+    # "http://198.105.100.234:6485",
+    # "http://199.34.229.68:80",
+    # "http://152.67.99.80:80",
+    # "http://23.227.38.46:80",
+    # "http://45.135.139.211:6514"
+    ]
+
+    def process_request(self, request, spider):
+        if self.PROXIES:
+            chosen_proxy = random.choice(self.PROXIES)
+            
+            if "@" in chosen_proxy:
+                # Handle proxies that require a username and password
+                protocol, rest = chosen_proxy.split("://")
+                auth_parts, address = rest.split("@")
+                request.meta["proxy"] = f"{protocol}://{address}"
+                auth_header = "Basic " + base64.b64encode(auth_parts.encode()).decode()
+                request.headers["Proxy-Authorization"] = auth_header
+            else:
+                # Handle standard free proxies
+                request.meta["proxy"] = chosen_proxy

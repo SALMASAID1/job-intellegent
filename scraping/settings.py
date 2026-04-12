@@ -99,3 +99,18 @@ FEEDS = {
         'indent': 4,
     }
 }
+
+
+# scraping/settings.py
+
+DOWNLOADER_MIDDLEWARES = {
+    # Update these paths to point to your new combined file
+    "scraping.middlewares.RandomUserAgentMiddleware": 400,
+    "scraping.middlewares.ProxyRotatorMiddleware": 410,
+    # Keep these disabled
+    "scrapy.downloadermiddlewares.useragent.UserAgentMiddleware": None,
+    "scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware": None,
+}
+
+# Ensure this is set to False
+ROBOTSTXT_OBEY = False

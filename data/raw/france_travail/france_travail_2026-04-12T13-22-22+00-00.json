@@ -1,5 +1,68 @@
 [
 {
+    "title": "Data Analyst / Data Scientist Junior (H/F) B.E. (H/F)",
+    "company": "BE.BELLANGER",
+    "location": "65 - Tarbes",
+    "description": "Dans le cadre du développement de nos activités data, B.E. BELLANGER \n\nrecherche un(e) Data Analyst / Data Scientist Junior pour rejoindre son équipe.\n\nVous interviendrez sur des projets d'analyse, de modélisation et de valorisation de données afin d'accompagner la prise de décision stratégique.\n\nMissions principales:\n\n1 Collecter, nettoyer et analyser des données (web scraping, bases internes, API.)\n2 Concevoir des tableaux de bord interactifs avec Power BI\n3 Développer des modèles de machine learning (régression, prédiction.) avec Python\n4 Évaluer les performances des modèles (R², métriques statistiques.)\n5 Participer à la structuration et à l'optimisation des bases de données\n6 Collaborer avec les équipes métiers pour comprendre les besoins",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206TLCN",
+    "source": "france_travail",
+    "salary": "Mensuel de 2150.0 Euros sur 12.0 mois",
+    "contract_type": "CDI",
+    "posted_date": "2026-04-10T17:17:42.570Z",
+    "skills_raw": [
+        "Adapter les outils de traitement statistique de données",
+        "Conduire des travaux d'études et de recherche",
+        "Définir et faire évoluer des procédés de traitement de l'information",
+        "Pyton",
+        "Power BI"
+    ]
+},
+{
+    "title": "Data Scientist - Operational Research (OR) F/H (H/F)",
+    "company": "Confidential",
+    "location": "92 - NEUILLY SUR SEINE",
+    "description": "Bienvenue chez JCDecaux !  \nChez JCDecaux, nous façonnons l'avenir de la communication extérieure.  \nNous nous engageons à être le média responsable et durable qui sert la communauté, tant en ville que dans les lieux de transport et de commerce. \nAu sein de la Direction DataCorp, en charge de la conception et de l'industrialisation des solutions d'optimisation au service des équipes business, nous recherchons un.e Data Scientist - OR (H/F) pour rejoindre une équipe pluridisciplinaire composée de Data Scientists, Data Engineers et Software Engineers.\n\nAu quotidien vous serez amené à :\n- Cadrer les problématiques métier (pricing, allocation, prévisions, optimisation de revenus / inventaire) avec les équipes business, data & produit.\n- Formaliser ces problématiques en modèles de Recherche Opérationnelle (PL, PLNE, PNL, heuristiques, métaheuristiques, simulation, etc.).\n- Concevoir, prototyper et implémenter des algorithmes d'optimisation en Python (du notebook au code prêt pour la prod).\n- Choisir, paramétrer et combiner des solveurs (open source et/ou commerciaux) en fonction des contraintes de performance, coûts et licences.\n- Concevoir des pipelines robustes : ingestion de données, nettoyage, feature engineering, préparation des paramètres pour les modèles d'optimisation.\n- Travailler avec les équipes data/engineering pour exposer les algorithmes sous forme de microservices déployés dans le cloud.\n- Réaliser des analyses de sensibilité et des tests A/B pour mesurer l'impact business des nouvelles stratégies d'optimisation.\n- Documenter les modèles, hypothèses, limites, et évangéliser les bonnes pratiques de Recherche Opérationnelle en interne.\n- Assurer une veille scientifique et technologique (nouveaux solveurs, frameworks OR, bonnes pratiques d'architecture pour l'optimisation).\n- Vous avez au moins 3 à 5 ans d'expérience en Recherche Opérationnelle appliquée (idéalement sur des sujets d'optimisation de revenus / pricing / allocation / supply / planning).\n- Formation Bac + 5/doctorat en Recherche Opérationnelle, Mathématiques appliquées, Informatique, Data Science ou équivalent.\n- Vous êtes à l'aise avec la théorie (modèles, preuves de complexité, relaxation, etc.) et avec l'implémentation pragmatique en production.\n- Vous avez déjà mis en production un ou plusieurs services (APIs, batchs ou services temps réel) dans un environnement cloud (AWS, GCP ou Azure).\n- Vous êtes capable de discuter avec des profils non techniques, de challenger les besoins métier et de proposer des compromis viables entre optimalité, temps de calcul et simplicité d'usage.\n- Autonome, rigoureux.se, vous savez prioriser, expliquer vos choix et travailler en équipe (data, produit, tech, business).\n\nCompétences requises:\n- Excellente maîtrise de Python.\n- Expérience avec un framework de modélisation (Pyomo, PuLP, OR-Tools, docplex) et un solveur (Gurobi, CPLEX, CBC, SCIP, OR-Tools (MIP/CP-SAT)\n- Solides bases en manipulation de données : pandas, NumPy ; bonus si expérience avec Spark ou frameworks distribués.\n- Programmation linéaire, linéaire en nombres entiers, éventuellement non linéaire.\n- Connaissance des grands classiques : problèmes d'affectation, de couverture, de tournées, de knapsack, de scheduling, de network flow, etc.\n- Capacité à choisir la bonne approche : modèle exact, heuristique, métaheuristique (tabu search, simulated annealing, genetic algorithms.) ou hybridation.\n- Bonnes pratiques de développement : git, revues de code, tests unitaires et d'intégration, CI/CD.\n- Capacité à vulgariser des modèles complexes et à argumenter vos choix auprès d'interlocuteurs variés.\n- Esprit de collaboration, curiosité scientifique et envie de faire évoluer l'état de l'art de l'optimisation dans l'entreprise.",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206SSHF",
+    "source": "france_travail",
+    "salary": "Annuel de 40000.0 Euros à 60000.0 Euros sur 12.0 mois",
+    "contract_type": "CDI",
+    "posted_date": "2026-04-10T11:56:32.999Z",
+    "skills_raw": [
+        "Adapter les outils de traitement statistique de données",
+        "Définir et faire évoluer des procédés de traitement de l'information"
+    ]
+},
+{
+    "title": "DATA SCIENTIST (H/F)",
+    "company": "PREFECTURE DE DEPARTEMENT BAS-RHIN",
+    "location": "67 - STRASBOURG",
+    "description": "Elle/il exploite, analyse et évalue la richesse de données structurées ou non, appartenant à l'administration ou non, pour établir\ndes scénarii permettant de comprendre et d'anticiper de futurs levier Métiers ou opérationnels pour l'administration.\nLa mission consistera à évaluer la qualité de service et la pertinence du système de ticketing et des processus associés afin\nd'identifier les leviers d'amélioration et d'optimiser la gestion du support utilisateur du Sidsic. Le principal travail consistera à\ntravailler, trier, analyser les données du système de ticketing.\n4 Appliquer des techniques (statistiques, text mining, comportemental, géolocalisation, ...) d'extraction et d'analyse\nd'informations, obtenues à partir de gisements de données (Système de ticketing)\n4 Obtenir des données adéquates, trouve les sources de données pertinentes, faire des recommandations sur les bases de\ndonnées à consolider, modifier, rapatrier, externaliser, internaliser\n4 Évaluer la qualité et la richesse des données, les analyser et en restitue les résultats pour ensuite les intégrer dans le\nsystème d'information cible du Métier\n4 Analyser les données pour traduire une problématique Métier en problème mathématiques/statistiques et\nréciproquement\n4 Comparer et évaluer différents modèles ou méthodes de calcul et anticiper les avantages et inconvénients dans un\nenvironnement Métier\n\nLe Sidsic gère les systèmes d'information de la préfecture et des DDI dans tous leurs sites : sièges, sous-préfectures, antennes,\nunités territoriales, abattoirs.\nMoyens individuels à disposition : ordinateur portable (NOÉMI) et smartphone.\n\nVotre environnement professionnel\nActivités du service :\nLe Secrétariat Général Commun du Bas-Rhin est une direction interministérielle en charge des fonctions support de la\npréfecture du Bas-Rhin, et des trois directions interministérielles des territoires, de la protection des populations, et de\ncohésion sociale de l'insertion du travail et de l'emploi.\nLes missions du SGC couvrent l'ensemble des fonctions RH, informatiques, comptables, logistiques, immobilières, et de\nrelations au public (hors communication).\nCes missions constituent le socle du fonctionnement des services dont le périmètre servi atteint le millier d'agents sur des\nimplantations multiples ; Préfecture, Hôtel du Préfet, sous-préfectures, cité administrative, et autres sites externes.\nLe Service de l'Innovation, de la Donnée et des systèmes d'information et de communication a en charge l'ensemble des\nfonctions informatiques et téléphoniques. Elle recouvre la conduite de l'évolution des usages numériques, les projets,\nl'exploitation et la maintenance des serveurs et réseaux, ainsi que le déploiement et la maintenance des postes et\napplications utilisés par les services et les agents.\nLe SIDSIC assure également des missions spécifiques liées à l'Infrastructure Nationale Partageable des Transmissions (INPT) :\ncoordination départementale, programmation et maintenance des postes du périmètre police nationale.\nComposition et effectifs du service :\n22 agents dont 1 Chef de service, 3 responsables de bureau, 1 responsable SSI, 1 assistant gestion administrative, 15 agents et\n1 apprenti.\nLe data scientist est directement rattaché au chef de service.\n\nLiaisons hiérarchiques :\nSous l'autorité du Chef de bureau MIDIA.\nLiaisons fonctionnelles :\nLe corps préfectoral et tous services de la Préfecture, les DDI du département, le SGARE, autres structures administratives en\nfonction des conventions passées et des prestations de service offertes, la DINUM (Direction Interministérielle du\nNumérique), la DTNUM du ministère de l'Intérieur, le SGAMI EST, les ministères concernés.",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206QFDD",
+    "source": "france_travail",
+    "salary": null,
+    "contract_type": "CDD",
+    "posted_date": "2026-04-08T15:10:36.059Z",
+    "skills_raw": [
+        "Adapter les outils de traitement statistique de données",
+        "Définir et faire évoluer des procédés de traitement de l'information"
+    ]
+},
+{
+    "title": "Alternance - Data Scientist F/H",
+    "company": "ENEDIS",
+    "location": "06 - NICE",
+    "description": "En tant qu'alternant Data Scientist, vous rejoindrez l'équipe Hypervision dédiés au pilotage en temps réel, à la performance opérationnelle et à l'amélioration continue des outils SI permettant d'accompagner les équipes terrain.\nEn rejoignant l'Hypervision, vous intégrerez une équipe au coeur de la transformation digitale du Domaine Opération, où la donnée, la supervision et la qualité de service sont essentielles.\nVous contribuerez à renforcer la fiabilité du pilotage, à optimiser les outils utilisés par les métiers, et à développer des solutions innovantes améliorant l'efficacité opérationnelle.\nVous collaborerez avec des experts en data et les équipes métier. Vos principales missions seront :\nAnalyse & Performance : Collecter, analyser et structurer les données pour produire des KPI, créer des tableaux de bord et contribuer au pilotage et aux analyses budgétaires.\nData Science & Modélisation : Développer et optimiser des modèles prédictifs, améliorer les algorithmes et renforcer la fiabilité des données.\nReporting & Outils SI :Produire des rapports automatisés, développer des outils ou automatisations et fournir des analyses ad hoc pour la prise de décision.\nOptimisation & Conformité : Améliorer les processus et outils, intégrer les exigences de sécurité et conformité, et contribuer aux contrôles internes.\nCoordination Technique : Assurer l'interface avec les équipes techniques, accompagner les utilisateurs, participer aux tests et proposer des améliorations pour optimiser les usages.\nVous participerez également à des projets variés pour répondre aux besoins des différents services de l'entreprise. Une prime d'intéressement avec abondement possible\nJusqu'à 10 jours de télétravail par mois (selon les métiers et sous validation de votre futur manager)\n30 jours de congés payés par an et 5 jours de congés supplémentaires pour révision.\nAide à l'emménagement possible et aide au passage du permis B\n100 % de votre titre d'abonnement pour vos trajets quotidiens pris en charge.\n\nVotre formation et votre parcours :\nActuellement en fin de cursus ingénieur, en formation Bac+5 sur deux ou 3 ans dans un cursus en Data Science, Informatique, Statistiques, Gestion de Projet SI ou équivalent.\nMerci de joindre à votre candidature votre CV, accompagné de vos bulletins de notes des 2 dernières années.\n\nTout en étant soumise au principe de neutralité religieuse et politique, Enedis ouvre ses postes à toutes les compétences, toutes les énergies et toutes les personnalités sans exclusion. Conformément aux engagements pris par Enedis en faveur de l'accueil et de l'intégration des personnes en situation de handicap, cet emploi est ouvert à toutes et à tous sous réserve de l'aptitude médicale délivrée par la médecine du travail.\n\nAssurez-vous d'avoir le diplôme correspondant à l'offre pour postuler.",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206PXHR",
+    "source": "france_travail",
+    "salary": "Mensuel de 810.0 Euros à 1801.0 Euros sur 12.0 mois",
+    "contract_type": "CDD",
+    "posted_date": "2026-04-08T12:52:18.794Z",
+    "skills_raw": [
+        "Capacité d'analyse / Esprit de synthèse",
+        "Esprit critique"
+    ]
+},
+{
     "title": "Data Scientist - Risque - Fraude - Conformité Bancaire (H/F)",
     "company": "INFORMATIS TECHNOLOGY SYSTM",
     "location": "94 - Val-de-Marne",
@@ -64,39 +127,6 @@
     ]
 },
 {
-    "title": "R&D Data Scientist (H/F)",
-    "company": "WIZBII",
-    "location": "44 - Nantes",
-    "description": "La société WIZBII recherche pour IRT JULES VERNE un Ingénieur R&D Data Scientist expérimenté H/F en CDI à temps plein. \n \nVos missions seront :\n\n-Participer au montage et à la réalisation des projets de recherche élaborés avec nos partenaires industriels\n\n-Proposer des prestations de recherche en apportant des solutions techniques aux Clients de l'IRT JV\n\n-Développer et programmer des algorithmes d'analyse de données basés sur l'Intelligence Artificielle en tenant compte des besoins et connaissances métiers des équipes CND, SHM et PHM\n\n-Comprendre et adresser les problématiques métiers CND, SHM et PHM et les traduire dans les algorithmes d'analyse par IA\n\n-Déployer des algorithmes d'analyse d'images (Computer vision.) pour traiter les données d'inspection visuelle, thermique et ultrasonore. dans le cadre de contrôles industriels automatisés\n\n-Nettoyer, structurer et analyser les données expérimentales collectées\n\n-Valider la robustesse et la fiabilité (= qualifier) des algorithmes d'IA déployés dans les applications industrielles\n\n-Communiquer les résultats et les solutions aux équipes de l'IRT et à nos partenaires ou clients\n\n-Rester en veille sur les nouvelles technologies et solutions de data science, expérimenter et évaluer ces nouvelles méthodes pour dépasser les verrous industriels actuels\n\nLes entretiens pour le poste se dérouleront à l'occasion d'une session de recrutement privée à Nantes le jeudi 9 avril de 16h à 20h lors de laquelle vous pourrez rencontrer les recruteurs de l'entreprise.",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206BXBM",
-    "source": "france_travail",
-    "salary": "Annuel de 45000.0 Euros à 50000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-27T09:30:05.355Z",
-    "skills_raw": [
-        "Adapter les outils de traitement statistique de données",
-        "Conduire des travaux d'études et de recherche",
-        "Définir et faire évoluer des procédés de traitement de l'information"
-    ]
-},
-{
-    "title": "Data Scientist - Neurosciences (H/F)",
-    "company": "Confidential",
-    "location": "91 - LONGJUMEAU",
-    "description": "Missions principales\nAccès et exploitation de bases de données de santé (SNDS)\nDéveloppement de modèles de NLP (traitement du langage naturel) sur données médicales\nExtraction et structuration de données cliniques\nCollaboration avec équipes médicales, juridiques et IT\nProduction d'analyses pour projets de recherche",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205ZYXG",
-    "source": "france_travail",
-    "salary": "Mensuel de 2500.0 Euros à 3000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-26T11:58:10.806Z",
-    "skills_raw": [
-        "Adapter les outils de traitement statistique de données",
-        "Conduire des travaux d'études et de recherche",
-        "Définir et faire évoluer des procédés de traitement de l'information",
-        "Recherche"
-    ]
-},
-{
     "title": "Data scientist (H/F)",
     "company": "LITTLEBIGCODE",
     "location": "75 - PARIS 17",
@@ -124,30 +154,73 @@
     "skills_raw": []
 },
 {
-    "title": "Forward-Deployed Data Scientist II (H/F)",
-    "company": "Confidential",
-    "location": "75 - PARIS 09",
-    "description": "VOS RESPONSABILITÉS\nDynamisée par l'enthousiasme autour de BrazeAI, notre base de clients continue de croître et nous renforçons nos équipes ! Rejoignez notre équipe de Field Data Scientists, un groupe d'experts techniques créatifs qui collaborent étroitement avec les clients pour assurer leur réussite. À ce poste, vous :\n- Collaborerez avec les équipes Analytics/BI des clients et les équipes Braze pour définir les cas d'usage, intégrer les données, mettre en place les pipelines et configurer les modèles de machine learning\n- Étendrez les capacités du produit en améliorant l'architecture et en développant des pipelines de données, des API et des composants réutilisables\n- Travaillerez en étroite collaboration avec l'équipe de développement des pipelines RL afin d'améliorer et de faire évoluer nos algorithmes d'apprentissage par renforcement\n- Contribuerez à définir la stratégie produit et la feuille de route de Braze grâce aux retours clients et à votre expertise technique\n- Apporterez une expertise technique continue afin de favoriser l'adoption de la solution, d'obtenir des résultats mesurables et d'assurer le succès durable des clients",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205QNTQ",
+    "title": "Data Analytics Engineer - Microsoft Fabric (H/F)",
+    "company": "ATALIAN",
+    "location": "94 - Vitry-sur-Seine",
+    "description": "Chaque jour, les 43 000 collaborateurs d'ATALIAN France, Groupe leader des services externalisés aux entreprises, s'engagent et accompagnent les entreprises et collectivités en façonnant avec elles les solutions adaptées à leurs besoins.\n\nATALIAN recrute pour sa direction des systèmes d'information, un/une RData Analytics Engineer - Microsoft Fabric (H/F) en CDI basé.e sur notre siège de Vitry sur Seine (94).\n\nDans le cadre de notre transformation data-driven, nous renforçons notre équipe Data pour accélérer l'industrialisation de nos pipelines data sur Microsoft Fabric, au service de nos métiers en leur proposant des indicateurs de performance.\n\nAu sein du département Data Factory, ce nouveau poste joue un rôle clé dans la construction et l'exploitation de l'actif data du Groupe. Il assure la conception et l'industrialisation des pipeline data, la modélisation décisionnelle, ainsi que la mise à disposition de reporting analytiques à forte valeur ajoutée. Il est responsable de la valorisation bout en bout des Data utilisées sur la plateforme FABRIC.\n\nMissions / Responsabilités clés :\n\nDans un contexte de forte croissance de nos volumes data (IoT, ticketing FM, contrats multisites), vous serez responsable du développement et de l'optimisation des pipelines data end-to-end sur Microsoft Fabric :\n\nConception et implémentation de pipelines Data Factory depuis la Landing Zone jusqu'aux couches Bronze, Silver et Gold.\nModélisation data warehouse et datamart en étoile (Star Schema) sur la couche Gold pour supporter l'analyse métier.\nCréation et optimisation de Semantic Models Power BI pour les dashboards exécutifs (selon les KPI du Groupe).\nAutomatisation des flux (Delta Lake, Notebook) et gouvernance des données sensibles (Purview).\nCollaboration avec les Data Analysts et Business Analysts pour aligner les modèles aux besoins.",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206STLJ",
     "source": "france_travail",
-    "salary": "Annuel de 70000.0 Euros à 110000.0 Euros sur 12.0 mois",
+    "salary": "Annuel de 50000.0 Euros à 60000.0 Euros sur 13.0 mois",
     "contract_type": "CDI",
-    "posted_date": "2026-03-18T16:18:03.264Z",
+    "posted_date": "2026-04-10T12:16:08.254Z",
+    "skills_raw": [
+        "Anglais technique",
+        "Business Intelligence (BI) - Informatique décisionnelle",
+        "Data engineer",
+        "Maîtrise d'un outil de gestion de flux (Kafka, Flink…)",
+        "Analyser, exploiter, structurer des données",
+        "Déployer, intégrer un logiciel, un système d'informations, une application",
+        "Gérer et maitriser des bases de données (SQL/NoSQL)",
+        "Modéliser une base de données",
+        "Paramétrer un logiciel métier et l'interfacer à d'autres applicatifs",
+        "Pipeline CI/CD avec Fabric et Git",
+        "développement de pipelines Médaillon",
+        "Connaissance des bonnes pratiques Fabric",
+        "Microsoft Fabric : Data Factory, Lakehouse, OneLak",
+        "modélisation Star Schema sur la couche Gold",
+        "Maîtrise des Semantic Models Power BI",
+        "SQL Server, Azure Data Lake Gen2, Power Query"
+    ]
+},
+{
+    "title": "Data Engineer - Data Solutions (H/F)",
+    "company": "Confidential",
+    "location": "92 - NEUILLY SUR SEINE",
+    "description": "Bienvenue chez JCDecaux !  \nAu sein de la Direction DataCorp, chargée de l'exploitation et de la valorisation des données à travers le groupe, nous recherchons un Data Engineer - Data Solutions (H/F) pour intégrer une équipe dynamique composée de Data Engineers, Data Scientists, Data Analysts et DevOps. Vous contribuerez à concevoir, industrialiser et opérer des Data Solutions destinées à nos clients internes (filiales) : ETL custom, algorithmes et méthodologies de production de données opérationnelles, génération d'insights, modèles de Machine Learning (prédiction, classification, optimisation, etc.).\n\nAu quotidien vous serez amené(e) à :\n-       Concevoir, développer et industrialiser des Data Solutions de bout-en-bout (de l'ingestion au monitoring) pour répondre aux besoins opérationnels des filiales.\n-       Construire et maintenir des pipelines de données (batch et/ou temps réel) robustes, performants et monitorés, pour alimenter ces solutions (ETL/ELT, APIs, pub/sub).\n-       Co-concevoir avec les Data Scientists et Data Analysts des algorithmes et méthodologies (segmentation, scoring, prévisions, optimisation, règles métier avancées, etc.) et les transformer en produits data industrialisés.\n-       Mettre en production des modèles de Machine Learning (MLOps) : packaging, déploiement, orchestration, suivi de performance, versioning des modèles et des datasets.\n-       Participer à la définition des architectures cibles des Data Solutions en vous appuyant sur la Data Platform \"Lakehouse\" de JCDecaux et sur les services Cloud disponibles.\n-       Optimiser la performance, la qualité, la fiabilité et les coûts d'exécution des Data Solutions (optimisation de requêtes, partitionnement, caching, choix de formats, dimensionnement infra).\n-       Évoluer à proximité des Product Owners dans la définition et delivery des Data Solutions..\n-       Contribuer à l'élaboration de bonnes pratiques d'architecture, de code, de tests et de monitoring (patterns de data products, data contracts, CI/CD, observabilité data) ;\n-       Assurer une veille technologique sur les architectures de data products, les bonnes pratiques Data Engineering / MLOps / ML Engineering, tester de nouveaux outils et partager vos retours (communautés internes, conférences, POC).\nAmoureux(se) de la Data, vous êtes motivé(e) par la création de solutions concrètes et utilisées au quotidien par les équipes opérationnelles. Vous aimez autant bâtir des pipelines robustes que transformer un algorithme en produit data fiable, scalable et maintenable.\nCurieux(se), autonome, vous avez le goût de l'optimisation et des approches algorithmiques, et vous savez travailler en proximité avec le métier pour comprendre les besoins et les traduire en solutions techniques pérennes.\nDe formation Bac +5 minimum de type école d'ingénieur ou université (informatique, mathématiques appliquées, data, statistiques, opérations de recherche ou équivalent), vous disposez d'au moins 3 ans d'expérience dans le traitement de données en environnement industriel, incluant le développement de solutions ou produits data sur une infrastructure Big Data ou Cloud.\nVous maîtrisez un environnement Cloud (AWS, Azure ou GCP) et avez déjà participé au déploiement d'applications ou services data en production.\nCompétences requises:\nMaîtrise des langages Python et SQL, avec de bonnes pratiques de développement (tests, packaging, revue de code, logging).\nMaîtrise des technologies de Data Engineering et de transformation :\nOutils de modélisation / transformation (dbt ou équivalent)\nConception d'ETL/ELT custom (Airflow, Dagster, etc.)\nStockage et traitement à l'échelle (Data Lake S3, Snowflake, Redshift ou équivalent)\n\nBonne compréhension des approches algorithmiques et des briques Data Science / ML :\nManipulation de données (pandas, PySpark, etc.)\nMise en production de modèles ...",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206SRRX",
+    "source": "france_travail",
+    "salary": "Annuel de 45000.0 Euros à 65000.0 Euros sur 12.0 mois",
+    "contract_type": "CDI",
+    "posted_date": "2026-04-10T11:48:38.280Z",
+    "skills_raw": [
+        "Data engineer",
+        "Analyser, exploiter, structurer des données"
+    ]
+},
+{
+    "title": "Data engineer - Lyon (69) (H/F)",
+    "company": "EPSYL",
+    "location": "69 - LYON 01",
+    "description": "A compétences égales, le poste est ouvert à tous.\n\nQUI SOMMES NOUS ET POURQUOI NOUS CHOISIR ? \nEPSYL est une société à forte composante de R&D positionnée dans le domaine des très hautes technologies. Nous concentrons notre activité autour des enjeux liés aux énergies décarbonées et à la transition énergétique en exploitant le potentiel des jumeaux numériques.\n\nNos différences :\nUne entreprise à taille humaine\nUne entreprise basée sur l'expertise scientifique et technique (jumeaux numériques)\nUne entreprise qui accompagne la création de start-up (incubateurs)\nUne culture d'entreprise forte avec un accompagnement pour une montée en compétences et un investissement sur la gestion de carrière.\n\nLe petit plus :\nUne équipe à l'esprit d'entreprise et d'innovation où nos primes et avantages s'ajoutent à la rémunération fixe (tickets restaurants, prime de fin d'année, prime vacances, RTT, télétravail, avantages liés à notre CSE.)\nLa rémunération est à négocier selon votre profil.\n\nCONTEXTE : \nNous recherchons un Data Engineer motivé pour participer à la conception, la structuration et l'optimisation de nos pipelines de données. Vous travaillerez en collaboration avec les data analysts, data scientists et équipes techniques pour garantir la disponibilité, la qualité et la fiabilité des données.\n\nMISSIONS : \nConcevoir, développer et maintenir des pipelines de données robustes et évolutifs.\nMettre en place et optimiser des architectures data (ETL/ELT).\nAssurer la qualité, la sécurité et la gouvernance des données.\nCollaborer avec les équipes internes pour comprendre leurs besoins et proposer des solutions adaptées.\nSuperviser les performances des systèmes de données et mettre en place des améliorations si nécessaire.\n\nPROFIL :\nUn bac+5 en informatique\nExpérience en tant que Data Engineer ou sur un poste similaire.\nMaîtrise d'outils et technologies data (ex. : Python, SQL, Spark, Airflow).\nConnaissance des environnements cloud (Azure, AWS ou GCP).\nSens de l'organisation, autonomie et capacité à travailler en équipe.\nCuriosité et envie d'apprendre.",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206PTWH",
+    "source": "france_travail",
+    "salary": "Annuel de 38000.0 Euros à 45000.0 Euros sur 12.0 mois",
+    "contract_type": "CDI",
+    "posted_date": "2026-04-08T11:47:40.746Z",
     "skills_raw": []
 },
 {
-    "title": "SENIOR DATA SCIENTIST - IA et robotique embarquées (H/F)",
-    "company": "REEV SAS",
-    "location": "31 - Toulouse",
-    "description": "Principales responsabilités\n\nDéveloppement de modèles\n\n * Concevoir et entraîner des modèles de classification, de prédiction et de contrôle via Machine Learning et Deep Learning.\n * Analyser les données de séries temporelles à partir d'IMU, capteurs de pression, encodeurs et autres systèmes embarqués.\n\n Intégration de l'IA embarquée\n\n * Collaborer avec des ingénieurs en systèmes embarqués pour déployer des modèles dans des environnements d'exécution optimisés.\n * S'assurer que les modèles fonctionnent en temps réel avec des performances et une robustesse, élevées sur les systèmes embarqués.\n\nOpérations et infrastructure ML\n\n * Créer et maintenir des pipelines ML de bout en bout, de la collecte de données au déploiement et à la surveillance du modèle.\n * Exploiter les outils cloud pour les entrainements et leur monitoring.\n\n Collaboration et recherche\n\n * Travailler de manière transversale avec les équipes hardware, software et cliniques.\n * Contribuer à la recherche scientifique, aux brevets et aux publications, le cas échéant.\n * Améliorer en continu les algorithmes en se basant sur l'avancée de l'état de l'art\n\n Validation et itération\n\n * Participer aux tests utilisateurs et aux essais cliniques pour valider les performances du modèle.\n * Améliorer continuellement les algorithmes en fonction de l'utilisation réelle et des cas particuliers.\n   \n\n Profil recherché\n\n Compétences et expérience indispensables\n\n * 5+ années d'expérience professionnelle en Data Science, Ingénierie ML ou IA robotique.\n * Maîtrise des langages de programmation tels que Python, C++ ou similaire.\n * Maîtrise de X-Cube-AI et de l'environnement ST (CubeMX, CubeIDE).\n * Connaissance approfondie de TensorFlow et des outils de quantification/optimisation associés.\n * Expérience en MatLab ou Simulink.\n * Solides compétences en Python, y compris l'utilisation de TensorFlow ou PyTorch.\n * Solide compréhension en reinforcement learning, théorique et pratique.\n * Expérience avec des modèles d'IA embarqués sur cible (microprocesseurs et/ou microcontrôleurs).\n * Solide expérience en analyse de séries temporelles et en modélisation prédictive.\n * Connaissance en traitement du signal et analyse des données issues des capteurs.\n * Familier avec les workflows ML Ops et le déploiement sur les systèmes embarqués.\n * Maîtrise de SQL, manipulation de bases de données.\n * Capacité avérée à travailler de manière indépendante et conduire des projets de l'idéation au déploiement.\n * Résolution de problèmes : Excellentes capacités d'analyse et de résolution de problèmes techniques complexes.\n * Gestion de projet : capacité à gérer plusieurs projets simultanément et respecter les délais dans un environnement en évolution rapide.\n * Maîtrise de l'anglais (écrit et parlé) - niveau B2 ou supérieur.\n\n  Points bonus\n\n * Expérience avec Isaac Sim de Nvidia ou d'autres simulateurs basés sur la physique.\n * Connaissances en mécatronique ou systèmes embarqués (Arduino, Jetson, Raspberry Pi).\n * Expérience en traitement du signal pour les IMU ou les données biomécaniques.\n * Expérience préalable dans les dispositifs médicaux ou la robotique embarquée.",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205MDMY",
+    "title": "Data Engineer IA Copilot Studio & Automatisation IA (H/F)",
+    "company": "BASSETTI GROUP",
+    "location": "75 - Paris (Dept.)",
+    "description": "Votre rôle se décline en 4 missions.\n\n1. Architecte d'Agents IA (Copilot Studio & RAG) : \n\n- Conception d'agents conversationnels évolués : Développer des copilotes capables de comprendre des contextes métiers complexes (réservations, logistique, support client).\n- Maîtrise du RAG (Retrieval-Augmented Generation) : Connecter les agents aux bases de connaissances internes via Azure AI Search pour garantir des réponses précises, sourcées et sécurisées.\n- Optimisation LLM : Intégrer et paramétrer les modèles via Azure OpenAI (GPT-4o, etc.) en mettant l'accent sur le Prompt Engineering de haut niveau.\n\n2. Orchestration & Automatisation \"Agentique\" : \n\n- Workflows Actionnables : Utiliser Power Automate pour permettre aux copilotes de déclencher des actions réelles (mise à jour de CRM, envoi de rapports, validation de workflows).\n- Interconnexion : Développer des connecteurs personnalisés pour lier la Power Platform aux APIs propriétaires du groupe.\n\n3. Ingénierie de Données pour l'IA : \n\n- Pipelines Data : Industrialiser les flux d'ingestion (Batch/Real-time) via Azure Data Factory pour alimenter les moteurs d'indexation.\n- Gouvernance & Qualité : Structurer les données non structurées (PDF, wikis, bases documentaires) pour maximiser la pertinence des systèmes RAG.\n\n4. Innovation et acculturation : \n\n- Cadrage métier : Animer des ateliers avec les directions opérationnelles pour identifier les cas d'utilisation à ROI immédiat.\n- MVP & Scale : Passer rapidement du prototype à une solution robuste, surveillée et sécurisée (AI Guardrails).",
+    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206MWBD",
     "source": "france_travail",
-    "salary": "Annuel de 45000.0 Euros à 60000.0 Euros sur 12.0 mois",
+    "salary": "Annuel de 45000.0 Euros à 65000.0 Euros sur 12.0 mois",
     "contract_type": "CDI",
-    "posted_date": "2026-03-16T14:17:47.518Z",
+    "posted_date": "2026-04-07T10:09:08.853Z",
     "skills_raw": [
-        "Adapter les outils de traitement statistique de données",
-        "Définir et faire évoluer des procédés de traitement de l'information"
+        "Analyser, exploiter, structurer des données"
     ]
 },
 {
@@ -233,18 +306,6 @@
     ]
 },
 {
-    "title": "Data engineer - Lyon (69) (H/F)",
-    "company": "EPSYL",
-    "location": "69 - LYON 01",
-    "description": "A compétences égales, le poste est ouvert à tous.\n\n\nQUI SOMMES NOUS ET POURQUOI NOUS CHOISIR ? \nEPSYL est une société à forte composante de R&D positionnée dans le domaine des très hautes technologies. Nous concentrons notre activité autour des enjeux liés aux énergies décarbonées et à la transition énergétique en exploitant le potentiel des jumeaux numériques.\n\nNos différences :\nUne entreprise à taille humaine\nUne entreprise basée sur l'expertise scientifique et technique (jumeaux numériques)\nUne entreprise qui accompagne la création de start-up (incubateurs)\nUne culture d'entreprise forte avec un accompagnement pour une montée en compétences et un investissement sur la gestion de carrière.\n\nLe petit plus :\nUne équipe à l'esprit d'entreprise et d'innovation où nos primes et avantages s'ajoutent à la rémunération fixe (tickets restaurants, prime de fin d'année, prime vacances, RTT, télétravail, avantages liés à notre CSE.)\nLa rémunération est à négocier selon votre profil.\nCONTEXTE : \nNous recherchons un Data Engineer motivé pour participer à la conception, la structuration et l'optimisation de nos pipelines de données. Vous travaillerez en collaboration avec les data analysts, data scientists et équipes techniques pour garantir la disponibilité, la qualité et la fiabilité des données.\n\n\nMISSIONS : \nConcevoir, développer et maintenir des pipelines de données robustes et évolutifs.\nMettre en place et optimiser des architectures data (ETL/ELT).\nAssurer la qualité, la sécurité et la gouvernance des données.\nCollaborer avec les équipes internes pour comprendre leurs besoins et proposer des solutions adaptées.\nSuperviser les performances des systèmes de données et mettre en place des améliorations si nécessaire.\nPROFIL :\nUn bac+5 en informatique\nExpérience en tant que Data Engineer ou sur un poste similaire.\nMaîtrise d'outils et technologies data (ex. : Python, SQL, Spark, Airflow).\nConnaissance des environnements cloud (Azure, AWS ou GCP).\nSens de l'organisation, autonomie et capacité à travailler en équipe.\nCuriosité et envie d'apprendre.",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/206CVRQ",
-    "source": "france_travail",
-    "salary": "Annuel de 38000.0 Euros à 45000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-27T16:14:53.880Z",
-    "skills_raw": []
-},
-{
     "title": "Senior Data Engineer (H/F)",
     "company": "DEVOTEAM GROUP",
     "location": "31 - Toulouse",
@@ -254,50 +315,6 @@
     "salary": "Annuel de 42000.0 Euros à 55000.0 Euros sur 12.0 mois",
     "contract_type": "CDI",
     "posted_date": "2026-03-25T16:23:40.611Z",
-    "skills_raw": [
-        "Analyser, exploiter, structurer des données"
-    ]
-},
-{
-    "title": "Data Engineer (H/F)",
-    "company": "KEEPCOD",
-    "location": "44 - NANTES",
-    "description": "Qui sommes-nous ? \n\nHello, moi c'est Dorian. Je suis chargé de recrutement au sein de l'entreprise Keepcod. Bon, je ne vais pas vous mentir, rédiger des annonces ce n'est toujours pas mon activité préférée. mais promis, je vais faire en sorte que ça reste agréable à lire\n\nKeepcod, c'est une ESN Nantaise à taille humaine (environ 25 personnes). Ici, le leitmotiv, c'est le bien-être et le développement de nos équipes, aussi bien sur le plan pro que perso.\n\nEt concrètement, ça veut dire quoi ?\n\nON S'ADAPTE.\n\nParce que chaque consultant est différent, avec ses envies, ses contraintes, ses ambitions. Et c'est justement cette diversité qui fait la richesse de Keepcod.\n\nDiversité des profils, mais aussi des missions : start-ups, scale-ups, éditeurs, grands comptes. il y en a pour tous les goûts.\n\nEt surtout : pas de mission imposée à l'autre bout de la galaxie sous prétexte qu'il y a un tram à proximité. Chez Keepcod, on construit ensemble, on échange, et on valide les missions dans lesquelles vous allez vraiment vous projeter.\n\nCôté techno, on touche à pas mal de choses : PHP, JavaScript, Python, Java. et aujourd'hui, on développe aussi fortement notre expertise autour de la data.\n\nLe cœur historique de Keepcod, c'est le développement web, mais l'entreprise s'ouvre de plus en plus aux métiers de la data et du fonctionnel (PO, QA, coach agile, PM.).\n\nAlors oui, vous pouvez vous dire que tout ça ressemble à un discours bien rodé d'ESN. Et je vous comprends.\n\nLe plus simple pour vérifier ? Venez échanger directement avec moi (ou avec nos consultants). Vous pouvez me trouver sur LinkedIn : Dorian Le Normand, Keepcod.\n\nLe Poste :\n\nDans le cadre d'un projet chez l'un de nos clients, nous recherchons un-e Data Engineer avec un minimum de 5 ans d'expérience pour intervenir sur la conception et l'évolution d'une plateforme data.\n\nVous intégrerez une équipe pluridisciplinaire (data engineers, data analysts, data scientists, équipes métiers.) dans un environnement agile, avec des enjeux forts autour de la valorisation et de la fiabilité de la donnée.\n\nAprès une phase de prise en main fonctionnelle et technique, vous serez pleinement impliqué-e dans la structuration, l'optimisation et l'exploitation des flux de données.\n\nVos missions\n\nAu quotidien, vous serez amené à :\n\nInfrastructures de données :\n- Cartographier et documenter les différentes sources de données\n- Assurer la maintenance des applications data et des infrastructures en production\n- Concevoir des solutions robustes pour traiter de gros volumes de données en toute sécurité\n- Structurer les bases de données (modélisation, formats, sémantique)\n- Contribuer à la gestion des référentiels de données\n\nIntégration des données :\n- Collecter et stocker des données (structurées et non structurées) de manière sécurisée\n- Superviser et intégrer des données issues de sources multiples\n- Contrôler la qualité des données et garantir leur fiabilité\n- Nettoyer, transformer et valider les données pour leur exploitation\n\nAnimation & collaboration :\n- Participer à l'animation de la communauté technique autour de la data\n- Collaborer avec les équipes métiers et techniques pour faire évoluer les usages\n\nVeille technologique :\n- Assurer une veille sur les outils et technologies data\n- Proposer des améliorations des architectures et des solutions existantes\n\nEnvironnement Technique :\nSQL, Python, Java, Bash/Shell, Data Warehouse, Data Lake, Lakehouse, Apache Spark, pipelines ETL/ELT, streaming, Azure (ou équivalent), modélisation relationnelle et dimensionnelle (étoile, flocon), CI/CD,Git,\n\nProfil recherché\n\nNous recherchons avant tout un Data Engineer expérimenté (minimum 5 ans) qui aime comprendre la donnée, ses enjeux et son impact.\n\nQuelqu'un qui apprécie autant concevoir des architectures robustes que collaborer avec des équipes métiers",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205WSMH",
-    "source": "france_travail",
-    "salary": "Annuel de 38000.0 Euros à 48000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-24T09:49:59.477Z",
-    "skills_raw": [
-        "Adapter les outils de traitement statistique de données",
-        "Conduire des travaux d'études et de recherche",
-        "Définir et faire évoluer des procédés de traitement de l'information"
-    ]
-},
-{
-    "title": "Data Engineer (H/F)",
-    "company": "HOLENEK INGENIERIE",
-    "location": "44 - Nantes",
-    "description": "Dans le cadre d'une transformation data à fort enjeu, vous rejoignez une équipe dédiée à la construction d'une plateforme data robuste, scalable et industrialisée.\n\nL'objectif est de structurer durablement les flux de données, fiabiliser les traitements et mettre en place des architectures performantes permettant une exploitation efficace des données par les équipes métiers et analytiques.\n\nVous intervenez au cœur des problématiques d'architecture, de performance et de qualité de la donnée, dans une logique d'industrialisation et d'amélioration continue.\n\n\nEn tant que Data engineer, vos missions seront de : \n\n * Concevoir, développer et maintenir des pipelines de données industrialisés (ETL / ELT)\n * Mettre en place des architectures data robustes et scalables (datawarehouse / datalake)\n * Modéliser les données (modèles en étoile, normalisation, optimisation des performances)\n * Assurer la fiabilité, la qualité et la traçabilité des données (data quality, monitoring, alerting)\n * Optimiser les performances des traitements et des requêtes SQL\n * Automatiser les flux de données et les processus de traitement\n * Industrialiser les développements (versioning, CI/CD, bonnes pratiques)\n * Participer à la mise en place de standards techniques et à la réduction de la dette technique\n * Implémenter des mécanismes de gouvernance des données (catalogage, lineage, documentation)\n * Challenger les architectures existantes et proposer des solutions plus performantes\n\n * 5 ans d'expérience minimum sur un poste similaire\n   \n   \n    Vos expertises, notre force commune\n * Expérience confirmée en tant que Data Engineer\n * Excellente maîtrise de : * \n   SQL avancé\n * Outils de data preparation / orchestration (ex : Dataiku)\n * Outils BI (ex : Business Objects, en support)\n\n\n * Solides compétences en : * \n   Modélisation de données (dimensionnelle, normalisée)\n * Conception de pipelines de données\n * Optimisation des performances\n\n\n * Connaissance des principes de : * \n   DataOps / CI-CD\n * Data quality et data governance\n\n\n * Expérience avec des environnements volumétriques importants appréciée\n * Bonne compréhension des enjeux d'architecture data moderne\n\n Vos qualités humaines, nos valeurs partagées\n\n * Forte rigueur technique et exigence sur la qualité du code et des données\n * Esprit d'ingénierie et capacité à résoudre des problèmes complexes\n * Autonomie et sens des responsabilités\n * Capacité à challenger l'existant avec pragmatisme",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205SRYB",
-    "source": "france_travail",
-    "salary": "Annuel de 45000.0 Euros à 55000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-20T11:03:11.422Z",
-    "skills_raw": [
-        "Analyser, exploiter, structurer des données"
-    ]
-},
-{
-    "title": "Data Engineer Senior (H/F)",
-    "company": "INFORMATIS TECHNOLOGY SYSTM",
-    "location": "75 - Paris",
-    "description": "Dans le cadre du développement d'une plateforme data orientée IoT industriel, notre client recherche un Data Engineer Senior pour concevoir et faire évoluer des pipelines de données à forte volumétrie, en environnement cloud AWS.\n\nVous interviendrez sur des architectures modernes combinant temps réel, batch et analytics avancé, avec une forte exigence en performance, scalabilité et qualité des données.\n\nVos missions\nData Engineering & pipelines\n- Concevoir et maintenir des pipelines de données end-to-end (batch et temps réel)\n- Gérer l'ingestion, la transformation et la mise à disposition des données IoT\n- Développer des traitements distribués avec Spark / Flink\n- Optimiser les performances et la scalabilité des flux de données\n\nArchitecture & stockage\n- Concevoir des architectures data scalables (Lakehouse, time-series, données opérationnelles)\n- Mettre en place des solutions de stockage adaptées aux usages analytiques\n- Participer à la gouvernance et à la structuration des données\n\nAPI & services data\n- Développer des API robustes en Python (FastAPI)\n- Exposer les données et services pour les besoins métiers et analytiques\n\nStreaming & orchestration\n- Implémenter des architectures temps réel avec AWS Kinesis\n- Orchestrer les workflows batch avec Airflow\n\nQualité & observabilité\n- Garantir la qualité, la fiabilité et la traçabilité des données\n- Mettre en place des outils de monitoring et d'observabilité (Grafana, etc.)\n\nDevOps & industrialisation\n- Déployer et maintenir les infrastructures via Terraform / Terragrunt\n- Mettre en œuvre les bonnes pratiques CI/CD (GitLab)\n- Adopter une approche build-run-own des services data\n\nCollaboration\n- Travailler en étroite collaboration avec les équipes Data, Produit et Backend\n- Traduire les besoins métiers en solutions data industrialisées\n- Participer à un environnement Agile orienté amélioration continue\n\nEnvironnement technique\nCloud & infrastructure\n- AWS : S3, Lambda, Kinesis, ECS, Fargate, CloudWatch\n- Architectures serverless et temps réel\n\nData Platform\n- Databricks\n- Delta Lake / Lakehouse\n\nStreaming & traitement distribué\n- Apache Spark\n- Apache Flink\n\nDonnées\n- SQL (bases relationnelles)\n- Données temporelles (time-series)\n\nIoT\n- MQTT\n- AWS IoT / SiteWise\n- Modélisation d'actifs\n\nMonitoring\n- Grafana\n- InfluxDB\n\nDéveloppement\n- Python (FastAPI)\n- Scala\n\nDevOps\n- Terraform / Terragrunt\n- GitLab CI/CD\n\nOrchestration\n- Airflow\n\n\nCompétences requises :\nProfil recherché\n- Minimum 6 ans d'expérience en Data Engineering\n- Expertise confirmée sur AWS et architectures data modernes\n- Solide expérience en Spark / traitement distribué\n- Maîtrise des pipelines temps réel et batch\n- Expérience sur des environnements IoT ou industriels appréciée\n- Forte sensibilité aux problématiques de qualité et observabilité des données\n\nSoft skills\n- Esprit analytique et orienté solution\n- Autonomie et rigueur\n- Capacité à travailler dans des environnements complexes\n- Bon relationnel et esprit d'équipe",
-    "url": "https://candidat.francetravail.fr/offres/recherche/detail/205SMDW",
-    "source": "france_travail",
-    "salary": "Annuel de 50000.0 Euros à 60000.0 Euros sur 12.0 mois",
-    "contract_type": "CDI",
-    "posted_date": "2026-03-20T09:40:39.053Z",
     "skills_raw": [
         "Analyser, exploiter, structurer des données"
     ]
