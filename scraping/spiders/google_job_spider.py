@@ -1,24 +1,31 @@
 import json
 import scrapy
 from urllib.parse import urlencode
-from typing import Iterable, Dict
+from typing import  Dict
 
-from scraping.base_spider import BaseJobSpider
+from scraping.base_spider import BaseJobSpider ,SpiderConfig
 from scraping.items import JobItem
 
 class GoogleJobSpider(BaseJobSpider):
     name = "google_jobs"
     base_url = "https://serpapi.com/search.json"
 
-    def start_requests(self) -> Iterable[scrapy.Request]:
-        # Fetch API Key from settings (populated by .env)
-        api_key = self.settings.get("SERPAPI_API_KEY") or self.config.serp_api
+
+    def __init__(self, *args, **kwargs):
+        """ 
+        set is_api=True to bypass proxy/UA rotation middlewares
+        We want a direct, high-speed connection to our paid API.
+        """
+        config = SpiderConfig(is_api=True)
+        super().__init__(config=config, *args, **kwargs)
+
+    async def start(self):
+        # Change serp_api to api_key to match the SpiderConfig we wrote
+        api_key = self.settings.get("SERPAPI_API_KEY") or self.config.api_key
         
         if not api_key:
-            self.logger.error("SERPAPI_API_KEY is missing. Check your .env!" )
+            self.logger.error(" SERPAPI_API_KEY is missing!")
             return
-        
-        # self.logger.info(f"SERPAPI_API_KEY is {api_key} " )
 
         for keyword in self.config.keywords:
             params = {
@@ -30,9 +37,7 @@ class GoogleJobSpider(BaseJobSpider):
                 "api_key": api_key
             }
             
-            # Senior Move: Use urlencode for safety with special characters (e.g. C++, R&D)
-            query_string = urlencode(params)
-            url = f"{self.base_url}?{query_string}"
+            url = f"{self.base_url}?{urlencode(params)}"
             
             yield scrapy.Request(
                 url=url,
@@ -40,6 +45,7 @@ class GoogleJobSpider(BaseJobSpider):
                 meta={'keyword': keyword, 'page': 1, 'params': params},
                 dont_filter=True 
             )
+
 
     def parse(self, response):
         try:

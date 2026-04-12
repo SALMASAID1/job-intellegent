@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Scrapy settings for scraping project
 #
 # For simplicity, this file contains only settings considered important or
@@ -98,3 +103,26 @@ FEEDS = {
         'indent': 4,
     }
 }
+
+
+# France travail load from .env
+FT_CLIENT_ID = os.getenv("FT_CLIENT_ID")
+FT_CLIENT_SECRET = os.getenv("FT_CLIENT_SECRET")
+FT_TOKEN_URL = os.getenv("FT_TOKEN_URL")
+FT_API_URL = os.getenv("FT_API_URL")
+
+
+
+SCRAPINGBEE_API_KEY = os.getenv("SCRAPINGBEE_API_KEY")
+
+DOWNLOADER_MIDDLEWARES = {
+    'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
+    'scraping.middlewares.RandomUserAgentMiddleware': 400,
+    # ScrapingBee should run BEFORE the ProxyRotator
+    'scraping.middlewares.ScrapingBeeMiddleware': 500, 
+    'scraping.middlewares.ProxyRotatorMiddleware': 610,
+}
+
+
+raw_proxies = os.getenv("PROXY_LIST", "").split(",")
+PROXY_LIST = [p.strip() for p in raw_proxies if p.strip()]
