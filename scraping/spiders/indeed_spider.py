@@ -1,5 +1,6 @@
 
 from scraping.base_spider import BaseJobSpider
+from scraping.items import JobItem
 import scrapy
 import urllib.parse
 

@@ -22,7 +22,14 @@ class SpiderConfig:
     max_pages: int = int(os.getenv("SCRAPING_MAX_PAGES", 5))
     output_dir: str = os.getenv("SCRAPING_OUTPUT_DIR", "data/raw")
     
-    api_key: str = os.getenv("SERPAPI_API_KEY", "") 
+    api_key: str = os.getenv("SERPAPI_API_KEY", "")
+    is_api : bool = False
+
+    ft_client_id: str = os.getenv("FT_CLIENT_ID", "")
+    ft_client_secret: str = os.getenv("FT_CLIENT_SECRET", "") 
+
+    # ScrapyBee Key API
+    scrapingbee_api_key: str = os.getenv("SCRAPINGBEE_API_KEY", "")
 
     def __post_init__(self):
         if not os.path.exists(self.output_dir):

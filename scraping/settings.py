@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
 # Scrapy settings for scraping project
 #
 # For simplicity, this file contains only settings considered important or
@@ -23,7 +24,7 @@ ADDONS = {}
 #USER_AGENT = "scraping (+http://www.yourdomain.com)"
 
 # Obey robots.txt rules
-ROBOTSTXT_OBEY = True
+ROBOTSTXT_OBEY = False
 
 # Concurrency and throttling settings
 CONCURRENT_REQUESTS = 5
@@ -90,7 +91,6 @@ DOWNLOAD_DELAY = 0.5
 # Set settings whose default value is deprecated to a future-proof value
 FEED_EXPORT_ENCODING = "utf-8"
 
-# scraping/settings.py
 
 FEEDS = {
     # The %(name)s placeholder automatically swaps with the spider's "name" attribute
@@ -105,15 +105,22 @@ FEEDS = {
 }
 
 
-# scraping/settings.py
+# France travail load from .env
+FT_CLIENT_ID = os.getenv("FT_CLIENT_ID")
+FT_CLIENT_SECRET = os.getenv("FT_CLIENT_SECRET")
+FT_TOKEN_URL = os.getenv("FT_TOKEN_URL")
+FT_API_URL = os.getenv("FT_API_URL")
+
+
+
+SCRAPINGBEE_API_KEY = os.getenv("SCRAPINGBEE_API_KEY")
 
 DOWNLOADER_MIDDLEWARES = {
-    # Update these paths to point to your new combined file
-    "scraping.middlewares.RandomUserAgentMiddleware": 400,
-    "scraping.middlewares.ProxyRotatorMiddleware": 410,
-    # Keep these disabled
-    "scrapy.downloadermiddlewares.useragent.UserAgentMiddleware": None,
-    "scrapy.downloadermiddlewares.httpproxy.HttpProxyMiddleware": None,
+    'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
+    'scraping.middlewares.RandomUserAgentMiddleware': 400,
+    # ScrapingBee should run BEFORE the ProxyRotator
+    'scraping.middlewares.ScrapingBeeMiddleware': 500, 
+    'scraping.middlewares.ProxyRotatorMiddleware': 610,
 }
 
 
