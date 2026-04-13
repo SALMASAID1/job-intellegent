@@ -63,9 +63,13 @@ DOWNLOAD_DELAY = 0.5
 
 # Configure item pipelines
 # See https://docs.scrapy.org/en/latest/topics/item-pipeline.html
-#ITEM_PIPELINES = {
-#    "scraping.pipelines.ScrapingPipeline": 300,
-#}
+# Pipeline chain: Clean → NLP (spaCy) → Persist (PostgreSQL)
+# Lower number = higher priority (runs first)
+ITEM_PIPELINES = {
+    "scraping.pipelines.CleaningPipeline": 100,   # Dedup + validation
+    "scraping.pipelines.NLPPipeline": 200,         # Skill extraction (spaCy)
+    "scraping.pipelines.PostgresPipeline": 300,    # Upsert to Postgres
+}
 
 # Enable and configure the AutoThrottle extension (disabled by default)
 # See https://docs.scrapy.org/en/latest/topics/autothrottle.html

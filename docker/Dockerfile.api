@@ -1,1 +1,68 @@
+# =================================================================
+# Dockerfile.api — FastAPI Recommendation Service
+# =================================================================
+# Multi-stage build for FastAPI + BERT + FAISS
+# Pre-downloads the multilingual BERT model into Docker layer cache
 
+# ── Stage 1: Builder ──────────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+# System deps for psycopg2 compilation
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements-api.txt
+
+# Pre-download the BERT model at build time (~400MB, cached in layer)
+# This avoids downloading every time the container starts
+RUN PYTHONPATH=/install/lib/python3.11/site-packages \
+    /install/bin/python -c "\
+from sentence_transformers import SentenceTransformer; \
+SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2', \
+cache_folder='/models')"
+
+# ── Stage 2: Runtime ──────────────────────────────────────────────
+FROM python:3.11-slim AS runtime
+
+WORKDIR /app
+
+# Runtime-only system deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy installed packages from builder
+COPY --from=builder /install/lib /usr/local/lib
+COPY --from=builder /install/bin /usr/local/bin
+
+# Copy pre-downloaded BERT model
+COPY --from=builder /models /app/.cache/huggingface
+
+# Copy application code (only what the API needs)
+COPY api/ ./api/
+COPY recommendation/ ./recommendation/
+COPY database/ ./database/
+
+# Create embeddings directory (may be empty initially)
+RUN mkdir -p /app/data/embeddings
+
+# Environment
+ENV PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    TRANSFORMERS_CACHE=/app/.cache/huggingface
+
+EXPOSE 8000
+
+# Health check — probe FastAPI docs endpoint
+HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')" || exit 1
+
+# Production: 2 workers, no reload
+CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

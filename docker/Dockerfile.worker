@@ -1,0 +1,53 @@
+# =================================================================
+# Dockerfile.worker — Scraping + NLP Processing + DB Persistence
+# =================================================================
+# Multi-stage build to minimize final image size
+# Contains: Scrapy 2.14, spaCy (fr_core_news_md), SQLAlchemy 2.0
+
+# ── Stage 1: Builder ──────────────────────────────────────────────
+FROM python:3.11-slim AS builder
+
+WORKDIR /build
+
+# System deps for psycopg2 compilation
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    libpq-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements-worker.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements-worker.txt
+
+# Download spaCy French model at build time (cached in Docker layer)
+RUN /install/bin/python -m spacy download fr_core_news_md --target /install/lib/python3.11/site-packages/
+
+# ── Stage 2: Runtime ──────────────────────────────────────────────
+FROM python:3.11-slim AS runtime
+
+WORKDIR /app
+
+# Runtime-only system deps (libpq for psycopg2)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy installed packages from builder
+COPY --from=builder /install/lib /usr/local/lib
+COPY --from=builder /install/bin /usr/local/bin
+
+# Copy application code (only what the worker needs)
+COPY scraping/ ./scraping/
+COPY processing/ ./processing/
+COPY database/ ./database/
+COPY data/ ./data/
+COPY scrapy.cfg .
+
+# Environment
+ENV PYTHONPATH=/app \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Default command: run France Travail spider
+# Override in docker-compose or CLI: scrapy crawl indeed, etc.
+CMD ["scrapy", "crawl", "france_travail"]

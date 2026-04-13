@@ -1,0 +1,21 @@
+# =============================================================================
+# requirements-worker.txt — Scrapy + NLP Processing + DB Persistence
+# =============================================================================
+# Used by: docker/Dockerfile.worker, Airflow worker tasks
+
+# --- Core Scraping ---
+Scrapy==2.14.2
+python-dotenv==1.0.1
+fake-useragent==2.2.0
+itemadapter>=0.9.0
+
+# --- NLP Processing ---
+spacy==3.8.0
+# Model downloaded separately: python -m spacy download fr_core_news_md
+
+# --- Data Manipulation ---
+pandas==2.2.2
+
+# --- Database ---
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9

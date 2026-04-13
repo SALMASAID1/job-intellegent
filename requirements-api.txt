@@ -1,0 +1,23 @@
+# =============================================================================
+# requirements-api.txt — FastAPI Recommendation Service
+# =============================================================================
+# Used by: docker/Dockerfile.api
+
+# --- API Framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+pydantic==2.9.0
+
+# --- AI / ML ---
+sentence-transformers==3.0.1
+transformers==4.48.0
+faiss-cpu==1.8.0
+torch>=2.0.0
+
+# --- Database ---
+SQLAlchemy==2.0.30
+psycopg2-binary==2.9.9
+
+# --- Utilities ---
+python-dotenv==1.0.1
+numpy>=1.26.0
