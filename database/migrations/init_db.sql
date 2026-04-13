@@ -74,7 +74,7 @@ CREATE INDEX IF NOT EXISTS idx_skills_name ON skills USING btree (name);
 -- ─────────────────────────────────────────────
 DO $$
 BEGIN
-    RAISE NOTICE '✅ Job Intelligent database initialized successfully';
+    RAISE NOTICE '    Job Intelligent database initialized successfully';
     RAISE NOTICE '   Tables: companies, job_offers, skills';
     RAISE NOTICE '   Indexes: GIN on skills[], B-TREE on key columns';
 END $$;

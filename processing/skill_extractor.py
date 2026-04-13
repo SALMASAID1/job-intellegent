@@ -11,7 +11,6 @@ Patterns are loaded from data/skills_patterns.jsonl
 
 import logging
 import os
-import spacy
 import pandas as pd
 from processing.base_processor import BaseProcessor
 
@@ -25,6 +24,9 @@ class SkillExtractor(BaseProcessor):
     """Extracts technical skills from job descriptions using spaCy NER."""
 
     def __init__(self, patterns_path: str = None):
+        self._enabled = True
+        self._nlp = None
+
         if patterns_path is None:
             # Default path relative to project root
             patterns_path = os.path.join(
@@ -32,8 +34,27 @@ class SkillExtractor(BaseProcessor):
                 "data", "skills_patterns.jsonl"
             )
 
+        if not os.path.exists(patterns_path):
+            logger.warning(
+                f"Skill patterns file not found: {patterns_path} — skill extraction disabled"
+            )
+            self._enabled = False
+            return
+
+        try:
+            import spacy
+        except ImportError:
+            logger.warning("spaCy not installed — skill extraction disabled")
+            self._enabled = False
+            return
+
         logger.info(f"Loading spaCy model fr_core_news_md...")
-        self._nlp = spacy.load("fr_core_news_md", disable=["parser", "ner"])
+        try:
+            self._nlp = spacy.load("fr_core_news_md", disable=["parser", "ner"])
+        except OSError as e:
+            logger.warning(f"spaCy model not found: {e} — skill extraction disabled")
+            self._enabled = False
+            return
 
         # Add EntityRuler for pattern-based skill matching
         ruler = self._nlp.add_pipe("entity_ruler")
@@ -42,6 +63,14 @@ class SkillExtractor(BaseProcessor):
 
     def process(self, df: pd.DataFrame) -> pd.DataFrame:
         """Extract skills from the 'description' column."""
+        if not self._enabled or self._nlp is None:
+            df["skills"] = [[] for _ in range(len(df))]
+            return df
+
+        if "description" not in df.columns:
+            df["skills"] = [[] for _ in range(len(df))]
+            return df
+
         logger.info(f"    Extracting skills from {len(df)} descriptions...")
 
         df["skills"] = (

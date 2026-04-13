@@ -15,6 +15,8 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import PythonOperator
 from airflow.sensors.external_task import ExternalTaskSensor
+from airflow.models.dagrun import DagRun
+from airflow.utils.session import provide_session
 from datetime import datetime, timedelta
 
 default_args = {
@@ -23,6 +25,30 @@ default_args = {
     "retry_delay": timedelta(minutes=10),
     "execution_timeout": timedelta(hours=3),
 }
+
+
+@provide_session
+def _map_to_latest_scraping_run(execution_date, session=None, **_):
+    """Map the ETL logical date to the latest scraping_dag run.
+
+    - Scheduled runs (08:00) will typically map to the 06:00 scraping run.
+    - Manual runs map to the most recent manual/scheduled scraping run at or
+      before the ETL run time.
+    """
+
+    latest = (
+        session.query(DagRun)
+        .filter(DagRun.dag_id == "scraping_dag")
+        .filter(DagRun.execution_date <= execution_date)
+        .order_by(DagRun.execution_date.desc())
+        .first()
+    )
+
+    if latest is not None:
+        return latest.execution_date
+
+    # Fallback keeps backward-compatible behavior when no scraping runs exist yet.
+    return execution_date - timedelta(hours=2)
 
 with DAG(
     dag_id="etl_dag",
@@ -40,6 +66,7 @@ with DAG(
         task_id="wait_for_scraping",
         external_dag_id="scraping_dag",
         external_task_id="notify_scraping_complete",
+        execution_date_fn=_map_to_latest_scraping_run,
         timeout=7200,  # 2 hour timeout
         poke_interval=120,  # Check every 2 minutes
         mode="reschedule",  # Don't hold a worker slot while waiting

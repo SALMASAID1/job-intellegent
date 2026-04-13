@@ -22,18 +22,15 @@ class JobItem:
     contract_type: Optional[str] = None
     posted_date: Optional[str] = None
     skills_raw: List[str] = field(default_factory=list)
-    
-    # --- The Senior Addition: Deduplication ---
-    @property
-    def job_id(self) -> str:
-        """
-        Generates a unique deterministic ID based on the URL.
-        Prevents us from saving the same job twice in the database.
-        """
-        return hashlib.sha256(self.url.encode()).hexdigest()
+
+    # --- Deduplication ---
+    # Must be a real dataclass field so Scrapy's ItemAdapter/pipelines can
+    # read/write it (properties are not treated as supported fields).
+    job_id: str = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.job_id = hashlib.sha256(self.url.encode()).hexdigest()
 
     def to_dict(self):
-        """Helper to convert to dict and include the computed job_id."""
-        data = self.__dict__.copy()
-        data['job_id'] = self.job_id
-        return data
+        """Helper to convert to dict (including job_id)."""
+        return self.__dict__.copy()

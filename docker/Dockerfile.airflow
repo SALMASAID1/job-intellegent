@@ -29,6 +29,7 @@ COPY --chown=airflow:root airflow/dags/ /opt/airflow/dags/
 COPY --chown=airflow:root scraping/ /opt/airflow/scraping/
 COPY --chown=airflow:root processing/ /opt/airflow/processing/
 COPY --chown=airflow:root database/ /opt/airflow/database/
+COPY --chown=airflow:root recommendation/ /opt/airflow/recommendation/
 COPY --chown=airflow:root data/ /opt/airflow/data/
 COPY --chown=airflow:root scrapy.cfg /opt/airflow/
 

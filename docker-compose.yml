@@ -6,12 +6,14 @@
 #   docker compose up -d postgres api             # Core services
 #   docker compose run --rm worker scrapy crawl france_travail  # Run spider
 #   docker compose --profile airflow up -d         # Start Airflow
+#   docker compose --profile tools up -d pgadmin   # Postgres UI (pgAdmin)
 #   docker compose --profile production up -d      # Start Nginx
 #
 # Profiles:
 #   (default)    → postgres + api
 #   worker       → on-demand spider execution
 #   airflow      → scheduler + webserver + init
+#   tools        → dev utilities (pgAdmin, etc.)
 #   production   → nginx reverse proxy
 
 services:
@@ -92,6 +94,28 @@ services:
       - ji_network
 
   # ─────────────────────────────────────────────
+  # pgAdmin — PostgreSQL Web UI (optional)
+  # ─────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: ji_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+    ports:
+      - "${DOCKER_PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - ji_network
+    profiles:
+      - tools
+
+  # ─────────────────────────────────────────────
   # Airflow — Init (one-shot DB migration + admin user)
   # ─────────────────────────────────────────────
   airflow-init:
@@ -99,6 +123,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.airflow
     container_name: ji_airflow_init
+    env_file: .env
     entrypoint: /bin/bash
     command: >
       -c "airflow db migrate && airflow users create --username $${AIRFLOW_ADMIN_USER:-admin} --password $${AIRFLOW_ADMIN_PASSWORD:-admin} --firstname Admin --lastname User --role Admin --email $${AIRFLOW_ADMIN_EMAIL:-admin@jobintelligent.local} || true"
@@ -125,6 +150,7 @@ services:
     container_name: ji_airflow_web
     restart: unless-stopped
     command: airflow webserver --port 8080
+    env_file: .env
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -152,6 +178,7 @@ services:
     container_name: ji_airflow_scheduler
     restart: unless-stopped
     command: airflow scheduler
+    env_file: .env
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -159,7 +186,7 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       DATABASE_URL: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
     volumes:
-      - scraped_data:/opt/airflow/data
+      - ./scraping/data:/opt/airflow/data
     depends_on:
       postgres:
         condition: service_healthy
@@ -195,6 +222,8 @@ volumes:
   scraped_data:
     driver: local
   embeddings_data:
+    driver: local
+  pgadmin_data:
     driver: local
 
 # ─────────────────────────────────────────────

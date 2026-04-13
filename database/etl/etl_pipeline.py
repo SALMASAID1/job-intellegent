@@ -149,4 +149,4 @@ if __name__ == "__main__":
 
     etl = ETLPipeline(data_dir=args.data_dir)
     total = etl.run(source=args.source)
-    print(f"\n✅ ETL complete: {total} records loaded")
+    print(f"\n ETL complete: {total} records loaded")

@@ -8,6 +8,7 @@ Cleaning steps:
 """
 
 import logging
+import re
 import pandas as pd
 from processing.base_processor import BaseProcessor
 
@@ -16,6 +17,8 @@ logger = logging.getLogger(__name__)
 
 class DataCleaner(BaseProcessor):
     """Cleans raw scraped job data."""
+
+    _whitespace_re = re.compile(r"\s+")
 
     REQUIRED_FIELDS = ["title", "company", "source"]
 
@@ -50,12 +53,21 @@ class DataCleaner(BaseProcessor):
         return df
 
     def _clean_text_fields(self, df: pd.DataFrame) -> pd.DataFrame:
-        text_cols = df.select_dtypes(include="object").columns
-        for col in text_cols:
-            df[col] = (
-                df[col]
-                .fillna("")
-                .str.strip()
-                .str.replace(r"\s+", " ", regex=True)
-            )
+        object_cols = df.select_dtypes(include="object").columns
+        for col in object_cols:
+            df[col] = df[col].apply(self._clean_value)
         return df
+
+    @classmethod
+    def _clean_value(cls, value):
+        if value is None:
+            return ""
+
+        # pandas NaN shows up as float; avoid calling pd.isna on lists/dicts
+        if isinstance(value, float) and pd.isna(value):
+            return ""
+
+        if isinstance(value, str):
+            return cls._whitespace_re.sub(" ", value.strip())
+
+        return value
