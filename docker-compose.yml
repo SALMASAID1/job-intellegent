@@ -13,7 +13,6 @@
 #   (default)    → postgres + api
 #   worker       → on-demand spider execution
 #   airflow      → scheduler + webserver + init
-#   tools        → dev utilities (pgAdmin, etc.)
 #   production   → nginx reverse proxy
 
 services:
@@ -112,8 +111,7 @@ services:
         condition: service_healthy
     networks:
       - ji_network
-    profiles:
-      - tools
+
 
   # ─────────────────────────────────────────────
   # Airflow — Init (one-shot DB migration + admin user)
@@ -128,6 +126,9 @@ services:
     command: >
       -c "airflow db migrate && airflow users create --username $${AIRFLOW_ADMIN_USER:-admin} --password $${AIRFLOW_ADMIN_PASSWORD:-admin} --firstname Admin --lastname User --role Admin --email $${AIRFLOW_ADMIN_EMAIL:-admin@jobintelligent.local} || true"
     environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/logs
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
@@ -152,6 +153,9 @@ services:
     command: airflow webserver --port 8080
     env_file: .env
     environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/logs
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
@@ -180,13 +184,16 @@ services:
     command: airflow scheduler
     env_file: .env
     environment:
+      AIRFLOW_HOME: /opt/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/logs
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       DATABASE_URL: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
     volumes:
-      - ./scraping/data:/opt/airflow/data
+      - ./scraping/data/raw:/opt/airflow/data/raw
     depends_on:
       postgres:
         condition: service_healthy
