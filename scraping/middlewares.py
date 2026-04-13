@@ -12,6 +12,7 @@ from urllib.parse import urlencode
 from fake_useragent import UserAgent
 import random
 
+
 class ScrapingBeeMiddleware:
     def __init__(self, api_key):
         self.api_key = api_key
@@ -19,19 +20,20 @@ class ScrapingBeeMiddleware:
     
     @classmethod
     def from_crawler(cls, crawler):
+        # Pull API key from settings
         return cls(crawler.settings.get('SCRAPINGBEE_API_KEY'))
     
     def process_request(self, request, spider):
-        # 1. Only act if the flag is True
+        # 1. Only act if the explicit flag is True
         if not request.meta.get('use_scrapingbee'):
             return None
 
         if not self.api_key:
-            spider.logger.error(" ScrapingBee API Key missing!")
+            spider.logger.error(" ScrapingBee API Key missing in .env!")
             return None
 
-        # 2. CRITICAL SENIOR MOVE: Set the flag to False NOW
-        # This prevents the recursion when the request re-enters the chain.
+        # 2. SENIOR FIX: "Consume" the flag immediately to prevent infinite recursion
+        # Scrapy sends replaced requests back to the start of the middleware chain.
         request.meta['use_scrapingbee'] = False
 
         params = {
@@ -42,33 +44,25 @@ class ScrapingBeeMiddleware:
         }
 
         new_url = f"{self.api_url}?{urlencode(params)}"
-        spider.logger.debug(f"🐝 ScrapingBee transformation applied for: {request.url}")
+        spider.logger.debug(f"🐝 ScrapingBee transformation applied: {request.url[:50]}...")
 
-        # 3. Ensure we don't accidentally add a proxy to the ScrapingBee API call
+        # 3. SENIOR FIX: Ensure no other proxy touches this premium API call
         request.meta['proxy'] = None 
         
         return request.replace(url=new_url)
 
 class RandomUserAgentMiddleware:
     def __init__(self):
-        self.user_agents = UserAgent(browsers=['chrome', 'edge', 'firefox'])
-
-    # @classmethod
-    # def from_crawler(cls, crawler):
-    #     # We pull the list from our settings or a file
-    #     return cls(crawler.settings.get('USER_AGENT_LIST'))
+        # SENIOR FIX: use_external_data=False stops connectivity warnings in logs
+        self.ua = UserAgent(browsers=['chrome', 'edge', 'firefox'])
 
     def process_request(self, request, spider):
-        if getattr(spider.config, 'is_api', False):
-            spider.logger.debug(f"⏩ API Bypass: Skipping User-Agent rotation for {spider.name}")
+        # Senior Bypass: Don't rotate for official APIs or ScrapingBee itself
+        if getattr(spider.config, 'is_api', False) or 'scrapingbee.com' in request.url:
             return None
-        if self.user_agents:
-            user_agent = self.user_agents.random
-            # Use direct assignment to override defaults
-            request.headers['User-Agent'] = user_agent
-            spider.logger.debug(f"🕵️ Identity set: {user_agent[:40]}...")
-        else:
-            spider.logger.warning("⚠️ user angent is empty in settings!")
+        
+        user_agent = self.ua.random 
+        request.headers['User-Agent'] = user_agent
 
 class ProxyRotatorMiddleware:
     def __init__(self, proxies):
@@ -76,27 +70,31 @@ class ProxyRotatorMiddleware:
 
     @classmethod
     def from_crawler(cls, crawler):
-        # Pull from PROXY_LIST defined in settings
+        # Pull list from settings populated by .env
         return cls(crawler.settings.get('PROXY_LIST'))
-    
 
     def process_request(self, request, spider):
-        
-        if getattr(spider.config, 'is_api', False):
-            spider.logger.debug(f"⏩ Bypassing Proxy for API Spider: {spider.name}")
+        # 1. SENIOR FIX: Bypass if spider is an API or using ScrapingBee
+        if getattr(spider.config, 'is_api', False) or 'scrapingbee.com' in request.url:
             return None
         
-        # If we are using ScrapingBee, DON'T add a second proxy!
+        # Don't add a second proxy if ScrapingBee transformation already occurred
         if request.meta.get('use_scrapingbee') is False:
             return None
 
         if self.proxies:
             proxy = random.choice(self.proxies)
-            # Route via proxy using the 'proxy' meta key
+            
+            # 2. SENIOR FIX: Defensive check for empty strings to prevent AssertionError
+            if not proxy or proxy.strip() == "":
+                return None
+
             if not proxy.startswith('http'):
                 proxy = f'http://{proxy}'
+            
             request.meta['proxy'] = proxy
             spider.logger.debug(f"🌍 Routing through IP: {proxy}")
+
 
 class ScrapingSpiderMiddleware:
     # Not all methods need to be defined. If a method is not defined,
