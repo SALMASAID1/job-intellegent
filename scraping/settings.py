@@ -1,3 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Scrapy settings for scraping project
 #
 # For simplicity, this file contains only settings considered important or
@@ -19,12 +24,12 @@ ADDONS = {}
 #USER_AGENT = "scraping (+http://www.yourdomain.com)"
 
 # Obey robots.txt rules
-ROBOTSTXT_OBEY = True
+ROBOTSTXT_OBEY = False
 
 # Concurrency and throttling settings
-#CONCURRENT_REQUESTS = 16
-CONCURRENT_REQUESTS_PER_DOMAIN = 1
-DOWNLOAD_DELAY = 1
+CONCURRENT_REQUESTS = 5
+CONCURRENT_REQUESTS_PER_DOMAIN = 5
+DOWNLOAD_DELAY = 0.5
 
 # Disable cookies (enabled by default)
 #COOKIES_ENABLED = False
@@ -85,3 +90,40 @@ DOWNLOAD_DELAY = 1
 
 # Set settings whose default value is deprecated to a future-proof value
 FEED_EXPORT_ENCODING = "utf-8"
+
+
+FEEDS = {
+    # The %(name)s placeholder automatically swaps with the spider's "name" attribute
+    # The %(time)s placeholder adds a timestamp so you don't overwrite yesterday's data
+    'data/raw/%(name)s/%(name)s_%(time)s.json': {
+        'format': 'json',
+        'encoding': 'utf8',
+        'store_empty': False,
+        'fields': None,  # Exports all fields in JobItem
+        'indent': 4,
+    }
+}
+
+
+# France travail load from .env
+FT_CLIENT_ID = os.getenv("FT_CLIENT_ID")
+FT_CLIENT_SECRET = os.getenv("FT_CLIENT_SECRET")
+FT_TOKEN_URL = os.getenv("FT_TOKEN_URL")
+FT_API_URL = os.getenv("FT_API_URL")
+
+
+
+SCRAPINGBEE_API_KEY = os.getenv("SCRAPINGBEE_API_KEY")
+
+DOWNLOADER_MIDDLEWARES = {
+    'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,
+    'scraping.middlewares.RandomUserAgentMiddleware': 400,
+    # ScrapingBee should run BEFORE the ProxyRotator
+    'scraping.middlewares.ScrapingBeeMiddleware': 500, 
+    'scraping.middlewares.ProxyRotatorMiddleware': 610,
+}
+
+
+raw_proxies = os.getenv("PROXY_LIST", "").split(",")
+PROXY_LIST = [p.strip() for p in raw_proxies if p.strip()]
+
