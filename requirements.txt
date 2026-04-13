@@ -2,6 +2,7 @@
 Scrapy==2.14.2              # Latest stable in 2026
 scrapy-user-agents==0.1.1   # For Task 5 (Stealth)
 python-dotenv==1.0.1        # Managing France-Travail API Keys
+fake-useragent==2.2.0       # Generating a fake user agents
 
 # --- Data & Database ---
 pandas==2.2.2               # Data manipulation
@@ -16,5 +17,3 @@ faiss-cpu==1.8.0            # Vector Search Engine
 
 # --- Orchestration ---
 apache-airflow==3.1.8       # Workflow management
-
-fake-useragent
