@@ -7,9 +7,8 @@ Key design decisions:
 - company_id is a foreign key to the companies table
 """
 
-from sqlalchemy import String, Float, Text, ARRAY, ForeignKey, Index
-from sqlalchemy.orm import Mapped, mapped_column, relationship
-from typing import Optional, List
+from sqlalchemy import ARRAY, Column, Float, ForeignKey, Index, Integer, String, Text
+from sqlalchemy.orm import relationship
 from database.models.base import Base, TimestampMixin
 
 
@@ -18,29 +17,25 @@ class JobOffer(Base, TimestampMixin):
 
     __tablename__ = "job_offers"
 
-    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    id = Column(Integer, primary_key=True, autoincrement=True)
 
     # Deterministic dedup key — SHA256 of the URL
-    job_id: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    job_id = Column(String(64), unique=True, nullable=False, index=True)
 
-    title: Mapped[str] = mapped_column(String(200), nullable=False)
-    company_id: Mapped[Optional[int]] = mapped_column(
-        ForeignKey("companies.id", ondelete="SET NULL"), nullable=True
-    )
-    location: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
-    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
-    salary: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
-    salary_min: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
-    salary_max: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
-    contract_type: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
-    posted_date: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
-    source: Mapped[str] = mapped_column(String(50), nullable=False)
-    url: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    title = Column(String(200), nullable=False)
+    company_id = Column(Integer, ForeignKey("companies.id", ondelete="SET NULL"), nullable=True)
+    location = Column(String(100), nullable=True)
+    description = Column(Text, nullable=True)
+    salary = Column(String(200), nullable=True)
+    salary_min = Column(Float, nullable=True)
+    salary_max = Column(Float, nullable=True)
+    contract_type = Column(String(50), nullable=True)
+    posted_date = Column(String(50), nullable=True)
+    source = Column(String(50), nullable=False)
+    url = Column(String(500), nullable=True)
 
     # Skills array — PostgreSQL TEXT[] with GIN index
-    skills: Mapped[Optional[List[str]]] = mapped_column(
-        ARRAY(String), nullable=True, default=list
-    )
+    skills = Column(ARRAY(String), nullable=True, default=list)
 
     # Relationship
     company = relationship("Company", back_populates="job_offers")

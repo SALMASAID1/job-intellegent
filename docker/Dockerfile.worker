@@ -20,7 +20,8 @@ COPY requirements-worker.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements-worker.txt
 
 # Download spaCy French model at build time (cached in Docker layer)
-RUN /install/bin/python -m spacy download fr_core_news_md --target /install/lib/python3.11/site-packages/
+RUN PYTHONPATH=/install/lib/python3.11/site-packages \
+    python -m spacy download fr_core_news_md --target /install/lib/python3.11/site-packages/
 
 # ── Stage 2: Runtime ──────────────────────────────────────────────
 FROM python:3.11-slim AS runtime

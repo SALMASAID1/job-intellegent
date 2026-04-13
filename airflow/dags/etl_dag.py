@@ -48,14 +48,14 @@ with DAG(
     # ── Batch ETL (backup processing) ──
     run_etl = BashOperator(
         task_id="run_etl_pipeline",
-        bash_command="cd /app && python -m database.etl.etl_pipeline 2>&1",
+        bash_command="cd /opt/airflow && python -m database.etl.etl_pipeline 2>&1",
     )
 
     # ── Rebuild FAISS Embeddings Index ──
     rebuild_embeddings = BashOperator(
         task_id="rebuild_faiss_index",
         bash_command=(
-            "cd /app && python -c \""
+            "cd /opt/airflow && python -c \""
             "from recommendation.embeddings.embedding_generator import EmbeddingGenerator; "
             "gen = EmbeddingGenerator(); "
             "gen.generate_and_save()"

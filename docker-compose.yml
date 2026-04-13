@@ -101,16 +101,7 @@ services:
     container_name: ji_airflow_init
     entrypoint: /bin/bash
     command: >
-      -c "
-        airflow db migrate &&
-        airflow users create
-          --username $${AIRFLOW_ADMIN_USER:-admin}
-          --password $${AIRFLOW_ADMIN_PASSWORD:-admin}
-          --firstname Admin
-          --lastname User
-          --role Admin
-          --email $${AIRFLOW_ADMIN_EMAIL:-admin@jobintelligent.local} || true
-      "
+      -c "airflow db migrate && airflow users create --username $${AIRFLOW_ADMIN_USER:-admin} --password $${AIRFLOW_ADMIN_PASSWORD:-admin} --firstname Admin --lastname User --role Admin --email $${AIRFLOW_ADMIN_EMAIL:-admin@jobintelligent.local} || true"
     environment:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -140,6 +131,7 @@ services:
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
       AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW__WEBSERVER__SECRET_KEY:-change_me_in_production}
+      DATABASE_URL: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
     ports:
       - "${DOCKER_AIRFLOW_PORT:-8080}:8080"
     depends_on:
@@ -165,6 +157,7 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW__CORE__FERNET_KEY:-}
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DATABASE_URL: postgresql://${DB_USER:-job_user}:${DB_PASSWORD:-changeme}@postgres:5432/${DB_NAME:-job_intelligent}
     volumes:
       - scraped_data:/opt/airflow/data
     depends_on:

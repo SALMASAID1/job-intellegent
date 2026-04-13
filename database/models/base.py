@@ -1,33 +1,28 @@
+"""database.models.base
+
+SQLAlchemy declarative base + shared mixins.
+
+Important: Airflow 2.x pins SQLAlchemy 1.4, while the API/worker may use
+SQLAlchemy 2.x. Using the classic declarative style keeps these models
+compatible across both versions.
 """
-Database Base Model — SQLAlchemy 2.0 DeclarativeBase and TimestampMixin.
 
-All ORM models inherit from Base and optionally use TimestampMixin
-for automatic created_at/updated_at columns.
-"""
-
-from datetime import datetime
-from sqlalchemy import DateTime, func
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import Column, DateTime, func
+from sqlalchemy.orm import declarative_base
 
 
-class Base(DeclarativeBase):
-    """SQLAlchemy 2.0 DeclarativeBase — root for all ORM models."""
-    pass
+Base = declarative_base()
 
 
 class TimestampMixin:
-    """
-    Mixin that adds created_at and updated_at timestamp columns.
-    
-    - created_at: Set automatically by the database on INSERT
-    - updated_at: Set automatically by SQLAlchemy on UPDATE
-    """
-    created_at: Mapped[datetime] = mapped_column(
+    """Adds created_at and updated_at timestamp columns."""
+
+    created_at = Column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False,
     )
-    updated_at: Mapped[datetime] = mapped_column(
+    updated_at = Column(
         DateTime(timezone=True),
         onupdate=func.now(),
         nullable=True,

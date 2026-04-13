@@ -22,7 +22,7 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements-api.txt
 # Pre-download the BERT model at build time (~400MB, cached in layer)
 # This avoids downloading every time the container starts
 RUN PYTHONPATH=/install/lib/python3.11/site-packages \
-    /install/bin/python -c "\
+    python -c "\
 from sentence_transformers import SentenceTransformer; \
 SentenceTransformer('paraphrase-multilingual-MiniLM-L12-v2', \
 cache_folder='/models')"

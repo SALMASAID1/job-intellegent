@@ -34,22 +34,22 @@ with DAG(
     # ── Spider Tasks (parallel) ──
     france_travail_task = BashOperator(
         task_id="crawl_france_travail",
-        bash_command="cd /app && scrapy crawl france_travail 2>&1",
+        bash_command="cd /opt/airflow && scrapy crawl france_travail 2>&1",
     )
 
     google_jobs_task = BashOperator(
         task_id="crawl_google_jobs",
-        bash_command="cd /app && scrapy crawl google_jobs 2>&1",
+        bash_command="cd /opt/airflow && scrapy crawl google_jobs 2>&1",
     )
 
     indeed_task = BashOperator(
         task_id="crawl_indeed",
-        bash_command="cd /app && scrapy crawl indeed 2>&1",
+        bash_command="cd /opt/airflow && scrapy crawl indeed 2>&1",
     )
 
     linkedin_task = BashOperator(
         task_id="crawl_linkedin",
-        bash_command="cd /app && scrapy crawl linkedin 2>&1",
+        bash_command="cd /opt/airflow && scrapy crawl linkedin 2>&1",
     )
 
     # ── Completion notification ──

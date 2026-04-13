@@ -17,7 +17,10 @@ USER airflow
 
 # Copy project requirements (worker deps needed by DAGs)
 COPY --chown=airflow:root requirements-worker.txt /opt/airflow/
-RUN pip install --no-cache-dir -r /opt/airflow/requirements-worker.txt
+# NOTE: Airflow pins SQLAlchemy to a compatible version. Installing the project's
+# SQLAlchemy 2.x pin here breaks Airflow at runtime, so we filter it out.
+RUN grep -v -E '^SQLAlchemy==' /opt/airflow/requirements-worker.txt > /opt/airflow/requirements-airflow.txt \
+    && pip install --no-cache-dir --timeout 180 --retries 5 -r /opt/airflow/requirements-airflow.txt
 
 # Copy Airflow DAGs
 COPY --chown=airflow:root airflow/dags/ /opt/airflow/dags/
