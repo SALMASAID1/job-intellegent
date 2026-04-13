@@ -39,7 +39,7 @@ scrapy_cache/
 # Data files
 # data/
 # *.csv
-# *.json
+*.json
 # *.xlsx
 
 # OS files
