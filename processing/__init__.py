@@ -13,6 +13,7 @@ from processing.base_processor import BaseProcessor
 from processing.pipeline import ProcessingPipeline
 from processing.cleaner import DataCleaner
 from processing.skill_extractor import SkillExtractor
+from processing.salary_parser import SalaryParser
 from processing.normalizer import JobNormalizer
 
 __all__ = [
@@ -20,5 +21,6 @@ __all__ = [
     "ProcessingPipeline",
     "DataCleaner",
     "SkillExtractor",
+    "SalaryParser",
     "JobNormalizer",
 ]

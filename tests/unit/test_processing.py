@@ -201,3 +201,86 @@ class TestJobNormalizer:
         })
         result = normalizer.process(df)
         assert result["location"].iloc[0] == "Perpignan"
+
+
+# ─────────────────────────────────────────────
+# Salary Parsing Tests
+# ─────────────────────────────────────────────
+class TestSalaryParsing:
+    def test_france_travail_monthly_single(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("Mensuel de 2150.0 Euros sur 12.0 mois")
+        assert mn == 25800.0
+        assert mx == 25800.0
+
+    def test_france_travail_annual_range(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range(
+            "Annuel de 40000.0 Euros à 60000.0 Euros sur 12.0 mois"
+        )
+        assert mn == 40000.0
+        assert mx == 60000.0
+
+    def test_decimal_comma(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("Mensuel de 2 150,50 Euros")
+        assert mn == 25806.0
+        assert mx == 25806.0
+
+    def test_k_range(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("€60K-€80K a year")
+        assert mn == 60000.0
+        assert mx == 80000.0
+
+    def test_google_jobs_hourly_range(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("14 € à 16 € l'heure")
+        assert mn == 25480.0
+        assert mx == 29120.0
+
+    def test_google_jobs_hourly_single_decimal_comma(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("6,45 € l'heure")
+        assert mn == 11739.0
+        assert mx == 11739.0
+
+    def test_google_jobs_daily(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("575 € par jour")
+        assert mn == 126500.0
+        assert mx == 126500.0
+
+    def test_google_jobs_monthly_k_range(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("2,8 k € à 3,2 k € par mois")
+        assert mn == 33600.0
+        assert mx == 38400.0
+
+    def test_usd_hourly_word_currency(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("18 dollar per hour")
+        assert mn == 32760.0
+        assert mx == 32760.0
+
+    def test_can_disable_annualisation(self):
+        from processing.salary_parser import parse_salary_range
+
+        mn, mx = parse_salary_range("14 € à 16 € l'heure", annualize=False)
+        assert mn == 14.0
+        assert mx == 16.0
+
+    def test_empty_or_none(self):
+        from processing.salary_parser import parse_salary_range
+
+        assert parse_salary_range(None) == (None, None)
+        assert parse_salary_range("") == (None, None)

@@ -52,9 +52,14 @@ class SkillExtractor(BaseProcessor):
         try:
             self._nlp = spacy.load("fr_core_news_md", disable=["parser", "ner"])
         except OSError as e:
-            logger.warning(f"spaCy model not found: {e} — skill extraction disabled")
-            self._enabled = False
-            return
+            # The EntityRuler patterns used here only require tokenization.
+            # Falling back to a blank pipeline keeps extraction working in
+            # lightweight environments (e.g., Airflow images without the model).
+            logger.warning(
+                f"spaCy model fr_core_news_md not found ({e}). "
+                "Falling back to spacy.blank('fr') for pattern matching only."
+            )
+            self._nlp = spacy.blank("fr")
 
         # Add EntityRuler for pattern-based skill matching
         ruler = self._nlp.add_pipe("entity_ruler")

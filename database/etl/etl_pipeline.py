@@ -19,9 +19,11 @@ import pandas as pd
 from database.connection import SessionFactory
 from database.repositories.job_repository import JobRepository
 from database.repositories.company_repository import CompanyRepository
+from database.repositories.skill_repository import SkillRepository
 from processing.pipeline import ProcessingPipeline
 from processing.cleaner import DataCleaner
 from processing.skill_extractor import SkillExtractor
+from processing.salary_parser import SalaryParser
 from processing.normalizer import JobNormalizer
 
 logger = logging.getLogger(__name__)
@@ -39,6 +41,7 @@ class ETLPipeline:
         self._data_dir = Path(data_dir)
         self._pipeline = ProcessingPipeline([
             DataCleaner(),
+            SalaryParser(),
             SkillExtractor(),
             JobNormalizer(),
         ])
@@ -108,6 +111,10 @@ class ETLPipeline:
         with SessionFactory.session_scope() as session:
             job_repo = JobRepository(session)
             company_repo = CompanyRepository(session)
+            skill_repo = SkillRepository(session)
+
+            # Sync canonical skills reference table (for dashboards/analytics)
+            self._sync_skills_reference(skill_repo)
 
             for _, row in df.iterrows():
                 try:
@@ -118,6 +125,10 @@ class ETLPipeline:
                     company = company_repo.get_or_create(company_name)
 
                     # Build job data dict
+                    skills = row_dict.get("skills")
+                    if not skills:
+                        skills = row_dict.get("skills_raw") or []
+
                     job_data = {
                         "job_id": row_dict.get("job_id", ""),
                         "title": row_dict.get("title", ""),
@@ -125,11 +136,13 @@ class ETLPipeline:
                         "location": row_dict.get("location"),
                         "description": row_dict.get("description"),
                         "salary": row_dict.get("salary"),
+                        "salary_min": None if pd.isna(row_dict.get("salary_min")) else row_dict.get("salary_min"),
+                        "salary_max": None if pd.isna(row_dict.get("salary_max")) else row_dict.get("salary_max"),
                         "contract_type": row_dict.get("contract_type"),
                         "posted_date": row_dict.get("posted_date"),
                         "source": row_dict.get("source", "unknown"),
                         "url": row_dict.get("url"),
-                        "skills": row_dict.get("skills", []),
+                        "skills": skills,
                     }
 
                     job_repo.upsert(job_data)
@@ -139,6 +152,43 @@ class ETLPipeline:
                     logger.error(f"Failed to load row: {e}")
 
         return count
+
+    @staticmethod
+    def _sync_skills_reference(skill_repo: SkillRepository) -> None:
+        """Populate the skills reference table from skills_patterns.jsonl."""
+        try:
+            patterns_path = (
+                Path(__file__).resolve().parents[2]
+                / "data"
+                / "skills_patterns.jsonl"
+            )
+            if not patterns_path.exists():
+                logger.warning(
+                    f"Skills patterns file not found for sync: {patterns_path}. "
+                    "Skipping skills table sync."
+                )
+                return
+
+            skills_data = []
+            with open(patterns_path, encoding="utf-8") as fp:
+                for line in fp:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        skills_data.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        logger.warning("Skipping invalid JSONL line in skills patterns")
+
+            if not skills_data:
+                logger.warning("No skills patterns loaded; skills table sync skipped")
+                return
+
+            skill_repo.sync_from_patterns(skills_data)
+
+        except Exception as e:
+            # Never fail the ETL because of reference-table sync
+            logger.warning(f"Skills table sync failed: {e}")
 
 
 if __name__ == "__main__":

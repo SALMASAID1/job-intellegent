@@ -21,6 +21,8 @@ import hashlib
 
 from itemadapter import ItemAdapter
 
+from processing.salary_parser import parse_salary_range
+
 logger = logging.getLogger(__name__)
 
 
@@ -92,17 +94,27 @@ class NLPPipeline:
                 self._enabled = False
                 return
 
-            spider.logger.info("Loading spaCy model for skill extraction...")
-            self._nlp = spacy.load("fr_core_news_md", disable=["parser", "ner"])
+            spider.logger.info("Loading spaCy pipeline for skill extraction...")
+            try:
+                self._nlp = spacy.load("fr_core_news_md", disable=["parser", "ner"])
+                spider.logger.info("spaCy model loaded: fr_core_news_md")
+            except OSError as e:
+                # EntityRuler patterns only need tokenization.
+                spider.logger.warning(
+                    f"spaCy model fr_core_news_md not found ({e}). "
+                    "Falling back to spacy.blank('fr') for pattern matching only."
+                )
+                self._nlp = spacy.blank("fr")
+
             ruler = self._nlp.add_pipe("entity_ruler")
             ruler.from_disk(patterns_path)
-            spider.logger.info("spaCy model loaded successfully")
+            spider.logger.info("EntityRuler patterns loaded successfully")
 
         except ImportError:
             spider.logger.warning("spaCy not installed — NLP extraction disabled")
             self._enabled = False
         except OSError as e:
-            spider.logger.warning(f"spaCy model not found: {e} — NLP extraction disabled")
+            spider.logger.warning(f"spaCy pipeline init failed: {e} — NLP extraction disabled")
             self._enabled = False
 
     def process_item(self, item, spider):
@@ -178,13 +190,18 @@ class PostgresPipeline:
             company = self._company_repo.get_or_create(company_name)
 
             # Build job data for upsert
+            salary_text = adapter.get("salary")
+            salary_min, salary_max = parse_salary_range(salary_text)
+
             job_data = {
                 "job_id": adapter.get("job_id", ""),
                 "title": adapter.get("title", ""),
                 "company_id": company.id,
                 "location": adapter.get("location"),
                 "description": adapter.get("description"),
-                "salary": adapter.get("salary"),
+                "salary": salary_text,
+                "salary_min": salary_min,
+                "salary_max": salary_max,
                 "contract_type": adapter.get("contract_type"),
                 "posted_date": adapter.get("posted_date"),
                 "source": adapter.get("source", "unknown"),
