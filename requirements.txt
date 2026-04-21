@@ -10,10 +10,12 @@ SQLAlchemy==2.0.30          # For the Repository Pattern
 psycopg2-binary==2.9.9      # PostgreSQL driver
 
 # --- AI & NLP (Phase 4) ---
+numpy>=1.26.0,<2.0          # Embeddings arrays (FAISS ABI compatibility)
 spacy==3.8.0                # Industrial NLP
 transformers==4.48.0        # BERT Models
 sentence-transformers==3.0.1 # Simplified Semantic Search
 faiss-cpu==1.8.0            # Vector Search Engine
+torch>=2.0.0                # Required by sentence-transformers
 
 # --- Orchestration ---
 apache-airflow==3.1.8       # Workflow management

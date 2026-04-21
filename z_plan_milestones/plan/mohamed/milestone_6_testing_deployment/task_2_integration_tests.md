@@ -67,6 +67,29 @@ def test_full_recommendation_pipeline(test_db):
     enc = BertEncoder()
     vecs = enc.encode(["Data Engineer Python SQL"])
     assert vecs.shape == (1, 384)
+
+def test_resume_to_recommendation_flow(tmp_path):
+    """High-level integration: upload a resume -> parse -> recommend.
+
+    Notes:
+    - This requires the API to be running OR use TestClient.
+    - If the recommendation index is not built, assert 503 and document the setup.
+    """
+    from fastapi.testclient import TestClient
+    from api.main import create_app
+
+    client = TestClient(create_app())
+
+    p = tmp_path / "resume.txt"
+    p.write_text("Data Engineer\nSkills: Python, SQL", encoding="utf-8")
+
+    with p.open("rb") as f:
+        parse = client.post("/api/v1/resume/parse", files={"file": ("resume.txt", f, "text/plain")})
+    assert parse.status_code == 200
+    profile = parse.json()
+
+    rec = client.post("/api/v1/recommend", json=profile)
+    assert rec.status_code in (200, 503)
 ```
 
 ### 3. Run

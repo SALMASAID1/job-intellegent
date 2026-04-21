@@ -50,6 +50,17 @@ CREATE TABLE IF NOT EXISTS skills (
 );
 
 -- ─────────────────────────────────────────────
+-- Users (optional authentication)
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(320) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT now() NOT NULL,
+    updated_at TIMESTAMPTZ
+);
+
+-- ─────────────────────────────────────────────
 -- Performance Indexes
 -- ─────────────────────────────────────────────
 
@@ -69,12 +80,15 @@ CREATE INDEX IF NOT EXISTS idx_jobs_skills ON job_offers USING gin (skills);
 CREATE INDEX IF NOT EXISTS idx_skills_category ON skills USING btree (category);
 CREATE INDEX IF NOT EXISTS idx_skills_name ON skills USING btree (name);
 
+-- Users indexes
+CREATE INDEX IF NOT EXISTS idx_users_email ON users USING btree (email);
+
 -- ─────────────────────────────────────────────
 -- Confirmation
 -- ─────────────────────────────────────────────
 DO $$
 BEGIN
     RAISE NOTICE '    Job Intelligent database initialized successfully';
-    RAISE NOTICE '   Tables: companies, job_offers, skills';
+    RAISE NOTICE '   Tables: companies, job_offers, skills, users';
     RAISE NOTICE '   Indexes: GIN on skills[], B-TREE on key columns';
 END $$;

@@ -50,3 +50,11 @@ Thumbs.db
 tmp/
 temp/
 *.tex
+
+data/embeddings/*
+
+# Frontend
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/

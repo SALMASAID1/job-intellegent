@@ -9,14 +9,24 @@
 
 ## 🎯 Objective
 
-Connect the Power BI dashboard to the FastAPI recommendation endpoint via a Python visual.
+Connect a user interface to the FastAPI recommendation endpoint.
+
+This milestone already includes a Power BI path (Python visual). If the final deliverable is a **web UI (React)** with **resume upload**, use Tasks 5–6 in this same milestone:
+
+- Task 5: Resume/CV Parsing API
+- Task 6: React Web UI (Upload Resume → Recommendations)
 
 ---
 
 ## ✅ Prerequisites
 
 - FastAPI service running (Task 5 from Milestone 4)
+
+For the Power BI integration path:
 - Python visual enabled in Power BI (Options > Security > Enable Python visuals)
+
+For the React + resume upload path:
+- `POST /api/v1/resume/parse` implemented (Task 5)
 
 ---
 
@@ -63,6 +73,15 @@ in
 ```
 
 ---
+
+## 🌐 Alternative UI (React)
+
+If your final interface is a web app (React):
+
+- Use `POST /api/v1/resume/parse` to extract skills from the uploaded file
+- Then call `POST /api/v1/recommend` with the extracted/edited profile
+
+See: Task 5 + Task 6 for the detailed implementation plan.
 
 ## 🔀 Git Commands
 

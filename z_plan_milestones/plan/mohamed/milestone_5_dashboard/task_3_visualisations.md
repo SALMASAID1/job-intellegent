@@ -44,6 +44,10 @@ Design all 4 dashboard pages with charts, slicers, and cross-filtering.
 - Input: skill selector (multi-select slicer)
 - Output: table of top 10 recommended jobs with score
 
+Alternative (if final deliverable is a web UI):
+- React UI demo: upload resume → parse skills → request recommendations
+- The React UI should call the FastAPI endpoints (see Task 5 and Task 6)
+
 ### Design guidelines
 - Colour scheme: Purple (#7C3AED) for Salma's data, Blue (#2563EB) for Mohamed's features
 - All pages must have a page-level filter for date range

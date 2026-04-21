@@ -49,6 +49,9 @@ COPY api/ ./api/
 COPY recommendation/ ./recommendation/
 COPY database/ ./database/
 
+# Skill patterns used by resume parsing
+COPY data/skills_patterns.jsonl ./data/skills_patterns.jsonl
+
 # Create embeddings directory (may be empty initially)
 RUN mkdir -p /app/data/embeddings
 

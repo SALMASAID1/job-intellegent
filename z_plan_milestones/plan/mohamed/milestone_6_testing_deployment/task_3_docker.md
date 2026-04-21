@@ -75,6 +75,18 @@ services:
     depends_on:
       - postgres
 
+  # Optional: Web UI (React)
+  # frontend:
+  #   build:
+  #     context: ./web
+  #     dockerfile: Dockerfile
+  #   environment:
+  #     - VITE_API_BASE_URL=http://api:8000
+  #   ports:
+  #     - "5173:5173"
+  #   depends_on:
+  #     - api
+
   scraper:
     build:
       context: .
@@ -119,6 +131,7 @@ git push origin mohamed
 
 - [ ] `docker compose up -d` starts all services
 - [ ] API reachable at http://localhost:8000
+- [ ] (If Web UI added) frontend reachable and can call API
 - [ ] PostgreSQL persists data via named volume
 - [ ] `docker compose ps` shows all services healthy
 
