@@ -9,7 +9,6 @@ venv/
 env/
 .env/
 ENV/
-docs/
 
 # IDE files
 .vscode/
