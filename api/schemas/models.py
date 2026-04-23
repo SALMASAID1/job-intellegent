@@ -18,6 +18,7 @@ class JobRecommendation(BaseModel):
 	location: str
 	score: float
 	skills: List[str]
+	url: str = Field(default="")
 
 
 class RecommendationResponse(BaseModel):

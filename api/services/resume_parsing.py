@@ -143,11 +143,7 @@ def extract_text(file_bytes: bytes, filename: str) -> str:
 
 
 async def parse_resume_upload(file: UploadFile) -> ProfileRequest:
-	"""Parse an uploaded resume into a ProfileRequest.
-
-	Guest-friendly: no authentication required.
-	"""
-
+	"""Parse an uploaded resume into a ProfileRequest."""
 	filename = file.filename or ""
 	suffix = Path(filename).suffix.lower()
 	if suffix not in _ALLOWED_EXTENSIONS:
@@ -162,21 +158,72 @@ async def parse_resume_upload(file: UploadFile) -> ProfileRequest:
 	if len(content) > _MAX_FILE_SIZE_BYTES:
 		raise HTTPException(status_code=413, detail="File too large")
 
+	print(f"DEBUG: Parsing resume {filename} ({len(content)} bytes)")
 	try:
 		text = extract_text(content, filename=filename)
+		print(f"DEBUG: Extracted {len(text)} characters from {filename}")
 	except ImportError as exc:
+		print(f"DEBUG: Import error during extraction: {exc}")
 		raise HTTPException(status_code=503, detail=str(exc)) from exc
 	except Exception as exc:
+		print(f"DEBUG: Extraction failed: {exc}")
 		raise HTTPException(status_code=422, detail=f"Failed to parse resume: {exc}") from exc
 
 	text = text.strip()
 	if not text:
+		print("DEBUG: No text extracted from resume")
 		raise HTTPException(status_code=422, detail="No text extracted from resume")
 
+	# Base skills extraction
 	try:
 		skills = extract_skills(text)
-	except FileNotFoundError as exc:
-		raise HTTPException(status_code=503, detail=str(exc)) from exc
+		print(f"DEBUG: Local regex found {len(skills)} skills")
+	except Exception as e:
+		print(f"DEBUG: Local skill extraction failed: {e}")
+		skills = []
 
-	# Minimal required fields: skills. location/title are optional and default to "".
-	return ProfileRequest(skills=skills, location="", title_preference="")
+	location = ""
+	title_preference = ""
+
+	# AI Enhancement (Gemini) if API Key is present
+	gemini_api_key = os.getenv("GEMINI_API_KEY")
+	if gemini_api_key:
+		print("DEBUG: Initiating Gemini AI Deep Scan...")
+		try:
+			import google.generativeai as genai
+			genai.configure(api_key=gemini_api_key)
+			model = genai.GenerativeModel('gemini-1.5-flash')
+			
+			prompt = f"""
+			Extract from this resume:
+			1. Skills (technical, max 15)
+			2. Primary Job Title
+			3. Location
+			
+			TEXT: {text[:4000]}
+			
+			Respond ONLY with JSON: {{"skills": [], "title_preference": "", "location": ""}}
+			"""
+			
+			response = model.generate_content(prompt)
+			res_text = response.text.strip()
+			if "```" in res_text:
+				res_text = res_text.split("```")[-1].split("```")[0].replace("json", "").strip()
+			
+			print(f"DEBUG: Gemini raw response: {res_text[:100]}...")
+			ai_parsed = json.loads(res_text)
+			if ai_parsed.get("skills"):
+				skills = list(set(skills + ai_parsed["skills"]))
+			title_preference = ai_parsed.get("title_preference") or ""
+			location = ai_parsed.get("location") or ""
+			print(f"DEBUG: Gemini successfully extracted {len(skills)} total skills and role: {title_preference}")
+		except Exception as e:
+			print(f"DEBUG: Gemini parsing failed internally: {e}")
+	else:
+		print("DEBUG: Gemini API Key missing, skipping AI Deep Scan")
+
+	return ProfileRequest(
+		skills=skills, 
+		location=location, 
+		title_preference=title_preference
+	)

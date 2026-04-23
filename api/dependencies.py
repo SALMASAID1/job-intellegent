@@ -17,10 +17,30 @@ _search: SimilaritySearch | None = None
 _scorer: MatchScorer | None = None
 
 
+def _maybe_build_index(index_path: Path, embeddings_dir: Path) -> None:
+	"""Build a FAISS index from persisted job embeddings when missing."""
+	if index_path.exists():
+		return
+
+	embeddings_path = embeddings_dir / "job_embeddings.npy"
+	if not embeddings_path.exists():
+		return
+
+	embeddings = np.load(embeddings_path)
+	if embeddings.ndim != 2:
+		raise ValueError(f"Expected a 2D embeddings array, got shape={embeddings.shape}")
+
+	index = FAISSIndex(dimension=int(embeddings.shape[1]))
+	index.build(embeddings)
+	index.save(index_path)
+
+
 def _build_search() -> SimilaritySearch:
 	embeddings_dir = Path(os.getenv("EMBEDDINGS_DIR", "data/embeddings"))
 	index_path = Path(os.getenv("FAISS_INDEX_PATH", embeddings_dir / "faiss.index"))
 	job_ids_path = embeddings_dir / "job_ids.npy"
+
+	_maybe_build_index(index_path=index_path, embeddings_dir=embeddings_dir)
 
 	if not index_path.exists():
 		raise FileNotFoundError(f"FAISS index file not found: {index_path}")

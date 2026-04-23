@@ -10,6 +10,7 @@ env/
 .env/
 ENV/
 docs/
+
 # IDE files
 .vscode/
 .idea/
@@ -41,6 +42,7 @@ scrapy_cache/
 # *.csv
 *.json
 # *.xlsx
+data/embeddings/*
 
 # OS files
 .DS_Store
@@ -50,11 +52,24 @@ Thumbs.db
 tmp/
 temp/
 *.tex
+test_resume.txt
+tmp_resume.txt
 
-data/embeddings/*
+# Pytest & Cache
+.pytest_cache/
+.cache/
+.coverage
+htmlcov/
 
-# Frontend
+# Frontend (Vite/React)
 node_modules/
 web/node_modules/
+job-intelligent/node_modules/
 web/dist/
+job-intelligent/dist/
 web/.vite/
+job-intelligent/.vite/
+*.log
+
+# Workspace ignored files
+.antigravityignore

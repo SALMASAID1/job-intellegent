@@ -1,4 +1,7 @@
 import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,9 +29,14 @@ def create_app() -> FastAPI:
             allow_headers=["*"],
         )
 
+    from api.routers.jobs import router as jobs_router
+    from api.routers.profiles import router as profiles_router
+    
     app.include_router(auth_router)
     app.include_router(recommendations_router)
     app.include_router(resume_router)
+    app.include_router(jobs_router)
+    app.include_router(profiles_router)
 
     @app.get("/health", tags=["health"])
     def health() -> dict:
