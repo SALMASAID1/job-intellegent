@@ -29,6 +29,19 @@ class ApplicationRepository(BaseRepository[JobApplication]):
         )
         return list(self._session.execute(stmt).scalars().all())
 
+    def apply_to_job(self, user_id: int, job_id: int) -> JobApplication:
+        """Create a new application for a job."""
+        # Check if already applied
+        stmt = select(JobApplication).where(JobApplication.user_id == user_id, JobApplication.job_offer_id == job_id)
+        existing = self._session.execute(stmt).scalar_one_or_none()
+        if existing:
+            return existing
+            
+        new_app = JobApplication(user_id=user_id, job_offer_id=job_id, status="pending")
+        self._session.add(new_app)
+        self._session.flush()
+        return new_app
+
 
 class SavedJobRepository(BaseRepository[SavedJob]):
     def __init__(self, session: Session):

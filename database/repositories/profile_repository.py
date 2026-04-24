@@ -34,14 +34,49 @@ class ProfileRepository(BaseRepository[UserProfile]):
         return self._session.execute(stmt).scalar_one_or_none()
 
     def upsert_profile(self, user_id: int, **profile_data) -> UserProfile:
-        """Update or create a profile for a user."""
+        """Update or create a profile for a user, including timeline and education."""
+        timeline_data = profile_data.pop("timeline", [])
+        education_data = profile_data.pop("education", [])
+        
         profile = self.get_by_user_id(user_id)
         if not profile:
             profile = UserProfile(user_id=user_id, **profile_data)
             self._session.add(profile)
+            self._session.flush()
         else:
             for key, value in profile_data.items():
-                setattr(profile, key, value)
+                if hasattr(profile, key):
+                    setattr(profile, key, value)
+            self._session.flush()
+
+        # Sync Timeline
+        if timeline_data is not None:
+            # Simple approach: clear and recreate
+            from database.models.user_timeline import UserTimeline
+            self._session.query(UserTimeline).filter(UserTimeline.user_profile_id == profile.id).delete()
+            for entry in timeline_data:
+                new_entry = UserTimeline(
+                    user_profile_id=profile.id,
+                    title=entry.get("title"),
+                    company=entry.get("company"),
+                    period=entry.get("period"),
+                    description=entry.get("description")
+                )
+                self._session.add(new_entry)
+
+        # Sync Education
+        if education_data is not None:
+            from database.models.user_education import UserEducation
+            self._session.query(UserEducation).filter(UserEducation.user_profile_id == profile.id).delete()
+            for edu in education_data:
+                new_edu = UserEducation(
+                    user_profile_id=profile.id,
+                    degree=edu.get("degree"),
+                    school=edu.get("school"),
+                    year=edu.get("year")
+                )
+                self._session.add(new_edu)
+
         self._session.flush()
         return profile
 

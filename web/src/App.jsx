@@ -33,14 +33,44 @@ export default function App() {
     });
   };
 
-  const handleUpdateProfile = (updatedProfile) => {
+  const handleUpdateProfile = async (updatedProfile) => {
     console.log("DEBUG: Global state updating with", updatedProfile);
+    
     setAuthState(prev => ({
       ...prev,
       user: prev.user ? { ...prev.user, ...updatedProfile } : null
     }));
-  };
 
+    // If not guest, sync to backend
+    if (!authState.user?.isGuest && updatedProfile) {
+      const token = localStorage.getItem('access_token');
+      if (token) {
+        try {
+          const payload = {
+            name: updatedProfile.name !== undefined ? updatedProfile.name : authState.user.name,
+            role: updatedProfile.role !== undefined ? updatedProfile.role : authState.user.role,
+            bio: updatedProfile.bio !== undefined ? updatedProfile.bio : authState.user.bio,
+            location: updatedProfile.location !== undefined ? updatedProfile.location : authState.user.location,
+            email: updatedProfile.email !== undefined ? updatedProfile.email : authState.user.email,
+            timeline: updatedProfile.timeline !== undefined ? updatedProfile.timeline : authState.user.timeline,
+            education: updatedProfile.education !== undefined ? updatedProfile.education : authState.user.education,
+          };
+          
+          await fetch(`${API_BASE_URL}/profile/`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(payload)
+          });
+          console.log("DEBUG: Synced profile to backend");
+        } catch (e) {
+          console.error("DEBUG: Failed to persist profile updates to backend", e);
+        }
+      }
+    }
+  };
   const handleLogout = () => {
     setAuthState({
       user: null,
@@ -69,8 +99,8 @@ export default function App() {
             exit={{ opacity: 0, x: 20 }}
             className="w-full"
           >
-            <DashboardPage 
-              profile={user} 
+            <DashboardPage
+              profile={user}
               onNavigate={setCurrentPage}
               onLogout={handleLogout}
               onUpdateProfile={handleUpdateProfile}
@@ -85,11 +115,11 @@ export default function App() {
             exit={{ opacity: 0, x: -20 }}
             className="w-full"
           >
-            <JobSearchPage 
+            <JobSearchPage
               profile={user}
               onNavigate={setCurrentPage}
               onLogout={handleLogout}
-              onBack={() => setCurrentPage('dashboard')} 
+              onBack={() => setCurrentPage('dashboard')}
             />
           </motion.div>
         )}
@@ -101,10 +131,10 @@ export default function App() {
             exit={{ opacity: 0, y: -20 }}
             className="w-full"
           >
-            <ProfilePage 
-              profile={user} 
-              onBack={() => setCurrentPage('dashboard')} 
-              onUpdateProfile={handleUpdateProfile} 
+            <ProfilePage
+              profile={user}
+              onBack={() => setCurrentPage('dashboard')}
+              onUpdateProfile={handleUpdateProfile}
             />
           </motion.div>
         )}

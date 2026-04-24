@@ -69,7 +69,7 @@ export const AuthPage = ({ onAuth }) => {
   const handleAuthSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    
+
     if (!email || !password) {
       setError('Identity UID and Secure Key are required.');
       return;
@@ -98,12 +98,32 @@ export const AuthPage = ({ onAuth }) => {
       }
 
       const data = await response.json();
-      
+
       if (isLoginMode) {
-        onAuth({ 
-          name: email.split('@')[0], 
-          email: email,
-          completeness: 5
+        localStorage.setItem('access_token', data.access_token);
+        
+        let profileData = null;
+        try {
+          const profileRes = await fetch(`${API_BASE_URL}/profile/`, {
+            headers: { 'Authorization': `Bearer ${data.access_token}` }
+          });
+          if (profileRes.ok) {
+            profileData = await profileRes.json();
+          }
+        } catch (e) {
+          console.error("DEBUG: Failed to fetch profile after login", e);
+        }
+
+        onAuth({
+          name: profileData?.full_name || email.split('@')[0],
+          email: profileData?.email_contact || email,
+          role: profileData?.role || '',
+          bio: profileData?.bio || '',
+          location: profileData?.base_location || '',
+          timeline: profileData?.timeline_entries || [],
+          education: profileData?.education_entries || [],
+          completeness: profileData ? 50 : 5,
+          isGuest: false
         });
       } else {
         setIsLoginMode(true);

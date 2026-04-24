@@ -14,14 +14,19 @@ export const ProfileCard = ({ profile, onUpdateProfile, onViewProfile }) => {
 
     console.log("DEBUG: Starting CV upload for", file.name);
     setIsUploading(true);
-    
+
     try {
       const form = new FormData();
       form.append('file', file);
 
       console.log("DEBUG: Fetching", `${API_BASE_URL}/resume/parse`);
+      const token = localStorage.getItem('access_token');
+      const headers = {};
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
       const response = await fetch(`${API_BASE_URL}/resume/parse`, {
         method: 'POST',
+        headers: headers,
         body: form
       });
 
@@ -33,7 +38,7 @@ export const ProfileCard = ({ profile, onUpdateProfile, onViewProfile }) => {
 
       const parsed = await response.json();
       console.log("DEBUG: Parsed response", parsed);
-      
+
       onUpdateProfile({
         resumeName: file.name,
         role: parsed.title_preference || profile?.role || '',
@@ -53,7 +58,7 @@ export const ProfileCard = ({ profile, onUpdateProfile, onViewProfile }) => {
   return (
     <Card className="p-6 relative group overflow-hidden border-slate-200/50 dark:border-slate-800">
       <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 blur-3xl -mr-16 -mt-16 group-hover:bg-blue-500/10 transition-all duration-700"></div>
-      
+
       <div className="flex items-center gap-4 mb-6 relative z-10">
         <div className="relative shrink-0 cursor-pointer group/avatar" onClick={onViewProfile}>
           <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-2xl flex items-center justify-center text-blue-700 dark:text-blue-400 font-black text-xl border border-blue-200/50 dark:border-blue-800 shadow-inner group-hover/avatar:scale-105 transition-transform duration-500">
@@ -91,7 +96,7 @@ export const ProfileCard = ({ profile, onUpdateProfile, onViewProfile }) => {
             <span className="text-xs font-black text-blue-600 dark:text-blue-400">{profile.completeness}%</span>
           </div>
           <div className="h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden shadow-inner">
-            <motion.div 
+            <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${profile.completeness}%` }}
               transition={{ duration: 1.5, ease: "easeOut" }}
@@ -111,19 +116,19 @@ export const ProfileCard = ({ profile, onUpdateProfile, onViewProfile }) => {
           </div>
         </div>
 
-        <input 
-          type="file" 
+        <input
+          type="file"
           id="profile-resume-upload"
-          ref={fileInputRef} 
-          className="hidden" 
+          ref={fileInputRef}
+          className="hidden"
           accept=".pdf,.doc,.docx"
           onChange={handleFileChange}
           onClick={(e) => e.stopPropagation()}
         />
-        
-        <Button 
-          variant="secondary" 
-          size="md" 
+
+        <Button
+          variant="secondary"
+          size="md"
           className="w-full text-xs py-3.5 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-200 dark:hover:border-blue-800 group/btn transition-all mt-4"
           onClick={(e) => {
             e.stopPropagation();

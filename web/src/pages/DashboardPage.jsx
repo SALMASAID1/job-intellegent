@@ -106,18 +106,51 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
 
   const recommendedJobs = jobs.slice(0, 3).sort((a, b) => b.matchScore - a.matchScore);
 
-  const handleSaveJob = (job) => {
+  const handleSaveJob = async (job) => {
+    if (profile.isGuest) {
+      alert("Please sign up to save jobs permanently to your index.");
+      return;
+    }
+
     const isSaving = !savedJobIds.includes(job.id);
-    setSavedJobIds(prev =>
-      prev.includes(job.id) ? prev.filter(id => id !== job.id) : [...prev, job.id]
-    );
-    if (isSaving) {
-      alert(`Job cached: ${job.title} at ${job.company} added to your local index.`);
+    const token = localStorage.getItem('access_token');
+    
+    try {
+      const resp = await fetch(`${API_BASE_URL}/jobs/${job.id}/toggle-save`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (resp.ok) {
+        setSavedJobIds(prev =>
+          prev.includes(job.id) ? prev.filter(id => id !== job.id) : [...prev, job.id]
+        );
+        if (isSaving) {
+          alert(`Job indexed: ${job.title} successfully added to your neural profile.`);
+        }
+      }
+    } catch (e) {
+      console.error("Failed to toggle save", e);
     }
   };
 
-  const handleApply = (job) => {
-    alert(`Protocol initiated: Application transmitted to ${job.company}. Track progress in the Application section.`);
+  const handleApply = async (job) => {
+    if (profile.isGuest) {
+      alert("Guest applications are simulated. Sign up to transmit verified credentials.");
+      return;
+    }
+
+    const token = localStorage.getItem('access_token');
+    try {
+      const resp = await fetch(`${API_BASE_URL}/jobs/${job.id}/apply`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (resp.ok) {
+        alert(`Protocol initiated: Application transmitted to ${job.company}. Track progress in the Application section.`);
+      }
+    } catch (e) {
+      console.error("Failed to apply", e);
+    }
   };
 
   const savedJobs = jobs.filter(job => savedJobIds.includes(job.id));
@@ -444,7 +477,7 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
                   ))}
                   {recommendedJobs.length === 0 && (
                     <div className="py-20 text-center border-2 border-dashed border-slate-100 dark:border-slate-800 rounded-[2.5rem] bg-slate-50/30 dark:bg-slate-900/10">
-                       <p className="text-[10px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.3em]">No relativity matches detected in current index segment.</p>
+                      <p className="text-[10px] font-black text-slate-300 dark:text-slate-700 uppercase tracking-[0.3em]">No relativity matches detected in current index segment.</p>
                     </div>
                   )}
                 </>

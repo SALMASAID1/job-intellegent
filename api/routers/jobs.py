@@ -45,3 +45,13 @@ def get_applications(
 ) -> Any:
     repo = ApplicationRepository(db)
     return repo.get_by_user(user_id)
+
+@router.post("/{job_id}/apply")
+def apply_to_job(
+    job_id: int,
+    db = Depends(get_db),
+    user_id: int = Depends(get_current_user)
+) -> Any:
+    repo = ApplicationRepository(db)
+    app = repo.apply_to_job(user_id, job_id)
+    return {"status": "success", "application_id": app.id}

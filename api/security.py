@@ -15,6 +15,7 @@ _ALGORITHM = os.getenv("AUTH_ALGORITHM", "HS256")
 _ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("AUTH_ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
+oauth2_scheme_optional = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
 
 def hash_password(password: str) -> str:
 	return _pwd_context.hash(password)
@@ -53,3 +54,16 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> int:
 		return int(user_id)
 	except (JWTError, ValueError):
 		raise credentials_exception
+
+
+async def get_current_user_optional(token: str | None = Depends(oauth2_scheme_optional)) -> int | None:
+	if not token:
+		return None
+	try:
+		payload = jwt.decode(token, _SECRET_KEY, algorithms=[_ALGORITHM])
+		user_id: str | None = payload.get("sub")
+		if user_id is None:
+			return None
+		return int(user_id)
+	except (JWTError, ValueError):
+		return None

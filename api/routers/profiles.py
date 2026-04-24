@@ -28,13 +28,15 @@ def update_profile(
     """Upsert the user's profile."""
     repo = ProfileRepository(db)
     
-    # Simple extraction of profile data
+    # Mapping frontend keys to database keys
     profile_data = {
         "full_name": data.get("name"),
         "role": data.get("role"),
         "bio": data.get("bio"),
         "base_location": data.get("location"),
         "email_contact": data.get("email"),
+        "timeline": data.get("timeline"),
+        "education": data.get("education"),
     }
     # Remove Nones to only update provided
     profile_data = {k: v for k, v in profile_data.items() if v is not None}
