@@ -51,7 +51,8 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
               postedDate: 'Recently',
               description: j.description || '',
               requirements: j.skills || [],
-              url: j.url || null
+              url: j.url || null,
+              salary: j.salary || ''
             }));
           }
         } else if (response.status === 503) {
@@ -80,6 +81,7 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
                   description: rawJob.description || '',
                   requirements: rawJob.skills || [],
                   url: rawJob.url || null,
+                  salary: rawJob.salary || '',
                   isGeminiMatch: true
                 };
               } catch (e) {
@@ -475,13 +477,6 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
                   <h2 className="text-lg font-black text-slate-800 dark:text-white tracking-tight leading-none mb-1">AI Curated Picks</h2>
                   <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Based on your indexed trajectory</p>
                 </div>
-              </div>
-              <div className="flex gap-2">
-                <select className="text-[10px] font-black uppercase tracking-widest border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 py-2 pl-3 pr-8 focus:ring-0 cursor-pointer shadow-sm hover:border-slate-300 dark:hover:border-slate-700">
-                  <option>Best Match</option>
-                  <option>Relativity</option>
-                  <option>Salary Range</option>
-                </select>
               </div>
             </div>
 

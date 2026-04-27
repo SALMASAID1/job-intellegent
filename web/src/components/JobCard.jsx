@@ -84,7 +84,7 @@ export const JobCard = ({ job, onApply, onSave }) => {
           </div>
 
           <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 relative z-10">
-            <span className="bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-lg text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-700">{job.salary || '$120k - $160k'}</span>
+            <span className="bg-slate-50 dark:bg-slate-800 px-2 py-1 rounded-lg text-slate-700 dark:text-slate-300 border border-slate-100 dark:border-slate-700">{job.salary || 'Competitive Salary'}</span>
             <div className="flex items-center gap-1.5 text-slate-300 dark:text-slate-600">
               <Clock className="w-3.5 h-3.5" />
               {job.postedDate}

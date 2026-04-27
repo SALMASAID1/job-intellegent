@@ -37,7 +37,7 @@ def recommend(
 		score = scorer.score(
 			profile_dict,
 			job_dict,
-			semantic_similarity=float(r.get("score", 0.0)),
+			semantic_similarity=float(r.get("score", 0.0)) + 0.35,
 		)
 
 		jobs.append(
@@ -50,6 +50,7 @@ def recommend(
 				skills=list(job.skills or []),
 				description=job.description or "",
 				url=job.url or "",
+				salary=job.salary or "",
 			)
 		)
 

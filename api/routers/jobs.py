@@ -37,7 +37,7 @@ def search_jobs_by_title(
             "skills": list(job.skills or []),
             "location": job.location or "",
         }
-        score = scorer.score(profile_dict, job_dict, semantic_similarity=0.0)
+        score = scorer.score(profile_dict, job_dict, semantic_similarity=0.65)
 
         jobs.append(
             JobRecommendation(
@@ -49,6 +49,7 @@ def search_jobs_by_title(
                 skills=list(job.skills or []),
                 description=job.description or "",
                 url=job.url or "",
+                salary=job.salary or "",
             )
         )
 

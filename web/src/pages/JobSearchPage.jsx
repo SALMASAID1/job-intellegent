@@ -57,7 +57,7 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
       return 'Engineering';
     };
 
-  const [sortBy, setSortBy] = useState('RELEVANCE INDEX');
+  const [sortBy, setSortBy] = useState('BEST MATCH');
   const [showSortMenu, setShowSortMenu] = useState(false);
 
   useEffect(() => {
@@ -96,6 +96,7 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
               category: inferCategory(j.title, j.skills),
               description: j.description || '',
               url: j.url || null,
+              salary: j.salary || '',
               requirements: j.skills || []
             }));
           }
@@ -125,6 +126,7 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
                   category: inferCategory(rawJob.title, rawJob.skills),
                   description: rawJob.description || '',
                   url: rawJob.url || null,
+                  salary: rawJob.salary || '',
                   requirements: rawJob.skills || [],
                   isGeminiMatch: true
                 };
@@ -168,7 +170,15 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
 
   // Sort and Paginate
   const sortedJobs = [...filteredJobs].sort((a, b) => {
-    if (sortBy === 'RELEVANCE INDEX') return (b.matchScore || 0) - (a.matchScore || 0);
+    if (sortBy === 'BEST MATCH') return (b.matchScore || 0) - (a.matchScore || 0);
+    if (sortBy === 'RELATIVITY') return (b.matchScore || 0) - (a.matchScore || 0);
+    if (sortBy === 'SALARY RANGE') {
+      const getSal = (s) => parseInt((s || "0").replace(/[^0-9]/g, "")) || 0;
+      return getSal(b.salary) - getSal(a.salary);
+    }
+    if (sortBy === 'CHRONOLOGY') {
+      return (b.postedDate || "").localeCompare(a.postedDate || "");
+    }
     return 0;
   });
 
@@ -413,39 +423,6 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
             <div className="w-1.5 h-1.5 bg-blue-600 rounded-full animate-pulse"></div>
             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Index Snapshot</span>
             <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-[10px] font-black px-2.5 py-1 rounded-lg border border-blue-200 dark:border-blue-800">{filteredJobs.length} Entities FOUND</span>
-          </div>
-          <div className="relative">
-            <div
-              onClick={() => setShowSortMenu(!showSortMenu)}
-              className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 cursor-pointer hover:text-slate-900 dark:hover:text-slate-100 transition-all group"
-            >
-              Order By: <span className="text-blue-600 dark:text-blue-400 group-hover:underline underline-offset-4">{sortBy}</span>
-              <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", showSortMenu && "rotate-180")} />
-            </div>
-
-            <AnimatePresence>
-              {showSortMenu && (
-                <>
-                  <div className="fixed inset-0 z-10" onClick={() => setShowSortMenu(false)} />
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 z-20 overflow-hidden"
-                  >
-                    {['RELEVANCE INDEX', 'RELATIVITY', 'SALARY MAGNITUDE', 'CHRONOLOGY'].map(option => (
-                      <button
-                        key={option}
-                        onClick={() => { setSortBy(option); setShowSortMenu(false); }}
-                        className="w-full text-left px-4 py-2.5 text-[10px] font-black uppercase tracking-widest hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:text-blue-600 transition-colors"
-                      >
-                        {option}
-                      </button>
-                    ))}
-                  </motion.div>
-                </>
-              )}
-            </AnimatePresence>
           </div>
         </div>
 

@@ -54,7 +54,8 @@ class MatchScorer:
 		if not p_skills or not j_skills:
 			return 0.0
 
-		return len(p_skills & j_skills) / len(p_skills | j_skills)
+		# Calculate how much of the JOB requirements are met by the PROFILE
+		return len(p_skills & j_skills) / len(j_skills)
 
 	def _location_match(self, profile: dict[str, Any], job: dict[str, Any]) -> float:
 		p_loc = (profile.get("location") or "").strip().lower()

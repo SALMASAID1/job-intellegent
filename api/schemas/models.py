@@ -20,6 +20,7 @@ class JobRecommendation(BaseModel):
 	skills: List[str]
 	description: str = Field(default="")
 	url: str = Field(default="")
+	salary: str = Field(default="")
 
 
 class RecommendationResponse(BaseModel):
