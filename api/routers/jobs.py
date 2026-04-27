@@ -2,11 +2,57 @@ from typing import Any, List
 from fastapi import APIRouter, Depends, HTTPException
 
 from api.db import get_db
+from api.dependencies import get_scorer
+from api.schemas.models import ProfileRequest, RecommendationResponse, JobRecommendation
 from database.repositories.job_repository import JobRepository
 from database.repositories.interaction_repository import SavedJobRepository, ApplicationRepository
 from api.security import get_current_user
 
 router = APIRouter(prefix="/api/v1/jobs", tags=["jobs"])
+
+
+@router.post("/search", response_model=RecommendationResponse)
+def search_jobs_by_title(
+    profile: ProfileRequest,
+    limit: int = 50,
+    db = Depends(get_db),
+    scorer = Depends(get_scorer),
+) -> Any:
+    """Search jobs from the database by title text.
+
+    This powers the "global" job search bar (e.g. typing "data engineer" returns
+    all matching job offers), independent of the FAISS recommendation index.
+    """
+    query = (profile.title_preference or "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="title_preference is required")
+
+    repo = JobRepository(db)
+    results = repo.search_by_title(query, limit=limit)
+
+    profile_dict = profile.model_dump()
+    jobs: list[JobRecommendation] = []
+    for job in results:
+        job_dict = {
+            "skills": list(job.skills or []),
+            "location": job.location or "",
+        }
+        score = scorer.score(profile_dict, job_dict, semantic_similarity=0.0)
+
+        jobs.append(
+            JobRecommendation(
+                job_id=int(job.id),
+                title=job.title,
+                company=(job.company.name if getattr(job, "company", None) else ""),
+                location=job.location or "",
+                score=score,
+                skills=list(job.skills or []),
+                url=job.url or "",
+            )
+        )
+
+    jobs.sort(key=lambda j: j.score, reverse=True)
+    return RecommendationResponse(query=profile, total=len(jobs), jobs=jobs)
 
 @router.get("/")
 def search_jobs(

@@ -14,6 +14,7 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
   const [isLoading, setIsLoading] = useState(true);
   const { theme, toggleTheme } = useTheme();
   const [savedJobIds, setSavedJobIds] = useState([]);
+  const [dashboardQuery, setDashboardQuery] = useState('');
 
   useEffect(() => {
     console.log("DEBUG: profile updated, triggering fetch...", profile);
@@ -104,7 +105,24 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
     fetchRecommendations();
   }, [profile]);
 
-  const recommendedJobs = jobs.slice(0, 3).sort((a, b) => b.matchScore - a.matchScore);
+  const normalizedDashboardQuery = dashboardQuery.trim().toLowerCase();
+  const matchingJobs = normalizedDashboardQuery
+    ? jobs.filter((job) => {
+        const title = (job.title || '').toLowerCase();
+        const company = (job.company || '').toLowerCase();
+        const skillsText = Array.isArray(job.skills) ? job.skills.join(' ').toLowerCase() : '';
+        return (
+          title.includes(normalizedDashboardQuery) ||
+          company.includes(normalizedDashboardQuery) ||
+          skillsText.includes(normalizedDashboardQuery)
+        );
+      })
+    : jobs;
+
+  const sortedMatches = [...matchingJobs].sort(
+    (a, b) => (b.matchScore ?? 0) - (a.matchScore ?? 0)
+  );
+  const recommendedJobs = normalizedDashboardQuery ? sortedMatches : sortedMatches.slice(0, 3);
 
   const handleSaveJob = async (job) => {
     if (profile.isGuest) {
@@ -357,6 +375,8 @@ export const DashboardPage = ({ profile, onNavigate, onLogout, onUpdateProfile }
               type="text"
               placeholder="Search intelligent index..."
               className="bg-transparent border-none text-xs font-bold w-full focus:ring-0 outline-none placeholder:text-slate-400 dark:text-white"
+              value={dashboardQuery}
+              onChange={(e) => setDashboardQuery(e.target.value)}
             />
           </div>
           <div className="flex items-center gap-6">

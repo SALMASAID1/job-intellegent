@@ -6,8 +6,8 @@ Provides upsert capability using the SHA256 job_id for deduplication.
 
 import logging
 from typing import Optional, List
-from sqlalchemy import select, text, cast, ARRAY, String
-from sqlalchemy.orm import Session
+from sqlalchemy import select, text, cast, ARRAY, String, or_
+from sqlalchemy.orm import Session, joinedload
 from sqlalchemy.dialects.postgresql import insert as pg_insert, array as pg_array
 from database.base_repository import BaseRepository
 from database.models.job_offer import JobOffer
@@ -54,6 +54,26 @@ class JobRepository(BaseRepository[JobOffer]):
             .where(or_(*conditions))
             .limit(limit)
         )
+        return list(self._session.execute(stmt).scalars().all())
+
+    def search_by_title(self, query: str, limit: int = 50) -> List[JobOffer]:
+        """Case-insensitive search on job titles.
+
+        Intended for the public DB search flow (e.g. "data engineer").
+        """
+        q = (query or "").strip()
+        if not q:
+            return []
+
+        pattern = f"%{q}%"
+        stmt = (
+            select(JobOffer)
+            .options(joinedload(JobOffer.company))
+            .where(JobOffer.title.ilike(pattern))
+            .order_by(JobOffer.created_at.desc())
+            .limit(limit)
+        )
+
         return list(self._session.execute(stmt).scalars().all())
 
     def upsert(self, job_data: dict) -> JobOffer:

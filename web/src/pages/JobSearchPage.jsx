@@ -34,13 +34,19 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
     const fetchJobs = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/recommend`, {
+        const trimmedQuery = searchQuery.trim();
+        const isDbSearch = Boolean(trimmedQuery);
+        const endpoint = isDbSearch
+          ? `${API_BASE_URL}/jobs/search?limit=100`
+          : `${API_BASE_URL}/recommend`;
+
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             skills: profile.skills,
             location: profile.location || "",
-            title_preference: searchQuery || profile.role || ""
+            title_preference: isDbSearch ? trimmedQuery : (profile.role || "")
           })
         });
 
@@ -62,7 +68,7 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
               requirements: j.skills || []
             }));
           }
-        } else if (response.status === 503) {
+        } else if (!isDbSearch && response.status === 503) {
           console.warn("FAISS index unavailable, initiating Gemini Fallback Protocol...");
           const fallbackResp = await fetch(`${API_BASE_URL}/jobs/?limit=10${searchQuery ? `&skill=${encodeURIComponent(searchQuery)}` : ''}`);
           const fallbackData = await fallbackResp.json();
@@ -99,7 +105,7 @@ export const JobSearchPage = ({ profile, onNavigate, onLogout, onBack }) => {
             fetchedJobs = scoredResults.filter(Boolean);
           }
         } else {
-          console.error("Failed to fetch recommendations. Status:", response.status);
+          console.error("Failed to fetch jobs. Status:", response.status);
         }
 
         setJobs(fetchedJobs);
