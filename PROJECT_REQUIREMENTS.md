@@ -9,8 +9,8 @@ This document outlines all the requirements needed to develop, run, and deploy t
 | **Operating System** | Windows / Linux / macOS | Tested primarily on Windows & Linux (Docker). |
 | **Docker** | 24.0+ | Required for multi-service orchestration. |
 | **Docker Compose** | 2.20+ | Required for service management. |
-| **Python** | 3.12+ | Core language for Backend, Scraper, and AI. |
-| **Node.js** | 20.x+ | Required for the React Web Frontend. |
+| **Python** | 3.11+ | Core language (3.11.9 is compatible). |
+| **Node.js** | 20.x+ | Required for Web (v24.13.0 is compatible). |
 | **PostgreSQL** | 16.x | Primary relational database. |
 
 ## 2. Python Dependencies
