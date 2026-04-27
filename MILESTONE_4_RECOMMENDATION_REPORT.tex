@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[strings]{underscore} % allows underscores in text
+\usepackage{xcolor}
+\usepackage{listings}
+
+\title{Milestone 4 --- Recommendation Engine (Implementation Report)}
+\date{April 19, 2026}
+
+\lstdefinestyle{py}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!40!black},
+  stringstyle=\color{red!60!black},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20}
+}
+
+\begin{document}
+\maketitle
+
+\section*{1. Goal and scope}
+\textbf{Milestone 4} implements the project's end-to-end recommendation engine:
+
+\begin{enumerate}[leftmargin=*]
+  \item Encode job offers into dense vectors (embeddings)
+  \item Build a vector index for fast similarity search (FAISS)
+  \item Compute a final multi-criteria match score (semantic + skills + location)
+  \item Expose recommendations as a FastAPI REST endpoint
+\end{enumerate}
+
+This work corresponds to the five milestone tasks:
+\begin{itemize}[leftmargin=*]
+  \item Task 1: AbstractEncoder + BertEncoder
+  \item Task 2: EmbeddingGenerator (DB \textrightarrow embeddings \textrightarrow artifacts)
+  \item Task 3: FAISS index wrapper + SimilaritySearch
+  \item Task 4: MatchScorer (weighted scoring)
+  \item Task 5: FastAPI recommendation service
+\end{itemize}
+
+\section*{2. Architecture overview (data flow)}
+\begin{verbatim}
+ProfileRequest (skills, title_preference, location)
+        |
+        v
+query_text = title_preference + skills
+        |
+        v
+BertEncoder.encode([query_text]) -> query vector (1 x 384)
+        |
+        v
+FAISSIndex.search(query_vector, k)
+        |
+        v
+(job_id, similarity_score) candidates
+        |
+        v
+DB fetch (JobRepository.get(primary_key_id))
+        |
+        v
+MatchScorer(profile, job, semantic_similarity)
+        |
+        v
+RecommendationResponse (sorted by final score)
+\end{verbatim}
+
+\section*{3. Task 1 --- Encoder interface and multilingual BERT encoder}
+\subsection*{3.1 Files}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/base_encoder.py}
+  \item \texttt{recommendation/embeddings/bert_encoder.py}
+\end{itemize}
+
+\subsection*{3.2 What was implemented}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{AbstractEncoder}: defines the contract \texttt{encode(texts, batch_size) -> numpy.ndarray} and \texttt{get_dimension() -> int}.
+  \item \textbf{BertEncoder}: wraps SentenceTransformers using the multilingual model
+    \texttt{paraphrase-multilingual-MiniLM-L12-v2}.
+  \item Embeddings are generated with \texttt{normalize_embeddings=True} (cosine-ready).
+  \item Returned embeddings are forced to \texttt{float32} for FAISS compatibility.
+\end{itemize}
+
+\subsection*{3.3 Smoke test (observed)}
+On the first run, the model is downloaded (~400MB) and cached. The smoke test produced:
+\begin{verbatim}
+shape: (2, 384)
+dimension: 384
+dtype: float32
+\end{verbatim}
+
+\section*{4. Task 2 --- EmbeddingGenerator (DB -> .npy artifacts)}
+\subsection*{4.1 Files}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/embeddings/embedding_generator.py}
+\end{itemize}
+
+\subsection*{4.2 What was implemented}
+\begin{itemize}[leftmargin=*]
+  \item Loads all jobs suitable for embeddings via \texttt{JobRepository.get_all_for_embedding()}.
+  \item Builds a text per job: \texttt{title + description} (with safe fallback for nulls).
+  \item Batch encodes texts with the encoder (default: \texttt{BertEncoder}).
+  \item Saves artifacts into \texttt{output_dir} (default: \texttt{data/embeddings} or \texttt{EMBEDDINGS_DIR}):
+    \begin{itemize}
+      \item \texttt{job_embeddings.npy} \; shape (N, D)
+      \item \texttt{job_ids.npy} \; primary-key mapping for DB fetch
+      \item \texttt{faiss.index} \; FAISS index built from embeddings (when FAISS available)
+    \end{itemize}
+  \item Provides an Airflow-safe method \texttt{generate_and_save()} that catches missing optional ML deps and logs+exits successfully.
+\end{itemize}
+
+\subsection*{4.3 Notes on IDs}
+\texttt{JobOffer} has both:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{id} (integer primary key)
+  \item \texttt{job_id} (SHA256 URL dedup key)
+\end{itemize}
+This implementation uses \textbf{primary key} \texttt{id} for embeddings/FAISS mapping because the repository method \texttt{JobRepository.get(...)} fetches by primary key.
+
+\subsection*{4.4 Observed run (local)}
+Database was reachable and contained 932 jobs:
+\begin{verbatim}
+job_offers count: 932
+embeddings shape: (932, 384)
+\end{verbatim}
+Artifacts were created:
+\begin{verbatim}
+data/embeddings/job_embeddings.npy
+data/embeddings/job_ids.npy
+data/embeddings/faiss.index
+\end{verbatim}
+
+\section*{5. Task 3 --- FAISS index and similarity search}
+\subsection*{5.1 Files}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/search/faiss_index.py}
+  \item \texttt{recommendation/search/similarity_search.py}
+  \item \texttt{recommendation/search/build_faiss_index.py} (helper CLI)
+\end{itemize}
+
+\subsection*{5.2 What was implemented}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{FAISSIndex} wraps FAISS \texttt{IndexFlatIP}.
+  \item Uses inner product on normalized vectors (equivalent to cosine similarity).
+  \item Supports \texttt{build}, \texttt{save}, \texttt{load}, \texttt{search}.
+  \item Robust import error handling: if FAISS fails to import due to ABI mismatch,
+    the exception is attached to an informative ImportError.
+  \item \textbf{SimilaritySearch} encodes a query string, runs FAISS search, and maps
+    FAISS indices to DB IDs via \texttt{job_ids.npy}.
+  \item Similarity scores are clamped to \texttt{[0, 1]} to match milestone done-criteria and avoid downstream surprises.
+\end{itemize}
+
+\subsection*{5.3 NumPy / FAISS compatibility (important)}
+On Windows, FAISS wheels often fail with NumPy 2.x. The environment hit this issue:
+\begin{verbatim}
+A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x...
+AttributeError: _ARRAY_API not found
+\end{verbatim}
+Fix: pin NumPy to \texttt{< 2.0}.
+
+\section*{6. Task 4 --- MatchScorer (multi-criteria scoring)}
+\subsection*{6.1 Files}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/scoring/match_scorer.py}
+  \item \texttt{tests/unit/test_recommendation.py}
+\end{itemize}
+
+\subsection*{6.2 Scoring model}
+Weights are validated to sum to 1.0:
+\begin{itemize}[leftmargin=*]
+  \item semantic similarity weight: 0.60
+  \item skill overlap weight: 0.30
+  \item location match weight: 0.10
+\end{itemize}
+
+The score is:
+\[
+\text{score} = w_{sem}\cdot \text{semantic} + w_{skills}\cdot \text{skillOverlap} + w_{loc}\cdot \text{locationMatch}
+\]
+
+Where:
+\begin{itemize}[leftmargin=*]
+  \item \textbf{skillOverlap} is Jaccard similarity of skill sets.
+  \item \textbf{locationMatch} is 1.0 if one location string contains the other; 0.0 otherwise;
+    defaults to 0.5 when location is missing.
+  \item Score is clamped to \texttt{[0, 1]} and rounded to 4 decimals.
+\end{itemize}
+
+\subsection*{6.3 Tests}
+A dedicated unit test suite was added and executed:
+\begin{verbatim}
+pytest tests/unit/test_recommendation.py -v
+6 passed
+\end{verbatim}
+
+\section*{7. Task 5 --- FastAPI recommendation service}
+\subsection*{7.1 Files}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{api/schemas/models.py}
+  \item \texttt{api/dependencies.py}
+  \item \texttt{api/routers/recommendations.py}
+  \item \texttt{api/main.py}
+\end{itemize}
+
+\subsection*{7.2 API contract}
+Endpoint:
+\begin{verbatim}
+POST /api/v1/recommend
+\end{verbatim}
+
+Request body (Pydantic v2):
+\begin{verbatim}
+{
+  "skills": ["Python", "SQL", "Docker"],
+  "location": "Paris",
+  "title_preference": "Data Engineer"
+}
+\end{verbatim}
+
+Response:
+\begin{itemize}[leftmargin=*]
+  \item Returns a list of jobs with \texttt{job_id} (DB primary key), metadata, and \texttt{score}.
+  \item Jobs are sorted by \textbf{final} score descending.
+\end{itemize}
+
+\subsection*{7.3 Dependency injection and configuration}
+\begin{itemize}[leftmargin=*]
+  \item DB session provided by \texttt{get_db()} using \texttt{SessionFactory.get_session()}.
+  \item Search engine is loaded lazily (first request) by reading artifacts:
+    \begin{itemize}
+      \item \texttt{EMBEDDINGS_DIR} (default \texttt{data/embeddings})
+      \item \texttt{FAISS_INDEX_PATH} (default \texttt{$\langle$EMBEDDINGS_DIR$\rangle$/faiss.index})
+    \end{itemize}
+  \item If artifacts are missing, the API returns HTTP 503 with a clear message.
+\end{itemize}
+
+\subsection*{7.4 Observed end-to-end run}
+The service was started locally on port 8001 and validated:
+\begin{verbatim}
+GET  /health -> 200
+POST /api/v1/recommend -> 200 (total=20)
+\end{verbatim}
+
+\section*{8. Dependencies added/updated}
+\subsection*{8.1 requirements}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{requirements.txt}: added \texttt{torch>=2.0.0} and pinned \texttt{numpy>=1.26.0,<2.0}.
+  \item \texttt{requirements-api.txt}: pinned \texttt{numpy>=1.26.0,<2.0}.
+\end{itemize}
+
+\subsection*{8.2 Windows notes}
+\begin{itemize}[leftmargin=*]
+  \item HuggingFace cache warns about symlinks on Windows (safe to ignore). Enable Developer Mode or run as admin to remove the warning.
+  \item First encoder use downloads model weights; subsequent runs use cache.
+\end{itemize}
+
+\section*{9. How to run (developer cheat-sheet)}
+\subsection*{9.1 Local (venv) execution}
+\begin{verbatim}
+# 1) Set DB URL
+set DATABASE_URL=postgresql://job_user:changeme@localhost:5432/job_intelligent
+
+# 2) Generate embeddings + index
+python -m recommendation.embeddings.embedding_generator
+
+# 3) Start API
+uvicorn api.main:app --reload --port 8001
+
+# 4) Open docs
+http://127.0.0.1:8001/docs
+\end{verbatim}
+
+\subsection*{9.2 Docker execution (API container)}
+\begin{verbatim}
+# Start Postgres + API
+docker compose up -d postgres api
+
+# Build artifacts inside the API container (writes to embeddings volume)
+docker compose exec api python -m recommendation.embeddings.embedding_generator
+\end{verbatim}
+
+\subsection*{9.3 Airflow automation note}
+The Airflow image is built from \texttt{requirements-worker.txt} and intentionally excludes heavy ML deps.
+Therefore, the DAG step \texttt{rebuild_faiss_index} will skip embedding/index rebuild unless you:
+\begin{itemize}[leftmargin=*]
+  \item add ML deps to the Airflow image, or
+  \item move the rebuild job to the API container / a dedicated ML worker.
+\end{itemize}
+
+\section*{10. Deliverables (what changed)}
+\subsection*{10.1 Source code files created/updated}
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/base_encoder.py}
+  \item \texttt{recommendation/embeddings/bert_encoder.py}
+  \item \texttt{recommendation/embeddings/embedding_generator.py}
+  \item \texttt{recommendation/search/faiss_index.py}
+  \item \texttt{recommendation/search/similarity_search.py}
+  \item \texttt{recommendation/search/build_faiss_index.py}
+  \item \texttt{recommendation/scoring/match_scorer.py}
+  \item \texttt{api/schemas/models.py}
+  \item \texttt{api/dependencies.py}
+  \item \texttt{api/routers/recommendations.py}
+  \item \texttt{api/main.py}
+  \item \texttt{tests/unit/test_recommendation.py}
+  \item \texttt{requirements.txt}, \texttt{requirements-api.txt}
+\end{itemize}
+
+\subsection*{10.2 Generated artifacts (runtime outputs)}
+\textbf{These are generated data artifacts, not source code.} They are created by running the generator:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{data/embeddings/job_embeddings.npy}
+  \item \texttt{data/embeddings/job_ids.npy}
+  \item \texttt{data/embeddings/faiss.index}
+\end{itemize}
+
+\section*{11. Known limitations / next improvements}
+\begin{itemize}[leftmargin=*]
+  \item Add a \texttt{.gitignore} rule for \texttt{data/embeddings/*} if you do not want to version generated artifacts.
+  \item Consider using \texttt{IndexIVFFlat} for much larger datasets (100k+ vectors).
+  \item Consider returning both \texttt{id} and \texttt{job_id} (SHA256) in the API response if external consumers need stable IDs.
+  \item Add integration tests for the FastAPI recommendation endpoint.
+\end{itemize}
+
+\end{document}

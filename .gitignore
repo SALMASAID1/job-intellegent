@@ -39,9 +39,9 @@ scrapy_cache/
 # Data files
 # data/
 # *.csv
-*.json
 # *.xlsx
 data/embeddings/*
+scraping/data/raw/
 
 # OS files
 .DS_Store
@@ -50,9 +50,18 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
-*.tex
 test_resume.txt
 tmp_resume.txt
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
 
 # Pytest & Cache
 .pytest_cache/

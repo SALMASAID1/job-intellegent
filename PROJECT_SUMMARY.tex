@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[strings]{underscore} % allows underscores in text
+
+\title{Job Intelligent --- Summary \& What You Must Know}
+\date{April 14, 2026}
+
+\begin{document}
+\maketitle
+
+\section*{0. One-paragraph summary (memorize this)}
+This project is a \textbf{job-market data pipeline}. It \textbf{scrapes job offers} from multiple sources (Scrapy spiders), \textbf{cleans + extracts skills} (spaCy patterns), and \textbf{stores everything in PostgreSQL} using an \textbf{upsert} strategy (insert-or-update) based on a deterministic job key. Airflow can run the whole process daily. The API/recommendation layer is currently mostly a skeleton: the Docker images exist, but real recommendation endpoints and embedding/FAISS logic are not wired up yet.
+
+\section*{1. What is done vs not done (current state)}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Subsystem & Status & Meaning \\
+\midrule
+Scraping (Scrapy) & Implemented & Multiple spiders + middleware + pipelines exist \\
+Processing (clean/normalize/skills) & Implemented & Cleaning, mappings, spaCy skill extraction works \\
+Database (Postgres + ORM + repos) & Implemented & Tables + repositories + upsert/search logic works \\
+Airflow orchestration & Implemented & Two DAGs schedule scraping and ETL \\
+FastAPI API & Skeleton & Only basic app + health endpoint exists \\
+Recommendation engine & Stubbed & Placeholder only; no real embeddings/index/search \\
+Dashboard SQL & Placeholder & SQL file exists but is empty \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{2. The big architecture (mental model)}
+Think of the system as \textbf{two pipelines}:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Live ingestion (primary):} Scrapy Spider $\rightarrow$ Scrapy Pipelines $\rightarrow$ PostgreSQL
+  \item \textbf{Batch reprocessing (backup):} Raw JSON files $\rightarrow$ pandas + processing pipeline $\rightarrow$ PostgreSQL
+\end{enumerate}
+Airflow sits above and runs the pipelines on a schedule.
+
+\section*{3. Where to look first (important entry files)}
+\begin{itemize}[leftmargin=*]
+  \item Docker orchestration: \texttt{docker-compose.yml}
+  \item Environment variables template: \texttt{.env.example}
+  \item Scrapy project entry config: \texttt{scrapy.cfg}
+  \item Scrapy settings (pipelines, FEEDS, middleware): \texttt{scraping/settings.py}
+  \item Scrapy pipelines (clean $\rightarrow$ NLP $\rightarrow$ Postgres): \texttt{scraping/pipelines.py}
+  \item DB schema (tables + indexes): \texttt{database/migrations/init_db.sql}
+  \item DB connection/session factory: \texttt{database/connection.py}
+  \item Airflow DAGs: \texttt{airflow/dags/scraping_dag.py} and \texttt{airflow/dags/etl_dag.py}
+  \item Batch ETL script (backup path): \texttt{database/etl/etl_pipeline.py}
+  \item API app (currently minimal): \texttt{api/main.py}
+  \item Recommendation placeholder: \texttt{recommendation/embeddings/embedding_generator.py}
+\end{itemize}
+
+\section*{4. Database model (what is stored)}
+Database tables are created by the Postgres init script: \texttt{database/migrations/init_db.sql}.
+
+\subsection*{4.1 Tables}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{companies:} one row per company name.
+  \item \textbf{job\_offers:} the main table (title, description, location, source, url, etc.).
+  \item \textbf{skills:} a canonical skills dictionary table (optional analytics support).
+\end{itemize}
+
+\subsection*{4.2 The important idea: deterministic deduplication}
+Each job has a field \textbf{job\_id} (SHA256 of the job URL). This makes \textbf{upsert} safe:
+\begin{itemize}[leftmargin=*]
+  \item Same URL $\Rightarrow$ same job\_id $\Rightarrow$ updates the same DB row.
+  \item Different URL $\Rightarrow$ different job\_id $\Rightarrow$ new DB row.
+\end{itemize}
+See: \texttt{database/models/job_offer.py} and \texttt{scraping/items.py}.
+
+\subsection*{4.3 Skills column design}
+\textbf{job\_offers.skills} is stored as a PostgreSQL \textbf{TEXT[]} array with a \textbf{GIN index} for fast skill searches.
+See: \texttt{database/repositories/job_repository.py}.
+
+\section*{5. PRIMARY FLOW (the one that runs daily)}
+This is the core flow you should understand.
+
+\subsection*{5.1 Step-by-step}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Start a spider} (manually or via Airflow).
+  \item \textbf{Spider reads config} (keywords, location, max pages) from env via \texttt{SpiderConfig} in \texttt{scraping/base_spider.py}.
+  \item \textbf{Spider crawls a source and yields standardized JobItem objects} from \texttt{scraping/items.py}.
+  \item \textbf{Scrapy sends each JobItem through the pipeline chain} configured in \texttt{scraping/settings.py}.
+  \item \textbf{CleaningPipeline} validates required fields and ensures job\_id: \texttt{scraping/pipelines.py}.
+  \item \textbf{NLPPipeline} extracts skills with spaCy patterns from \texttt{data/skills_patterns.jsonl}.
+  \item \textbf{PostgresPipeline} upserts the job into PostgreSQL (company get-or-create + job upsert): \texttt{scraping/pipelines.py}, \texttt{database/repositories/company_repository.py}, \texttt{database/repositories/job_repository.py}.
+\end{enumerate}
+
+\subsection*{5.2 Which spiders exist (sources)}
+\begin{itemize}[leftmargin=*]
+  \item France Travail (official API + OAuth2): \texttt{scraping/spiders/francetravail_spider.py}
+  \item Google Jobs (SerpAPI): \texttt{scraping/spiders/google_job_spider.py}
+  \item Indeed (JS rendering via ScrapingBee): \texttt{scraping/spiders/indeed_spider.py}
+  \item LinkedIn (guest endpoint + follow detail pages): \texttt{scraping/spiders/linkedin_spider.py}
+\end{itemize}
+
+\subsection*{5.3 Middleware (stealth / proxies / user-agent)}
+Downloader middleware is configured in \texttt{scraping/settings.py} and implemented in \texttt{scraping/middlewares.py}. It can:
+\begin{itemize}[leftmargin=*]
+  \item rotate user agents,
+  \item rotate proxies (optional),
+  \item route specific requests through ScrapingBee (optional).
+\end{itemize}
+
+\section*{6. BACKUP FLOW (batch ETL reprocessing)}
+This exists in case DB was down during scraping, or you want to re-clean everything.
+
+\subsection*{6.1 Step-by-step}
+\begin{enumerate}[leftmargin=*]
+  \item Read JSON files into pandas (default folder is \texttt{data/raw}): \texttt{database/etl/etl_pipeline.py}
+  \item Run processing steps in order:
+  \begin{itemize}
+    \item Cleaner: \texttt{processing/cleaner.py}
+    \item Skill extraction: \texttt{processing/skill_extractor.py}
+    \item Normalization: \texttt{processing/normalizer.py}
+    \item Orchestrator: \texttt{processing/pipeline.py}
+  \end{itemize}
+  \item Upsert rows into Postgres using repositories: \texttt{database/repositories/job_repository.py}
+\end{enumerate}
+
+\subsection*{6.2 Title + location standardization}
+Normalization uses mapping files:
+\begin{itemize}[leftmargin=*]
+  \item Titles mapping: \texttt{data/mappings/titles.json}
+  \item Locations mapping: \texttt{data/mappings/locations.json}
+\end{itemize}
+
+\section*{7. Airflow (automation layer)}
+\begin{itemize}[leftmargin=*]
+  \item Daily scraping DAG (06:00 UTC): \texttt{airflow/dags/scraping_dag.py}
+  \item Daily ETL + embeddings DAG (08:00 UTC): \texttt{airflow/dags/etl_dag.py}
+\end{itemize}
+Airflow runs spiders using BashOperators that execute \texttt{scrapy crawl ...} inside the Airflow container; the Scrapy PostgresPipeline writes directly to Postgres.
+
+\section*{8. API + Recommendation (what exists, what doesn't)}
+\subsection*{8.1 FastAPI}
+Current API file: \texttt{api/main.py}. It provides:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{/health} (basic status)
+  \item Swagger docs UI at \texttt{/docs} (auto-generated by FastAPI)
+\end{itemize}
+Routers/schemas exist but are empty placeholders:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{api/routers/jobs.py}
+  \item \texttt{api/routers/profiles.py}
+  \item \texttt{api/routers/recommendations.py}
+  \item \texttt{api/schemas/models.py}
+\end{itemize}
+
+\subsection*{8.2 Recommendation engine}
+Most files are empty placeholders. The only implemented part is a safe stub used by Airflow:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{recommendation/embeddings/embedding_generator.py}
+\end{itemize}
+It creates an output directory and logs that embedding generation is skipped (so the DAG does not fail).
+
+\section*{9. How to run (Docker-first)}
+Commands you should know (documented in \texttt{docker-compose.yml}):
+\begin{verbatim}
+# Core services (DB + API)
+docker compose up -d postgres api
+
+# Run a spider manually (worker profile)
+docker compose run --rm worker scrapy crawl france_travail
+docker compose run --rm worker scrapy crawl indeed
+
+# Start Airflow (scheduler + webserver + init)
+docker compose --profile airflow up -d --build
+
+# Optional: Postgres UI
+docker compose --profile tools up -d pgadmin
+\end{verbatim}
+
+Default ports:
+\begin{itemize}[leftmargin=*]
+  \item API: \texttt{http://localhost:8000/docs}
+  \item Airflow: \texttt{http://localhost:8080}
+  \item pgAdmin: \texttt{http://localhost:5050}
+  \item Postgres: \texttt{localhost:5432}
+\end{itemize}
+
+\section*{10. Environment variables (what you must set)}
+Copy \texttt{.env.example} to \texttt{.env} and fill in values.
+Minimum to run scraping + DB:
+\begin{itemize}[leftmargin=*]
+  \item Database: \texttt{DB_USER, DB_PASSWORD, DB_NAME} (or directly \texttt{DATABASE_URL})
+  \item France Travail API: \texttt{FT_CLIENT_ID, FT_CLIENT_SECRET, FT_TOKEN_URL, FT_API_URL} (if you use that spider)
+  \item SerpAPI: \texttt{SERPAPI_API_KEY} (if you use Google Jobs spider)
+  \item Optional stealth: \texttt{SCRAPINGBEE_API_KEY}, \texttt{PROXY_LIST}
+\end{itemize}
+
+\section*{11. Tests (how to prove nothing is broken)}
+\begin{verbatim}
+# Unit tests (no Docker needed)
+pytest -q tests/unit
+
+# Integration DB tests (needs Postgres running on localhost:5432)
+pytest -q tests/integration/test_integration.py
+\end{verbatim}
+Key tests to read:
+\begin{itemize}[leftmargin=*]
+  \item \texttt{tests/unit/test_processing.py}
+  \item \texttt{tests/integration/test_integration.py}
+\end{itemize}
+
+\section*{12. What to edit when you want to change behavior}
+\begin{itemize}[leftmargin=*]
+  \item Add a new source: add a spider in \texttt{scraping/spiders/} (copy an existing one).
+  \item Change skill detection: edit \texttt{data/skills_patterns.jsonl}.
+  \item Change title/location canonicalization: edit \texttt{data/mappings/titles.json} and \texttt{data/mappings/locations.json}.
+  \item Change DB schema/indexes: edit \texttt{database/migrations/init_db.sql}.
+  \item Change upsert/search: edit \texttt{database/repositories/job_repository.py}.
+  \item Build real API endpoints: wire routers in \texttt{api/main.py} and implement \texttt{api/routers/*.py}.
+\end{itemize}
+
+\section*{13. Tiny glossary (simple meanings)}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Spider:} code that fetches pages/API responses and extracts fields.
+  \item \textbf{Item:} one job record (title/company/location/description/url/source).
+  \item \textbf{Pipeline:} steps applied to every item (clean $\rightarrow$ NLP $\rightarrow$ save).
+  \item \textbf{Upsert:} insert if new, otherwise update existing (based on job\_id).
+  \item \textbf{OAuth2 token:} temporary access key needed for some APIs (France Travail).
+  \item \textbf{GIN index:} Postgres index type for fast array search (skills).
+\end{itemize}
+
+\section*{14. One final truth}
+If you only learn one thing: \textbf{Scrapy pipelines write to Postgres directly.} Everything else (JSON files, batch ETL) is backup or support.
+
+\end{document}
