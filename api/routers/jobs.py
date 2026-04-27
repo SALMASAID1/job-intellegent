@@ -47,6 +47,7 @@ def search_jobs_by_title(
                 location=job.location or "",
                 score=score,
                 skills=list(job.skills or []),
+                description=job.description or "",
                 url=job.url or "",
             )
         )
