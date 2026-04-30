@@ -198,3 +198,48 @@ class TestSkillRepository:
             text("DELETE FROM skills WHERE name LIKE 'inttest_%'")
         )
         db_session.commit()
+
+
+class TestRecommendationFlow:
+    """End-to-end recommendation lifecycle tests."""
+
+    @pytest.fixture()
+    def client(self):
+        from fastapi.testclient import TestClient
+        from api.main import create_app
+        return TestClient(create_app())
+
+    def test_recommend_endpoint_full_trip(self, client):
+        """POST /recommend returns valid jobs even if indices are empty (mocked or fallback)."""
+        payload = {
+            "skills": ["python", "sql"],
+            "location": "Paris",
+            "title_preference": "Data Engineer"
+        }
+        
+        response = client.post("/api/v1/recommend", json=payload)
+        
+        # We expect 200 (if index is built) or 503 (if index is missing and no fallback)
+        # However, the backend implementation has a 'scorer' and 'search' dependency.
+        # This test ensures the API wiring is correct.
+        assert response.status_code in (200, 503)
+        if response.status_code == 200:
+            data = response.json()
+            assert "jobs" in data
+            assert "total" in data
+
+    def test_resume_to_recommendation_roundtrip(self, client):
+        """Full Guest Flow: Upload Resume -> Parse -> (optionally) Recommend."""
+        # 1. Parse
+        resume_content = b"Senior Data Scientist skilled in Python, PyTorch, and AWS. Located in Paris."
+        parse_resp = client.post(
+            "/api/v1/resume/parse",
+            files={"file": ("resume.txt", resume_content, "text/plain")}
+        )
+        assert parse_resp.status_code == 200
+        profile = parse_resp.json()
+        assert "python" in [s.lower() for s in profile["skills"]]
+        
+        # 2. Recommend using the parsed profile
+        rec_resp = client.post("/api/v1/recommend", json=profile)
+        assert rec_resp.status_code in (200, 503)
