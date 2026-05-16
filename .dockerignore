@@ -1,0 +1,55 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.cache/
+.ipynb_checkpoints/
+venv/
+env/
+.env
+
+# Web / Frontend
+node_modules/
+web/node_modules/
+job-intelligent/node_modules/
+dist/
+web/dist/
+job-intelligent/dist/
+.next/
+.nuxt/
+job-intelligent_backup/
+
+# Data & Logs
+data/raw/
+data/embeddings/
+logs/
+*.log
+*.index
+*.npy
+*.pickle
+*.pkl
+*.json
+*.csv
+*.xlsx
+
+# Documentation & Reports
+docs/
+*.tex
+*.pdf
+*.md
+!README.md
+
+# OS / IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
