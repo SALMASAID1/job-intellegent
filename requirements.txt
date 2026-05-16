@@ -3,11 +3,22 @@ Scrapy==2.14.2              # Latest stable in 2026
 scrapy-user-agents==0.1.1   # For Task 5 (Stealth)
 python-dotenv==1.0.1        # Managing France-Travail API Keys
 fake-useragent==2.2.0       # Generating a fake user agents
+itemadapter==0.9.0          # For Scraping middlewares
+httpx==0.27.2               # Modern async HTTP client
 
 # --- Data & Database ---
 pandas==2.2.2               # Data manipulation
 SQLAlchemy==2.0.30          # For the Repository Pattern
 psycopg2-binary==2.9.9      # PostgreSQL driver
+alembic==1.13.2             # Database migrations
+great-expectations==0.18.19 # Data quality validation
+
+# --- API & Web ---
+fastapi==0.115.0            # Web framework
+uvicorn[standard]==0.32.0   # ASGI server
+pydantic==2.9.2             # Data validation
+pydantic-settings==2.5.2    # Config management
+python-multipart==0.0.12    # Form parsing
 
 # --- AI & NLP (Phase 4) ---
 spacy==3.8.0                # Industrial NLP
@@ -15,5 +26,12 @@ transformers==4.48.0        # BERT Models
 sentence-transformers==3.0.1 # Simplified Semantic Search
 faiss-cpu==1.8.0            # Vector Search Engine
 
-# --- Orchestration ---
+# --- Orchestration & Background ---
 apache-airflow==3.1.8       # Workflow management
+celery==5.4.0               # Distributed task queue
+redis==5.0.8                # Broker for Celery / Cache
+elasticsearch==8.15.1       # Search engine indexing
+
+# --- Testing ---
+pytest==8.3.3               # Unit & integration testing
+pytest-cov==5.0.0           # Coverage reporting
