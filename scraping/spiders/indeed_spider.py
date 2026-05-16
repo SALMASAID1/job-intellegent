@@ -7,6 +7,15 @@ import urllib.parse
 class IndeedSpider(BaseJobSpider):
     name = "indeed"
 
+    @staticmethod
+    def _canonical_job_url(url: str) -> str:
+        parsed = urllib.parse.urlparse(url)
+        qs = urllib.parse.parse_qs(parsed.query)
+        jk = (qs.get("jk") or [None])[0]
+        if jk:
+            return f"{parsed.scheme}://{parsed.netloc}/viewjob?jk={jk}"
+        return url.split("?")[0]
+
     async def start(self):
         """Standard pagination start logic using ScrapingBee for JS rendering."""
         for kw in self.config.keywords:
@@ -43,7 +52,8 @@ class IndeedSpider(BaseJobSpider):
                 'title': title,
                 'company': company,
                 'location': location,
-                'url': full_url.split('?')[0], # Clean URL
+                # Keep a stable canonical URL (jk-based) for deterministic job_id
+                'url': self._canonical_job_url(full_url),
                 'source': self.name,
             }
 
@@ -80,7 +90,7 @@ class IndeedSpider(BaseJobSpider):
             company=data['company'],
             location=data['location'],
             description=full_description or "Description extraction failed",
-            url=data['url'],
+            url=self._canonical_job_url(response.url) or data['url'],
             source=data['source'],
             skills_raw=[] # Ready for Phase 4 NLP
         )

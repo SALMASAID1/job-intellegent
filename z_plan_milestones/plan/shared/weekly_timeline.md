@@ -14,8 +14,8 @@
 | W8 | JobNormalizer + GE validation | Power BI data connection | Report writing starts |
 | W9 | SQLAlchemy models + SessionFactory | Power BI data model + DAX | Weekly review |
 | W10 | Repository pattern | Power BI visualisations | Integration tests |
-| W11 | DB init SQL + indexes | Python visual for API | Joint testing |
-| W12 | ETL pipeline full run | Unit tests + coverage | Report writing |
+| W11 | DB init SQL + indexes | Resume/CV parsing endpoint (FastAPI) | Joint testing |
+| W12 | ETL pipeline full run | React UI: guest upload + optional auth (signup/login) | Report writing |
 | W13 | Optimisation + bug fixes | Docker + docker-compose | Presentation prep |
 | W14 | Final review | v1.0.0 release tag | Final presentation |
 

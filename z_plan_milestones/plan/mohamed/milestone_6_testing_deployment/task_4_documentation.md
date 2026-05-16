@@ -27,13 +27,17 @@ Write complete documentation and tag the v1.0.0 release on the main branch.
 ```markdown
 # Job Intelligent
 
-> PowerBI Dashboard for the Data Job Market
+> Job recommendations for the data job market (API + Web UI)
 
 ## Quick Start
 1. `git clone ...`
 2. `cp .env.example .env && nano .env`
 3. `docker compose up -d`
 4. API docs: http://localhost:8000/docs
+
+## Web UI (Resume Upload)
+- Upload resume → parse profile → get job recommendations
+- Requires the resume parsing endpoint and a small React UI
 
 ## Architecture
 [diagram or link to docs/architecture.md]
@@ -47,6 +51,16 @@ Write complete documentation and tag the v1.0.0 release on the main branch.
 
 ### 2. `docs/api_documentation.md`
 Document all FastAPI endpoints with request/response examples.
+
+Include at minimum:
+- `POST /api/v1/recommend`
+- `POST /api/v1/resume/parse` (resume upload parsing)
+
+If accounts are implemented:
+- `POST /api/v1/auth/signup`
+- `POST /api/v1/auth/login`
+
+Document that resume upload + recommendations must work in **guest mode** (no authentication).
 
 ### 3. Tag release
 ```bash

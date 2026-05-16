@@ -1,0 +1,89 @@
+{"label": "DATA_SKILL", "pattern": "Python"}
+{"label": "DATA_SKILL", "pattern": "python"}
+{"label": "DATA_SKILL", "pattern": "SQL"}
+{"label": "DATA_SKILL", "pattern": "sql"}
+{"label": "DATA_SKILL", "pattern": "NoSQL"}
+{"label": "DATA_SKILL", "pattern": "MongoDB"}
+{"label": "DATA_SKILL", "pattern": "PostgreSQL"}
+{"label": "DATA_SKILL", "pattern": "MySQL"}
+{"label": "DATA_SKILL", "pattern": "Apache Spark"}
+{"label": "DATA_SKILL", "pattern": "Spark"}
+{"label": "DATA_SKILL", "pattern": "PySpark"}
+{"label": "DATA_SKILL", "pattern": "Hadoop"}
+{"label": "DATA_SKILL", "pattern": "Hive"}
+{"label": "DATA_SKILL", "pattern": "Kafka"}
+{"label": "DATA_SKILL", "pattern": "Apache Kafka"}
+{"label": "DATA_SKILL", "pattern": "ETL"}
+{"label": "DATA_SKILL", "pattern": "Pandas"}
+{"label": "DATA_SKILL", "pattern": "NumPy"}
+{"label": "DATA_SKILL", "pattern": "dbt"}
+{"label": "DATA_SKILL", "pattern": "Scala"}
+{"label": "DATA_SKILL", "pattern": "Java"}
+{"label": "DATA_SKILL", "pattern": "R"}
+{"label": "DATA_SKILL", "pattern": "SAS"}
+{"label": "DATA_SKILL", "pattern": "Snowflake"}
+{"label": "DATA_SKILL", "pattern": "BigQuery"}
+{"label": "DATA_SKILL", "pattern": "Redshift"}
+{"label": "DATA_SKILL", "pattern": "Databricks"}
+{"label": "DATA_SKILL", "pattern": "Apache Airflow"}
+{"label": "DATA_SKILL", "pattern": "data pipeline"}
+{"label": "DATA_SKILL", "pattern": "data warehouse"}
+{"label": "DATA_SKILL", "pattern": "data lake"}
+{"label": "DATA_SKILL", "pattern": "data modeling"}
+{"label": "TOOL", "pattern": "Docker"}
+{"label": "TOOL", "pattern": "Kubernetes"}
+{"label": "TOOL", "pattern": "K8s"}
+{"label": "TOOL", "pattern": "Git"}
+{"label": "TOOL", "pattern": "GitHub"}
+{"label": "TOOL", "pattern": "GitLab"}
+{"label": "TOOL", "pattern": "CI/CD"}
+{"label": "TOOL", "pattern": "Jenkins"}
+{"label": "TOOL", "pattern": "Terraform"}
+{"label": "TOOL", "pattern": "Ansible"}
+{"label": "TOOL", "pattern": "AWS"}
+{"label": "TOOL", "pattern": "Azure"}
+{"label": "TOOL", "pattern": "GCP"}
+{"label": "TOOL", "pattern": "Google Cloud"}
+{"label": "TOOL", "pattern": "Power BI"}
+{"label": "TOOL", "pattern": "Tableau"}
+{"label": "TOOL", "pattern": "Grafana"}
+{"label": "TOOL", "pattern": "Looker"}
+{"label": "TOOL", "pattern": "Airflow"}
+{"label": "TOOL", "pattern": "Linux"}
+{"label": "TOOL", "pattern": "Jira"}
+{"label": "TOOL", "pattern": "Confluence"}
+{"label": "TOOL", "pattern": "VS Code"}
+{"label": "TOOL", "pattern": "Jupyter"}
+{"label": "TOOL", "pattern": "Elasticsearch"}
+{"label": "TOOL", "pattern": "Redis"}
+{"label": "TOOL", "pattern": "RabbitMQ"}
+{"label": "TOOL", "pattern": "FastAPI"}
+{"label": "TOOL", "pattern": "Flask"}
+{"label": "TOOL", "pattern": "Django"}
+{"label": "ML_SKILL", "pattern": "machine learning"}
+{"label": "ML_SKILL", "pattern": "Machine Learning"}
+{"label": "ML_SKILL", "pattern": "deep learning"}
+{"label": "ML_SKILL", "pattern": "Deep Learning"}
+{"label": "ML_SKILL", "pattern": "NLP"}
+{"label": "ML_SKILL", "pattern": "natural language processing"}
+{"label": "ML_SKILL", "pattern": "computer vision"}
+{"label": "ML_SKILL", "pattern": "TensorFlow"}
+{"label": "ML_SKILL", "pattern": "PyTorch"}
+{"label": "ML_SKILL", "pattern": "Scikit-learn"}
+{"label": "ML_SKILL", "pattern": "scikit-learn"}
+{"label": "ML_SKILL", "pattern": "XGBoost"}
+{"label": "ML_SKILL", "pattern": "LightGBM"}
+{"label": "ML_SKILL", "pattern": "BERT"}
+{"label": "ML_SKILL", "pattern": "GPT"}
+{"label": "ML_SKILL", "pattern": "LLM"}
+{"label": "ML_SKILL", "pattern": "MLOps"}
+{"label": "ML_SKILL", "pattern": "MLflow"}
+{"label": "ML_SKILL", "pattern": "feature engineering"}
+{"label": "ML_SKILL", "pattern": "modèle prédictif"}
+{"label": "ML_SKILL", "pattern": "intelligence artificielle"}
+{"label": "ML_SKILL", "pattern": "réseaux de neurones"}
+{"label": "ML_SKILL", "pattern": "apprentissage automatique"}
+{"label": "ML_SKILL", "pattern": "traitement du langage naturel"}
+{"label": "ML_SKILL", "pattern": "classification"}
+{"label": "ML_SKILL", "pattern": "régression"}
+{"label": "ML_SKILL", "pattern": "clustering"}

@@ -37,12 +37,19 @@ include/
 .env.production
 .env.test
 
-# Web
+# Web & Frontend (Vite/React/Next.js)
 dist/
 out/
 .next/
 .nuxt/
 .cache/
+node_modules/
+web/node_modules/
+job-intelligent/node_modules/
+web/dist/
+job-intelligent/dist/
+web/.vite/
+job-intelligent/.vite/
 
 # Database
 *.db
@@ -70,6 +77,9 @@ airflow_settings.yaml
 # Data files (Ignore all except .gitkeep)
 data/*
 !data/.gitkeep
+scraping/data/raw/
+scraping-v0/data/raw/
+data/embeddings/*
 *.json
 *.csv
 *.xlsx
@@ -88,3 +98,22 @@ Thumbs.db
 # Temporary files
 tmp/
 temp/
+test_resume.txt
+tmp_resume.txt
+
+# LaTeX build artifacts (if applicable)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
+
+# Testing & Coverage
+.coverage
+htmlcov/
+
+# Workspace ignored files
+.antigravityignore

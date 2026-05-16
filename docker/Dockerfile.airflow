@@ -1,0 +1,37 @@
+# =================================================================
+# Dockerfile.airflow — Airflow Scheduler + Webserver
+# =================================================================
+# Based on the official Airflow image with project dependencies
+# Uses LocalExecutor with shared PostgreSQL
+
+FROM apache/airflow:2.10.5-python3.11
+
+USER root
+
+# Install system deps needed by project modules
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq5 \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Copy project requirements (worker deps needed by DAGs)
+COPY --chown=airflow:root requirements-worker.txt /opt/airflow/
+# NOTE: Airflow pins SQLAlchemy to a compatible version. Installing the project's
+# SQLAlchemy 2.x pin here breaks Airflow at runtime, so we filter it out.
+RUN grep -v -E '^SQLAlchemy==' /opt/airflow/requirements-worker.txt > /opt/airflow/requirements-airflow.txt \
+    && pip install --no-cache-dir --timeout 180 --retries 5 -r /opt/airflow/requirements-airflow.txt
+
+# Copy Airflow DAGs
+COPY --chown=airflow:root airflow/dags/ /opt/airflow/dags/
+
+# Copy project modules referenced by DAGs
+COPY --chown=airflow:root scraping/ /opt/airflow/scraping/
+COPY --chown=airflow:root processing/ /opt/airflow/processing/
+COPY --chown=airflow:root database/ /opt/airflow/database/
+COPY --chown=airflow:root recommendation/ /opt/airflow/recommendation/
+COPY --chown=airflow:root data/ /opt/airflow/data/
+COPY --chown=airflow:root scrapy.cfg /opt/airflow/
+
+ENV PYTHONPATH=/opt/airflow \
+    PYTHONUNBUFFERED=1
