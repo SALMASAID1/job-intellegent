@@ -1,6 +1,6 @@
 # System Architecture Overview
 
-The Job-Intelligent platform is a comprehensive AI-powered career engine and job recommendation system. It bridges the gap between job scraping pipelines, AI-driven resume metadata extraction, semantic similarity matching, and a modern, state-of-the-art frontend.
+The StageRadar platform is a comprehensive AI-powered career engine and job recommendation system. It bridges the gap between job scraping pipelines, AI-driven resume metadata extraction, semantic similarity matching, and a modern, state-of-the-art frontend.
 
 ---
 

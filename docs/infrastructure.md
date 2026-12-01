@@ -1,6 +1,6 @@
 # Infrastructure & Deployment
 
-The Job-Intelligent project is constructed to be fundamentally containerizable and natively independent per-service block utilizing standard Docker methodology.
+The StageRadar project is constructed to be fundamentally containerizable and natively independent per-service block utilizing standard Docker methodology.
 
 ## System Dependencies
 - Docker

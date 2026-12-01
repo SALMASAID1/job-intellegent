@@ -10,6 +10,7 @@ Usage:
     python -m database.etl.etl_pipeline --source google    # Process one source
 """
 
+import hashlib
 import json
 import logging
 import argparse
@@ -129,8 +130,19 @@ class ETLPipeline:
                     if not skills:
                         skills = row_dict.get("skills_raw") or []
 
+                    # Generate job_id from URL (same logic as scraping/pipelines.py)
+                    job_id = row_dict.get("job_id", "")
+                    if not job_id:
+                        url = row_dict.get("url", "")
+                        if url:
+                            job_id = hashlib.sha256(url.encode()).hexdigest()
+                        else:
+                            # Fallback: hash title + company
+                            key = f"{row_dict.get('title', '')}{company_name}"
+                            job_id = hashlib.sha256(key.encode()).hexdigest()
+
                     job_data = {
-                        "job_id": row_dict.get("job_id", ""),
+                        "job_id": job_id,
                         "title": row_dict.get("title", ""),
                         "company_id": company.id,
                         "location": row_dict.get("location"),
@@ -192,7 +204,7 @@ class ETLPipeline:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Job Intelligent ETL Pipeline")
+    parser = argparse.ArgumentParser(description="StageRadar ETL Pipeline")
     parser.add_argument("--source", type=str, default=None, help="Filter by source name")
     parser.add_argument("--data-dir", type=str, default="data/raw", help="Data directory")
     args = parser.parse_args()

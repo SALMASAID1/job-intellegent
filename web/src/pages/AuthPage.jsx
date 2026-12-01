@@ -153,9 +153,9 @@ export const AuthPage = ({ onAuth }) => {
       >
         <div className="text-center mb-10">
           <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl mb-5 shadow-2xl shadow-blue-500/30 ring-4 ring-white dark:ring-slate-900 font-extrabold uppercase tracking-tighter">
-            <span className="text-white font-black text-2xl">J</span>
+            <span className="text-white font-black text-2xl">S</span>
           </div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">Job-Intelligent</h1>
+          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">StageRadar</h1>
           <p className="text-[10px] font-black text-slate-400 mt-2 uppercase tracking-[0.3em]">AI-Powered Career Engine</p>
         </div>
 
@@ -281,7 +281,7 @@ export const AuthPage = ({ onAuth }) => {
         </Card>
 
         <p className="text-center text-[9px] uppercase font-black text-slate-300 dark:text-slate-600 mt-10 tracking-[0.4em] px-8 leading-loose">
-          Encrypted protocol regulated by Job-Intelligent Privacy Standards
+          Encrypted protocol regulated by StageRadar Privacy Standards
         </p>
       </motion.div>
     </div>

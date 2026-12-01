@@ -1,6 +1,6 @@
 # FastAPI Backend (`api/`)
 
-The Backend API acts as the core traffic controller and logic orchestrator for the Job-Intelligent platform. It is built using **FastAPI** to naturally support massive async I/O routines against the database and AI inferences.
+The Backend API acts as the core traffic controller and logic orchestrator for the StageRadar platform. It is built using **FastAPI** to naturally support massive async I/O routines against the database and AI inferences.
 
 ## Core Responsibilities
 - Serve HTTP endpoints natively communicating via standardized JSON to the Frontend.

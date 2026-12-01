@@ -63,7 +63,7 @@ git checkout mohamed
 git pull origin mohamed
 git pull origin main
 
-git add dashboard/JobIntelligent.pbix
+git add dashboard/StageRadar.pbix
 git commit -m "feat(dashboard): 4-page Power BI dashboard with all visualisations"
 
 

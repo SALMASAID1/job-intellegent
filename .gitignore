@@ -45,11 +45,11 @@ out/
 .cache/
 node_modules/
 web/node_modules/
-job-intelligent/node_modules/
+stage-radar/node_modules/
 web/dist/
-job-intelligent/dist/
+stage-radar/dist/
 web/.vite/
-job-intelligent/.vite/
+stage-radar/.vite/
 
 # Database
 *.db

@@ -8,7 +8,7 @@ import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { JobSearchPage } from './pages/JobSearchPage';
 import { ProfilePage } from './pages/ProfilePage';
-import { INITIAL_PROFILE } from './constants';
+import { INITIAL_PROFILE, API_BASE_URL } from './constants';
 import { motion, AnimatePresence } from 'motion/react';
 
 import { ThemeProvider } from './contexts/ThemeContext';

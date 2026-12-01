@@ -30,7 +30,7 @@ https://www.postgresql.org/ftp/odbc/versions/
 ### 2. Connect in Power BI
 1. Open Power BI Desktop
 2. Home > Get Data > PostgreSQL database
-3. Server: `localhost`, Database: `job_intelligent`
+3. Server: `localhost`, Database: `stage_radar`
 4. Import mode: DirectQuery (for live data) or Import (for performance)
 
 ### 3. Write queries in `dashboard/queries/powerbi_queries.sql`

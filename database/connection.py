@@ -42,7 +42,7 @@ class SessionFactory:
             if not database_url:
                 raise ValueError(
                     "DATABASE_URL environment variable is not set. "
-                    "Example: postgresql://user:pass@localhost:5432/job_intelligent"
+                    "Example: postgresql://user:pass@localhost:5432/stage_radar"
                 )
             cls._engine = create_engine(
                 database_url,

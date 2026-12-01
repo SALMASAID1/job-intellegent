@@ -3,7 +3,7 @@
 The web frontend is a dynamic, highly-styled Single Page Application (SPA) driven by **React 18** and **Vite**, using **TailwindCSS** for UI components.
 
 ## Core Responsibilities
-- Serve the "Job-Intelligent" interface consisting of Auth Flows, Dashboard Overviews, Profile Management, and Detailed Job Searching segments.
+- Serve the "StageRadar" interface consisting of Auth Flows, Dashboard Overviews, Profile Management, and Detailed Job Searching segments.
 - Enforce gating workflows: ensuring the user is verified, or gracefully adapting application flow if adopting a Fast-Track Guest role.
 - Handle massive complex transitions, shimmer effects, and rendering parsed JSON outputs elegantly.
 

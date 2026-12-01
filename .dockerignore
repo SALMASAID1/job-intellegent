@@ -17,13 +17,13 @@ env/
 # Web / Frontend
 node_modules/
 web/node_modules/
-job-intelligent/node_modules/
+stage-radar/node_modules/
 dist/
 web/dist/
-job-intelligent/dist/
+stage-radar/dist/
 .next/
 .nuxt/
-job-intelligent_backup/
+stage-radar_backup/
 
 # Data & Logs
 data/raw/

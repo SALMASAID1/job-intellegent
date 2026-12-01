@@ -20,7 +20,7 @@ from airflow.utils.session import provide_session
 from datetime import datetime, timedelta
 
 default_args = {
-    "owner": "job-intelligent",
+    "owner": "stage-radar",
     "retries": 1,
     "retry_delay": timedelta(minutes=10),
     "execution_timeout": timedelta(hours=3),

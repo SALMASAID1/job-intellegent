@@ -1,4 +1,5 @@
 import json
+import urllib.parse
 from typing import Iterable, Dict, Any
 import scrapy
 from scraping.base_spider import BaseJobSpider,SpiderConfig
@@ -11,6 +12,10 @@ class FranceTravailSpider(BaseJobSpider):
     data extraction begins.
     """
     name = "france_travail"
+    # OAuth errors are meaningful configuration failures.  Without this,
+    # Scrapy's HttpErrorMiddleware discards the 400 response before after_auth
+    # can report its body, and Airflow misleadingly marks the task successful.
+    handle_httpstatus_list = [400, 401, 403]
 
     def __init__(self, *args, **kwargs):
         config = SpiderConfig(is_api=True)
@@ -21,6 +26,7 @@ class FranceTravailSpider(BaseJobSpider):
         self.api_url = None
         self.client_id = None
         self.client_secret = None
+        self.scope = None
 
     async def start(self):
         """
@@ -32,18 +38,23 @@ class FranceTravailSpider(BaseJobSpider):
         self.api_url = self.settings.get("FT_API_URL")
         self.client_id = self.settings.get("FT_CLIENT_ID")
         self.client_secret = self.settings.get("FT_CLIENT_SECRET")
+        self.scope = self.settings.get("FT_SCOPE") or "api_offresdemploiv2 o2dsoffre"
 
         if not all([self.client_id, self.client_secret, self.auth_url]):
             self.logger.error("France Travail credentials missing in settings/env!")
             return
 
-        auth_url_with_realm = f"{self.auth_url}?realm=/partenaire"
+        auth_url_with_realm = (
+            self.auth_url
+            if "realm=" in self.auth_url
+            else f"{self.auth_url}?realm=/partenaire"
+        )
         
         payload = {
             'grant_type': 'client_credentials',
             'client_id': self.client_id,
             'client_secret': self.client_secret,
-            'scope': "api_offresdemploiv2 o2dsoffre"
+            'scope': self.scope,
         }
 
         self.logger.info("Requesting OAuth2 token...")
@@ -57,7 +68,18 @@ class FranceTravailSpider(BaseJobSpider):
     def after_auth(self, response):
         """Callback to handle the token response."""
         if response.status != 200:
-            self.logger.error(f"Auth Failed: {response.text}")
+            # Never include credentials in logs, but surface the provider's
+            # useful error description in the Airflow task log.
+            try:
+                error = response.json().get("error_description") or response.json().get("error")
+            except ValueError:
+                error = response.text[:300]
+            self.logger.error(
+                "France Travail OAuth failed (HTTP %s): %s. "
+                "Check FT_CLIENT_ID, FT_CLIENT_SECRET and FT_SCOPE in .env.",
+                response.status,
+                error or "no error details returned",
+            )
             return
 
         token_data = response.json()
@@ -81,7 +103,11 @@ class FranceTravailSpider(BaseJobSpider):
         }
         
         # We use 'motsCles' for keyword search as per FT documentation
-        url = f"{self.api_url}?motsCles={keyword}&range={start}-{end}"
+        query = urllib.parse.urlencode({
+            "motsCles": keyword,
+            "range": f"{start}-{end}",
+        })
+        url = f"{self.api_url}?{query}"
         
         return scrapy.Request(
             url=url,
@@ -105,12 +131,20 @@ class FranceTravailSpider(BaseJobSpider):
         self.logger.info(f"Processing {len(job_list)} jobs for '{response.meta['keyword']}' (Page {response.meta['page']})")
 
         for job in job_list:
+            offer_id = job.get("id", "")
+            job_url = job.get("origineOffre", {}).get("urlOrigine") or (
+                f"https://candidat.francetravail.fr/offres/recherche/detail/{offer_id}"
+                if offer_id else ""
+            )
             yield JobItem(
                 title=job.get('intitule', 'N/A'),
                 company=job.get('entreprise', {}).get('nom', 'Confidentiel'),
                 location=job.get('lieuTravail', {}).get('libelle', self.config.location),
                 description=job.get('description', 'Non fournie'),
-                url=job.get('origineOffre', {}).get('urlOrigine', ''),
+                # Most API offers have no origineOffre.urlOrigine.  A stable
+                # official detail URL prevents every such offer from sharing
+                # the same empty-string job_id in PostgreSQL.
+                url=job_url,
                 source=self.name,
                 contract_type=job.get('typeContrat'),
                 posted_date=job.get('dateCreation'),

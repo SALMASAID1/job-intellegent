@@ -101,7 +101,7 @@ from fastapi import FastAPI
 from api.routers import jobs, profiles, recommendations
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Job Intelligent API", version="1.0.0")
+    app = FastAPI(title="StageRadar API", version="1.0.0")
     app.include_router(recommendations.router)
     app.include_router(jobs.router)
     app.include_router(profiles.router)

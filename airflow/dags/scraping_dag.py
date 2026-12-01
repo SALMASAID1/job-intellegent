@@ -14,7 +14,7 @@ from airflow.operators.python import PythonOperator
 from datetime import datetime, timedelta
 
 default_args = {
-    "owner": "job-intelligent",
+    "owner": "stage-radar",
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
     "execution_timeout": timedelta(hours=2),
@@ -31,10 +31,30 @@ with DAG(
     max_active_runs=1,
 ) as dag:
 
+    def _crawl_command(spider: str) -> str:
+        """Run a spider and make an empty feed fail the Airflow task.
+
+        Scrapy exits with code 0 when an API rejects credentials or a page has
+        no extractable items.  That behaviour hid both source failures from
+        Airflow.  A per-run feed lets the ETL DAG consume the raw records and
+        gives Airflow a non-zero exit status when nothing was produced.
+        """
+        return (
+            "set -euo pipefail; "
+            f"output_dir='data/raw/{spider}'; "
+            "mkdir -p \"$output_dir\"; "
+            "marker=$(mktemp); "
+            "trap 'rm -f \"$marker\"' EXIT; "
+            "touch \"$marker\"; "
+            f"scrapy crawl {spider} 2>&1; "
+            "find \"$output_dir\" -type f -newer \"$marker\" -size +2c "
+            "-print -quit | grep -q ."
+        )
+
     # ── Spider Tasks (parallel) ──
     france_travail_task = BashOperator(
         task_id="crawl_france_travail",
-        bash_command="cd /opt/airflow && scrapy crawl france_travail 2>&1",
+        bash_command="cd /opt/airflow && " + _crawl_command("france_travail"),
     )
 
     google_jobs_task = BashOperator(
@@ -44,7 +64,7 @@ with DAG(
 
     indeed_task = BashOperator(
         task_id="crawl_indeed",
-        bash_command="cd /opt/airflow && scrapy crawl indeed 2>&1",
+        bash_command="cd /opt/airflow && " + _crawl_command("indeed"),
     )
 
     linkedin_task = BashOperator(

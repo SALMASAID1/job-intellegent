@@ -25,7 +25,7 @@ Set up the Scrapy project skeleton and create an abstract base spider class that
 
 ### 1. Initialise Scrapy project
 ```bash
-cd job-intelligent
+cd stage-radar
 scrapy startproject scraping scraping/  # if not already done
 ```
 

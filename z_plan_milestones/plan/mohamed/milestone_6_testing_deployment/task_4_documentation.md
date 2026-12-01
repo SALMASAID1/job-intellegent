@@ -25,7 +25,7 @@ Write complete documentation and tag the v1.0.0 release on the main branch.
 
 ### 1. `README.md` structure
 ```markdown
-# Job Intelligent
+# StageRadar
 
 > Job recommendations for the data job market (API + Web UI)
 
@@ -66,14 +66,14 @@ Document that resume upload + recommendations must work in **guest mode** (no au
 ```bash
 git checkout main
 git pull origin main
-git tag -a v1.0.0 -m "Release: Job Intelligent v1.0.0 - Academic submission"
+git tag -a v1.0.0 -m "Release: StageRadar v1.0.0 - Academic submission"
 git push origin v1.0.0
 ```
 
 ### 4. GitHub Release
 - Go to GitHub > Releases > Create new release
 - Tag: v1.0.0
-- Attach: dashboard/JobIntelligent.pbix
+- Attach: dashboard/StageRadar.pbix
 - Include: architecture screenshots
 
 ---

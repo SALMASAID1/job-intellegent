@@ -1,8 +1,8 @@
-# Job-Intelligent 🚀
+# StageRadar 🚀
 
 > **AI-Powered Career Intelligence & Job Matching Engine**
 
-Job-Intelligent is a high-performance platform designed to analyze the job market, extract actionable insights, and provide ultra-personalized job recommendations. It uses BERT embeddings and vector similarity search (FAISS) to match profiles against a massive database of processed job offers.
+StageRadar is a high-performance platform designed to analyze the job market, extract actionable insights, and provide ultra-personalized job recommendations. It uses BERT embeddings and vector similarity search (FAISS) to match profiles against a massive database of processed job offers.
 
 ---
 

@@ -1,6 +1,6 @@
-# Job Intelligent — Project Requirements
+# StageRadar — Project Requirements
 
-This document outlines all the requirements needed to develop, run, and deploy the Job Intelligent platform.
+This document outlines all the requirements needed to develop, run, and deploy the StageRadar platform.
 
 ## 1. System Requirements
 

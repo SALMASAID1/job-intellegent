@@ -94,6 +94,9 @@ ITEM_PIPELINES = {
 
 # Set settings whose default value is deprecated to a future-proof value
 FEED_EXPORT_ENCODING = "utf-8"
+# Scrapy logs request URLs at DEBUG; the ScrapingBee key is part of its URL.
+# INFO keeps Airflow logs useful without exposing that credential.
+LOG_LEVEL = os.getenv("SCRAPY_LOG_LEVEL", "INFO")
 
 
 FEEDS = {
@@ -114,10 +117,12 @@ FT_CLIENT_ID = os.getenv("FT_CLIENT_ID")
 FT_CLIENT_SECRET = os.getenv("FT_CLIENT_SECRET")
 FT_TOKEN_URL = os.getenv("FT_TOKEN_URL")
 FT_API_URL = os.getenv("FT_API_URL")
+FT_SCOPE = os.getenv("FT_SCOPE", "api_offresdemploiv2 o2dsoffre")
 
 
 
 SCRAPINGBEE_API_KEY = os.getenv("SCRAPINGBEE_API_KEY")
+SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
 
 DOWNLOADER_MIDDLEWARES = {
     'scrapy.downloadermiddlewares.useragent.UserAgentMiddleware': None,

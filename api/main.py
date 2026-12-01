@@ -12,7 +12,7 @@ from api.routers.resume import router as resume_router
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Job Intelligent API", version="1.0.0")
+    app = FastAPI(title="StageRadar API", version="1.0.0")
 
     # Allows the local React dev server to call the API.
     cors_origins = [

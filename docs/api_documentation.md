@@ -1,4 +1,4 @@
-# Job-Intelligent API Documentation
+# StageRadar API Documentation
 
 > Version: 1.0.0 (Academic Release)  
 > Base URL: `http://localhost:8000/api/v1`

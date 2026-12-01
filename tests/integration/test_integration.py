@@ -19,7 +19,7 @@ from sqlalchemy import text
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
 
 # Set DATABASE_URL for Docker Postgres
-DOCKER_DB_URL = "postgresql://job_user:changeme@localhost:5432/job_intelligent"
+DOCKER_DB_URL = "postgresql://job_user:changeme@localhost:5432/stage_radar"
 
 
 @pytest.fixture(autouse=True)

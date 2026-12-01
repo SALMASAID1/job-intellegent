@@ -1,5 +1,5 @@
 -- =================================================================
--- init_db.sql — Database initialization for Job Intelligent
+-- init_db.sql — Database initialization for StageRadar
 -- =================================================================
 -- This script is idempotent (safe to run multiple times).
 -- Mounted into PostgreSQL container at:
@@ -288,7 +288,7 @@ CREATE INDEX IF NOT EXISTS idx_notifications_created   ON notifications USING bt
 -- =================================================================
 DO $$
 BEGIN
-    RAISE NOTICE '✅  Job Intelligent database initialized successfully';
+    RAISE NOTICE '✅  StageRadar database initialized successfully';
     RAISE NOTICE '📋  Tables: companies, job_offers, skills, users, user_profiles, user_timeline, user_education, user_social_links, resumes, recommendation_runs, recommendation_items, saved_jobs, job_applications, notifications';
     RAISE NOTICE '🔑  Indexes: GIN on skills[], B-TREE on key columns, full lifecycle coverage';
 END $$;

@@ -1,6 +1,6 @@
 # Shared — Git Workflow Reference
 
-# Git Workflow — Job Intelligent Project
+# Git Workflow — StageRadar Project
 
 ## Branch Structure
 
@@ -13,8 +13,8 @@ main       ← protected, production-ready, requires PR + review
 ## Initial Setup (run once)
 
 ```bash
-git clone https://github.com/<org>/job-intelligent.git
-cd job-intelligent
+git clone https://github.com/<org>/stage-radar.git
+cd stage-radar
 git checkout -b salma && git push -u origin salma
 git checkout main
 git checkout -b mohamed && git push -u origin mohamed

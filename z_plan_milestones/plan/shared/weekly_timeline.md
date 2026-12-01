@@ -1,6 +1,6 @@
 # Shared — Weekly Timeline
 
-# Weekly Timeline — Job Intelligent Project
+# Weekly Timeline — StageRadar Project
 
 | Week | Salma (salma branch) | Mohamed (mohamed branch) | Shared |
 |------|---------------------|--------------------------|--------|

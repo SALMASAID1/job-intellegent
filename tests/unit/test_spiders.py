@@ -148,3 +148,58 @@ class TestJobItem:
         d = item.to_dict()
         assert "job_id" in d
         assert d["job_id"] == item.job_id
+
+
+class TestSourceSpiderParsing:
+    def test_indeed_uses_current_job_card_link_selector(self):
+        from scrapy.http import HtmlResponse
+        from scraping.spiders.indeed_spider import IndeedSpider
+
+        response = HtmlResponse(
+            url="https://fr.indeed.com/jobs?q=data+engineer",
+            body=b'''<div class="job_seen_beacon">
+                <a class="jcs-JobTitle" href="/rc/clk?jk=abc123">Data Engineer</a>
+                <div data-testid="company-name">ACME</div>
+                <div data-testid="text-location">Paris</div>
+            </div>''',
+            encoding="utf-8",
+        )
+
+        request = next(IndeedSpider().parse(response))
+
+        assert request.url == "https://fr.indeed.com/rc/clk?jk=abc123"
+        assert request.meta["item_data"] == {
+            "title": "Data Engineer",
+            "company": "ACME",
+            "location": "Paris",
+            "url": "https://fr.indeed.com/viewjob?jk=abc123",
+            "source": "indeed",
+        }
+
+    def test_france_travail_uses_offer_id_when_origin_url_is_missing(self):
+        import json
+        import scrapy
+        from scrapy.http import JsonResponse
+        from scraping.spiders.francetravail_spider import FranceTravailSpider
+
+        request = scrapy.Request(
+            "https://api.francetravail.io/partenaire/offresdemploi/v2/offres/search",
+            meta={"keyword": "data engineer", "page": 0},
+        )
+        response = JsonResponse(
+            url=request.url,
+            body=json.dumps({
+                "resultats": [{
+                    "id": "123ABC",
+                    "intitule": "Data Engineer",
+                    "entreprise": {"nom": "ACME"},
+                    "lieuTravail": {"libelle": "Paris"},
+                }],
+            }).encode(),
+            request=request,
+        )
+
+        item = next(FranceTravailSpider().parse(response))
+
+        assert item.url == "https://candidat.francetravail.fr/offres/recherche/detail/123ABC"
+        assert item.job_id
