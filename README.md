@@ -1,12 +1,12 @@
-# StageRadar 🚀
+# Job Intellegent
 
 > **AI-Powered Career Intelligence & Job Matching Engine**
 
-StageRadar is a high-performance platform designed to analyze the job market, extract actionable insights, and provide ultra-personalized job recommendations. It uses BERT embeddings and vector similarity search (FAISS) to match profiles against a massive database of processed job offers.
+Job Intellegent is a high-performance platform designed to analyze the job market, extract actionable insights, and provide ultra-personalized job recommendations. It uses BERT embeddings and vector similarity search (FAISS) to match profiles against a massive database of processed job offers.
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 - **Fast-Track Guest Flow**: Upload your CV (PDF/DOCX/TXT) and get instant job recommendations without creating an account.
 - **Deep Semantic Matching**: Uses BERT Transformers to understand the context of your skills, not just keyword matching.
@@ -16,7 +16,7 @@ StageRadar is a high-performance platform designed to analyze the job market, ex
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```mermaid
 graph TD
@@ -37,7 +37,7 @@ graph TD
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Prerequisites
 - Docker & Docker Compose
@@ -70,7 +70,7 @@ Navigate to `http://localhost:5173`.
 
 ---
 
-## 🛠️ Technology Stack
+##  Technology Stack
 
 | Component | Technology |
 | :--- | :--- |
@@ -84,7 +84,7 @@ Navigate to `http://localhost:5173`.
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 Run the full test suite (Unit + Integration):
 ```bash
